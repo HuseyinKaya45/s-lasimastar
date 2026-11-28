@@ -46,6 +46,7 @@ button,input,select{font:inherit;color:inherit}
 .ic p.meal{font-weight:600;border-inline-start:4px solid var(--accent2);padding-inline-start:12px;text-align:start}
 .ic h3{font:700 1.12em var(--f-body);text-align:center;margin:1.2em 0 .7em;color:var(--accent)}
 figure.ar{margin:.9em 0;text-align:center}
+figure.ar figcaption{font:12.5px var(--f-ui);color:var(--muted);margin-top:8px;text-align:center}
 figure.ar.had{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px}
 img.g{max-width:100%;height:auto;mix-blend-mode:multiply;vertical-align:middle}
 img.gi{margin:0 3px}
@@ -164,6 +165,7 @@ function ac(i,ops){
   if(u.k==='h'&&u.x)h+='<p class="alt">'+esc(u.x)+'</p>';
   h+='</div>';
   var sayfa=u.s,ilkG=true;
+  if(u.ar){ilkG=false;u.ar.forEach(function(no){h+='<figure class="ar had kit">'+img('K'+no,'gb')+'<figcaption>Bulûğu’l-Merâm (İsâm Mûsâ Hâdî neşri) · hadis no: '+no+'</figcaption></figure>';});}
   u.b.forEach(function(b){
     if(b[1]!==sayfa){sayfa=b[1];h+='<div class="sayfa" data-s="'+sayfa+'">Cilt '+u.c+' · s. '+sayfa+'</div>';}
     if(b[0]==='g'){h+='<figure class="ar'+(u.k==='h'&&ilkG?' had':'')+'" data-s="'+b[1]+'">'+img(b[2],'gb')+'</figure>';ilkG=false;}
