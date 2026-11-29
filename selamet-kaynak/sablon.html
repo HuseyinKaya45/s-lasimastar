@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Selâmet Yolları — Bulûğu'l-Merâm Tercümesi ve Şerhi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
 <style>
 :root{--paper:#F6F4EC;--card:#FFFDF7;--ink:#22231F;--muted:#6A6B5F;--line:#DDD9CB;--soft:#EDEADF;--accent:#7A4B16;--accent2:#1F6B4A;--mark:#FFE58A;--fs:19px;--k:1;
   --f-body:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--f-ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -46,6 +49,10 @@ button,input,select{font:inherit;color:inherit}
 .ic p.meal{font-weight:600;border-inline-start:4px solid var(--accent2);padding-inline-start:12px;text-align:start}
 .ic h3{font:700 1.12em var(--f-body);text-align:center;margin:1.2em 0 .7em;color:var(--accent)}
 figure.ar{margin:.9em 0;text-align:center}
+p.arm{font-family:"Amiri","Scheherazade New","Traditional Arabic","Noto Naskh Arabic","Geeza Pro",serif;font-size:calc(var(--fs)*1.5);line-height:2.05;direction:rtl;text-align:justify;margin:0;font-weight:400;hyphens:none;color:var(--ink)}
+.ic figure.ar.had p.arm{text-align:justify}
+p.arm+p.arm{margin-top:.5em;padding-top:.5em;border-top:1px dashed var(--line)}
+.ano{color:var(--accent);font-weight:700}
 figure.ar figcaption{font:12.5px var(--f-ui);color:var(--muted);margin-top:8px;text-align:center}
 figure.ar.had{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px}
 img.g{max-width:100%;height:auto;mix-blend-mode:multiply;vertical-align:middle}
@@ -75,6 +82,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   #git{order:9}
   .ic{padding:14px 16px 90px}
   .ic p{text-align:start}
+  p.arm,.ic figure.ar.had p.arm{font-size:calc(var(--fs)*1.3);text-align:start;line-height:1.95}
 }
 @media (min-width:901px){#menu{display:none}}
 </style>
@@ -84,7 +92,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   <div class="top">
     <button class="btn" id="menu" aria-label="İçindekiler">☰</button>
     <h1>Selâmet Yolları</h1>
-    <input class="inp" id="ara" type="search" placeholder="Kitapta ara…" aria-label="Kitapta ara">
+    <input class="inp" id="ara" type="search" placeholder="Kitapta ara (Türkçe veya Arapça)…" aria-label="Kitapta ara">
     <input class="inp" id="no" type="number" min="1" placeholder="Hadis no" aria-label="Hadis numarası">
     <button class="btn" id="git">Git</button>
     <span class="sp"></span>
@@ -116,7 +124,7 @@ V.forEach(function(c){c.u.forEach(function(u){u.c=c.c;u.i=U.length;U.push(u);if(
 var $=function(i){return document.getElementById(i);};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function kay(k,v){try{if(v===undefined)return localStorage.getItem('selamet:'+k);localStorage.setItem('selamet:'+k,v);}catch(e){return null;}}
-function norm(s){return s.toLocaleLowerCase('tr').replace(/[âá]/g,'a').replace(/[îí]/g,'i').replace(/û/g,'u').replace(/[’‘'`´]/g,'').replace(/\s+/g,' ');}
+function norm(s){return s.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').toLocaleLowerCase('tr').replace(/[âá]/g,'a').replace(/[îí]/g,'i').replace(/û/g,'u').replace(/[’‘'`´]/g,'').replace(/\s+/g,' ');}
 function duz(x){return x.replace(/\x01[^\x02]*\x02/g,' ').replace(/\x03\d+\x04/g,' ').replace(/\x06\d+\x07/g,'');}
 function baslik(u){
   if(u.k==='b')return u.x;
@@ -165,7 +173,8 @@ function ac(i,ops){
   if(u.k==='h'&&u.x)h+='<p class="alt">'+esc(u.x)+'</p>';
   h+='</div>';
   var sayfa=u.s,ilkG=true;
-  if(u.ar){ilkG=false;u.ar.forEach(function(no){h+='<figure class="ar had kit">'+img('K'+no,'gb')+'<figcaption>Bulûğu’l-Merâm (İsâm Mûsâ Hâdî neşri) · hadis no: '+no+'</figcaption></figure>';});}
+  if(u.at){ilkG=false;h+='<figure class="ar had">'+u.at.map(function(t){return '<p class="arm'+(t[2]?' ek':'')+'" lang="ar" dir="rtl"><span class="ano">'+t[0].toLocaleString('ar-EG',{useGrouping:false})+' ـ</span> '+esc(t[1])+'</p>';}).join('')+'<figcaption>Sübülü’s-Selâm metni (el-Mektebetü’ş-Şâmile) · Şâmile’deki hadis no: '+u.at.map(function(t){return t[0];}).join(', ')+'</figcaption></figure>';}
+  else if(u.ar){ilkG=false;u.ar.forEach(function(no){h+='<figure class="ar had kit">'+img('K'+no,'gb')+'<figcaption>Bulûğu’l-Merâm (İsâm Mûsâ Hâdî neşri) · hadis no: '+no+'</figcaption></figure>';});}
   u.b.forEach(function(b){
     if(b[1]!==sayfa){sayfa=b[1];h+='<div class="sayfa" data-s="'+sayfa+'">Cilt '+u.c+' · s. '+sayfa+'</div>';}
     if(b[0]==='g'){h+='<figure class="ar'+(u.k==='h'&&ilkG?' had':'')+'" data-s="'+b[1]+'">'+img(b[2],'gb')+'</figure>';ilkG=false;}
@@ -219,7 +228,7 @@ function sayfayaGit(c,s){
 var DZ=null;
 function ara(q0){
   var q=norm(q0.trim());if(q.length<2)return;
-  if(!DZ)DZ=U.map(function(u){return norm(u.b.map(function(b){return b[0]==='g'?'':duz(b[2]);}).join(' \n '));});
+  if(!DZ)DZ=U.map(function(u){return norm((u.at?u.at.map(function(t){return t[1];}).join(' \n ')+' \n ':'')+u.b.map(function(b){return b[0]==='g'?'':duz(b[2]);}).join(' \n '));});
   var h='',say=0,top=0;
   for(var i=0;i<U.length;i++){
     var t=DZ[i],k=t.indexOf(q);if(k<0)continue;
