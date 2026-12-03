@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ünlü Bir Şahsiyet Hakkında Yazmak · Kıraat 2 · 3. Ünite</title>
+<meta name="description" content="Kıraat 2. Kitap, 3. ünite (الكتابة عن شخصية مشهورة): okuma metni, kelimeler ve etkileşimli alıştırmalar">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap');
+:root{
+  --baslik:"Cormorant Garamond",Georgia,serif; --govde:"Source Sans 3","Segoe UI",system-ui,sans-serif; --arap:"Scheherazade New","Amiri","Traditional Arabic","Geeza Pro",serif;
+  --bg:#f6f1e6; --yuzey:#fffdf7; --yumusak:#efe7d6; --cizgi:#e2d8c3; --murekkep:#2a2823; --soluk:#6d675b; --vurgu:#1e6b58; --vurgu-acik:#d7ebe4; --altin:#a8781f; --altin-acik:#f6e7c4;
+  --dogru:#2c7a4b; --dogru-acik:#dcf0e2; --yanlis:#b23c2a; --yanlis-acik:#f8e0da; --golge:0 1px 2px rgba(60,45,20,.06),0 6px 18px rgba(60,45,20,.07); --arpt:1.7rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141716;--yuzey:#1d2120;--yumusak:#252a29;--cizgi:#343b39;--murekkep:#ebe6da;--soluk:#a49f93;--vurgu:#63c4a8;--vurgu-acik:#1f3a33;--altin:#e2b35a;--altin-acik:#3a3020;--dogru:#6fcf91;--dogru-acik:#1e3a28;--yanlis:#f08672;--yanlis-acik:#43231d;--golge:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{--bg:#141716;--yuzey:#1d2120;--yumusak:#252a29;--cizgi:#343b39;--murekkep:#ebe6da;--soluk:#a49f93;--vurgu:#63c4a8;--vurgu-acik:#1f3a33;--altin:#e2b35a;--altin-acik:#3a3020;--dogru:#6fcf91;--dogru-acik:#1e3a28;--yanlis:#f08672;--yanlis-acik:#43231d;--golge:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--murekkep);font:16px/1.55 var(--govde)}
+button,select,textarea,input{font:inherit;color:inherit}button{cursor:pointer}
+.ar{font-family:var(--arap);direction:rtl;text-align:right}
+header.ust{position:sticky;top:0;z-index:5;background:var(--yuzey);border-bottom:1px solid var(--cizgi)}
+.ust-ic{max-width:900px;margin:auto;padding:10px 14px 0}
+.ust-satir{display:flex;align-items:center;gap:10px}
+.logo{flex:1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.logo h1{margin:0;font:700 1.45rem var(--baslik)}.logo .ar{font-size:1.4rem;color:var(--vurgu)}
+.logo small{color:var(--soluk)}
+.puan{background:var(--altin-acik);color:var(--altin);border-radius:99px;padding:3px 12px;font-weight:700}
+.ikon-btn{border:1px solid var(--cizgi);background:var(--yumusak);border-radius:8px;padding:4px 10px}
+.sekmeler{display:flex;gap:2px;overflow-x:auto;margin-top:8px}
+.sekmeler button{border:0;background:none;padding:9px 13px;border-bottom:3px solid transparent;color:var(--soluk);white-space:nowrap;font-weight:600}
+.sekmeler button[aria-selected=true]{color:var(--vurgu);border-color:var(--vurgu)}
+main{max-width:900px;margin:auto;padding:16px 14px 80px}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:14px;box-shadow:var(--golge);padding:16px 18px;margin:0 0 16px}
+h2{font:700 1.5rem var(--baslik);margin:0 0 4px}h2 .ar{font-size:1.5rem;color:var(--vurgu);margin-inline-start:8px}
+h3{margin:0 0 4px;font-size:1.05rem}.yonerge{color:var(--soluk);margin:0 0 10px}
+.arb{font-family:var(--arap);font-size:var(--arpt);line-height:2.1;direction:rtl;text-align:right}
+.hazirlik{display:grid;gap:4px;border-inline-start:4px solid var(--altin);padding-inline-start:12px;background:var(--altin-acik);border-radius:8px;padding-block:8px}
+.hazirlik .ar{font-size:1.35rem}.hazirlik small{color:var(--soluk)}
+.arac{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.btn{border:1px solid var(--cizgi);background:var(--yumusak);border-radius:9px;padding:6px 13px;font-weight:600}
+.btn.on{background:var(--vurgu);color:#fff;border-color:var(--vurgu)}.btn.birincil{background:var(--vurgu);color:#fff;border-color:var(--vurgu)}
+.cumle{cursor:pointer;border-radius:8px;padding:2px 6px;display:inline}
+.cumle:hover{background:var(--vurgu-acik)}.cumle.acik{background:var(--vurgu-acik)}
+.cev{display:none;direction:ltr;text-align:left;font:15px/1.5 var(--govde);color:var(--soluk);margin:2px 0 10px;padding:6px 10px;background:var(--yumusak);border-radius:8px}
+.tumunu .cev,.cev.goster{display:block}
+.par{margin:0 0 12px}
+.dlg{display:grid;grid-template-columns:1fr;gap:2px;margin:8px 0}
+.kim{font:700 1.15rem var(--arap);color:var(--altin)}
+.ayet{background:var(--vurgu-acik);border-radius:10px;padding:8px 14px;margin:10px 0}
+.baslikbant{text-align:center;color:var(--altin);font-weight:700;margin:18px 0 6px}
+.ses{border:0;background:none;font-size:1.05rem;opacity:.7}
+.ozet{background:var(--yumusak);border-radius:10px;padding:8px 12px;margin-top:10px;display:none}.ozet.acik{display:block}
+.soru{border-top:1px dashed var(--cizgi);padding:12px 0}.soru:first-of-type{border-top:0}
+.soru .ar{font-size:1.45rem;line-height:1.9}.soru .trs{color:var(--soluk);font-size:.92rem;direction:ltr;text-align:left}
+.secenekler{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;justify-content:flex-end;direction:rtl}
+.sec{border:1.5px solid var(--cizgi);background:var(--yuzey);border-radius:10px;padding:6px 14px;font:1.25rem var(--arap)}
+.sec:hover{border-color:var(--vurgu)}
+.sec.d{background:var(--dogru-acik);border-color:var(--dogru)}.sec.y{background:var(--yanlis-acik);border-color:var(--yanlis)}
+.not{display:none;margin-top:6px;padding:6px 10px;border-radius:8px;font-size:.93rem;background:var(--yumusak);direction:ltr;text-align:left}.not.goster{display:block}
+.not.d{background:var(--dogru-acik)}.not.y{background:var(--yanlis-acik)}
+u{text-decoration-color:var(--altin);text-decoration-thickness:2px;text-underline-offset:5px}
+select.bosluk{font:1.15rem var(--arap);border:1.5px solid var(--cizgi);border-radius:8px;background:var(--yuzey);padding:2px 6px;max-width:100%}
+select.bosluk.d,input.d,textarea.d{background:var(--dogru-acik);border-color:var(--dogru)}select.bosluk.y,input.y{background:var(--yanlis-acik);border-color:var(--yanlis)}
+input.yaz{font:1.3rem var(--arap);direction:rtl;border:1.5px solid var(--cizgi);border-radius:8px;padding:3px 10px;width:12em;max-width:100%;background:var(--yuzey)}
+textarea{width:100%;min-height:70px;border:1.5px solid var(--cizgi);border-radius:10px;padding:8px 10px;background:var(--yuzey);font:1.25rem/1.8 var(--arap);direction:rtl}
+.bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;direction:rtl;margin:0 0 10px}
+.bank span{background:var(--altin-acik);border-radius:8px;padding:2px 10px;font:1.15rem var(--arap)}
+.tok{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;direction:rtl;min-height:44px;padding:6px;border-radius:10px}
+.tok.hedef{border:2px dashed var(--cizgi);background:var(--yumusak);margin:6px 0}
+.tok button{border:1.5px solid var(--cizgi);background:var(--yuzey);border-radius:9px;padding:3px 12px;font:1.3rem var(--arap)}
+.tok button.kul{opacity:.3;pointer-events:none}
+.sonuc{font-weight:700;margin:6px 0 0}.sonuc.d{color:var(--dogru)}.sonuc.y{color:var(--yanlis)}
+.satir{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;direction:rtl;padding:6px 0;border-top:1px dashed var(--cizgi)}
+.satir:first-of-type{border-top:0}.satir .a{font:1.4rem var(--arap);flex:1;min-width:10em}
+.sirano{font-weight:700;color:var(--soluk);margin:0 6px}
+.kl{display:grid;grid-template-columns:1fr;gap:6px}
+.kl .k{display:flex;justify-content:space-between;gap:12px;align-items:baseline;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;padding:8px 14px;cursor:pointer;direction:rtl}
+.kl .k .a{font:1.5rem var(--arap)}.kl .k .t{direction:ltr;color:var(--vurgu);font-weight:600;text-align:left;visibility:hidden}
+.kl.hepsi .k .t,.kl .k.ac .t{visibility:visible}
+input.ara{border:1px solid var(--cizgi);border-radius:9px;padding:6px 12px;background:var(--yuzey);min-width:12em}
+.ilerle{height:8px;background:var(--cizgi);border-radius:9px;overflow:hidden;margin:6px 0 12px}.ilerle i{display:block;height:100%;background:var(--vurgu);width:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--murekkep);color:var(--bg);padding:8px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s}.toast.g{opacity:1}
+@media(max-width:560px){.logo h1{font-size:1.2rem}.arb{font-size:1.45rem}}
+</style></head><body>
+<header class="ust"><div class="ust-ic">
+ <div class="ust-satir"><div class="logo"><h1>Ünlü Bir Şahsiyet Hakkında Yazmak</h1><span class="ar">الكتابة عن شخصية مشهورة</span><small>Kıraat 2 · 3. Ünite · s. 18-23</small></div>
+ <span class="puan" id="puan" title="Toplam puan">★ 0</span><button class="ikon-btn" id="temaBtn" type="button" title="Açık / koyu tema">☾</button></div>
+ <nav class="sekmeler" id="sekmeler" role="tablist" aria-label="Bölümler"></nav>
+</div></header>
+<main id="ana"></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+var U = {"no": 3, "slug": "Ünlü Bir Şahsiyet", "ar": "الكتابة عن شخصية مشهورة", "tr": "Ünlü Bir Şahsiyet Hakkında Yazmak", "sayfa": "18-23", "hazirlik": ["هل قرأت عن شخصية مشهورة؟ تحدّث عنها.", "من الشخصية الأكثر تأثيراً في العالم؟"], "hazirlik_tr": ["Ünlü bir şahsiyet hakkında okudun mu? Onu anlat.", "Dünyada en etkili şahsiyet kimdir?"], "ozet": "Marmara Üniversitesi hazırlık sınıfı öğrencileri, ünlü bir şahsiyetin manevî özellikleri üzerine ödev yapar; Murâd Hz. Ömer'i, Âişe Edison'u, Hâcer Selahaddin Eyyûbî'yi, Mûsâ İmam Mâlik'i anlatır.", "metin": [{"k": "n", "s": [["الأستاذ إبراهيم مدرّس اللغة العربية في جامعة مرمرة، كلّف طلاب السنة التحضيريّة بواجب البحث عن شخصيّة مشهورة ذات شأن، والكتابة عنها، مع التركيز على الصّفات المعنويّة للشخصيّة.", "Marmara Üniversitesi'nde Arapça okutmanı olan Hoca İbrahim, hazırlık sınıfı öğrencilerine önemli, ünlü bir şahsiyeti araştırıp onun hakkında yazma ödevi verdi; şahsiyetin manevî özelliklerine odaklanmalarını istedi."], ["(يبدأ درس اللغة العربية، ويسأل الأستاذ الطلاب أسئلة تتعلّق بهذا الواجب)", "(Arapça dersi başlar; hoca öğrencilere bu ödevle ilgili sorular sorar.)"]]}, {"k": "d", "who": "الأستاذ", "ar": "أصدقائي الطلّاب، السّلام عليكم، هل أنتم جاهزون؟", "tr": "Arkadaşlarım öğrenciler, selâmün aleyküm; hazır mısınız?"}, {"k": "d", "who": "الطلاب", "ar": "وعليكم السّلام يا أستاذنا، نعم، نحن مستعدّون.", "tr": "Aleyküm selâm hocamız, evet, hazırız."}, {"k": "d", "who": "الأستاذ", "ar": "يا مراد، أيّ شخصيّة من الشّخصيّات المشهورة قد اخترتها، وكتبت عنها في بحثك؟", "tr": "Murâd, ünlü şahsiyetlerden hangisini seçtin ve araştırmanda onun hakkında yazdın?"}, {"k": "d", "who": "مراد", "ar": "اخترت شخصيّة «عمر بن الخطّاب»، أمير المؤمنين رضي الله عنه، وكتبت عنها.", "tr": "«Ömer b. Hattâb» şahsiyetini, müminlerin emîri radıyallahu anh'ı seçtim ve onu yazdım."}, {"k": "d", "who": "الأستاذ", "ar": "رائع، هيّا تحدّثْ، نحن نسمعك.", "tr": "Harika, hadi anlat; seni dinliyoruz."}, {"k": "d", "who": "مراد", "ar": "عمر بن الخطاب –رضي الله عنه– خليفة المسلمين الثاني، لُقِّب بـ«أمير المؤمنين». حقّق العدل في حكمه في جميع أنحاء الدولة الإسلامية. وكان حازماً في مواطن الحَزْم، رفيقاً في مواطن الرِّفْق.", "tr": "Ömer b. Hattâb —radıyallahu anh— Müslümanların ikinci halifesidir; «Emîrü'l-mü'minîn» lakabını aldı. İslâm devletinin her yerinde yönetiminde adaleti gerçekleştirdi. Sert olunacak yerde kararlı, yumuşak olunacak yerde nazik idi."}, {"k": "d", "who": "الأستاذ", "ar": "عائشة، من الشّخص الذي كتبت عنه في بحثك؟", "tr": "Âişe, araştırmanda hakkında yazdığın kişi kim?"}, {"k": "d", "who": "عائشة", "ar": "أنا كتبت عن «توماس أديسون». كان توماس أديسون طفلاً عَبْقَرِيّاً، حصل على أكثر من ألف براءة اختراع، وكان فُضولِيّاً يسأل باستمرار، وكان شارِد الذّهن في كثير من الأحيان، لكنّه كان مجتهداً جدّاً؛ إذ قام بتجربة المصباح الكهربائيّ أكثر من ألف مرة، ولكنّه لم يَيْأس ولم يستسلم، وظلّ يجرّب ويجرّب حتى اخترع المصباح الكهربائيّ. وكلّما كان الناس يتحدثون معه عن العبقرية، كان يقول: إن العبقرية الحقيقية هي «إلهام» بنسبة واحد في المئة (1%)، و«تَعَب» و«مَجهود» بنسبة تسعة وتسعين في المئة (99%).", "tr": "Ben «Thomas Edison» hakkında yazdım. Edison dâhi bir çocuktu; bin'den fazla patent aldı, meraklıydı ve sürekli sorardı, çoğu zaman dalgındı ama çok çalışkandı: Elektrik ampulünü bin defadan fazla denedi, ama ümitsizliğe düşmedi, pes etmedi; ampulü icat edene kadar denemeye devam etti. İnsanlar onunla dehâdan söz ettikçe şöyle derdi: Gerçek dehâ yüzde bir «ilham», yüzde doksan dokuz «yorgunluk» ve «çabadır»."}, {"k": "d", "who": "الأستاذ", "ar": "شكراً، عائشة. تفضّلي الآن يا هاجر وتحدّثي، نحن نسمعك.", "tr": "Teşekkürler Âişe. Şimdi buyur Hâcer, anlat; seni dinliyoruz."}, {"k": "d", "who": "هاجر", "ar": "أنا كتبت عن «صلاح الدين الأيوبي»، كان صلاح الدين شديد المحافظة على صلاة الجماعة، حتّى في حالات المرض، كما كان محافظاً على أداء السّنن، وكان يحب الاستماع إلى القرآن الكريم والحديث الشريف، وكان خاشع القلب، غزير الدّمع، عادلاً، وصابراً عند الشّدائد. وهو مؤسّس الدولة الأيوبيّة، ومحرّر بيت المقدس من الصّليبيّين عام 1187م.", "tr": "Ben «Selahaddin Eyyûbî» hakkında yazdım. Selahaddin, hasta olduğu hâllerde bile cemaatle namaza çok düşkündü; sünnetleri de eda etmeye devam ederdi. Kur'an-ı Kerim ve hadis-i şerif dinlemeyi severdi; kalbi huşû dolu, gözyaşı bol, âdil ve sıkıntılar karşısında sabırlıydı. Eyyûbî Devleti'nin kurucusu ve Beytülmakdis'i 1187'de Haçlılardan kurtaran kişidir."}, {"k": "d", "who": "الأستاذ", "ar": "موسى، ما الشخصية التي كتبت عنها؟", "tr": "Mûsâ, hangi şahsiyet hakkında yazdın?"}, {"k": "d", "who": "موسى", "ar": "كتبت عن شخصية الإمام مالك رحمه الله. إنّ للإمام مالك رحمه الله ذاكرة قوية جدّاً، إلى درجة أنه كان يحفظ كل ما يسمع، وكان صبوراً، بالصّبر والإرادة والجدّ والمثابرة استطاع أن يصل إلى أعلى درجات العلم، إضافة إلى ذلك كان مخلصاً في طلب العلم، وكان صاحب فِراسة.", "tr": "İmam Mâlik rahimehullah hakkında yazdım. İmam Mâlik'in hafızası çok güçlüydü; öyle ki duyduğu her şeyi ezberlerdi. Sabırlıydı; sabır, irade, gayret ve azimle ilmin en yüksek derecelerine ulaşabildi. Ayrıca ilim talebinde ihlâslıydı ve firâset sahibiydi."}, {"k": "d", "who": "الأستاذ", "ar": "شكراً لكم جميعاً، أيها الطلاب، على ما قدّمتم.", "tr": "Hepinize teşekkürler öğrenciler, sunduklarınız için."}, {"k": "d", "who": "الطلاب", "ar": "شكراً لكم يا أستاذنا على جهودكم.", "tr": "Size de teşekkürler hocamız, emekleriniz için."}], "kelime": [["مُدَرِّسٌ", "okutman, öğretmen"], ["السَّنَةُ التَّحْضيرِيَّةُ", "hazırlık sınıfı"], ["واجِبٌ", "ödev, görev"], ["شَخْصِيَّةٌ ذاتُ شَأْنٍ", "önemli, itibarlı şahsiyet"], ["التَّرْكيزُ عَلى", "-e odaklanma"], ["الصِّفاتُ الـمَعْنَوِيَّةُ", "manevî nitelikler"], ["جاهِزٌ / مُسْتَعِدٌّ", "hazır"], ["لُقِّبَ بِـ", "lakabı verildi"], ["حَقَّقَ العَدْلَ", "adaleti gerçekleştirdi"], ["حازِمٌ", "kararlı, tavizsiz"], ["مَواطِنُ الحَزْمِ", "kararlılık gereken yerler"], ["رَفيقٌ", "nazik, yumuşak"], ["الرِّفْقُ", "yumuşak davranış"], ["عَبْقَرِيٌّ", "dâhi"], ["بَراءَةُ اخْتِراعٍ", "patent"], ["فُضولِيٌّ", "meraklı, fazla soran"], ["شارِدُ الذِّهْنِ", "dalgın"], ["مُجْتَهِدٌ", "çalışkan"], ["المِصْباحُ الكَهْرَبائِيُّ", "elektrik ampulü"], ["لَمْ يَيْأَسْ", "ümidini yitirmedi"], ["اِسْتَسْلَمَ", "pes etmek, teslim olmak"], ["إِلْهامٌ", "ilham"], ["تَعَبٌ / مَجْهودٌ", "yorgunluk / çaba"], ["المُحافَظَةُ عَلى", "-i korumak, devam etmek"], ["صَلاةُ الجَماعَةِ", "cemaatle namaz"], ["السُّنَنُ", "sünnetler"], ["خاشِعُ القَلْبِ", "kalbi huşû dolu"], ["غَزيرُ الدَّمْعِ", "gözyaşı bol"], ["الشَّدائِدُ", "sıkıntılar, zorluklar"], ["مُؤَسِّسٌ", "kurucu"], ["مُحَرِّرٌ", "özgürleştiren, kurtaran"], ["الصَّليبِيّونَ", "Haçlılar"], ["ذاكِرَةٌ", "hafıza"], ["إِلى دَرَجَةِ أَنَّهُ", "öyle ki, o dereceye kadar ki"], ["المُثابَرَةُ", "azim, sebat"], ["الإِرادَةُ", "irade"], ["مُخْلِصٌ", "ihlâslı, samimi"], ["فِراسَةٌ", "firâset"], ["مُلْتَزِمٌ", "(kurala) bağlı, uyan"], ["نِظامِيٌّ", "düzenli, disiplinli"], ["مُنْغَلِقٌ", "içine kapanık"], ["بَشوشُ الوَجْهِ", "güler yüzlü"], ["عَبوسٌ", "asık suratlı"], ["جَزوعٌ", "sabırsız, sızlanan"], ["مُتَشائِمٌ ≠ مُتَفائِلٌ", "kötümser ≠ iyimser"], ["وَقِحٌ ≠ حَيِيٌّ", "arsız ≠ hayâlı"], ["الغيبةُ / النَّميمَةُ", "gıybet / koğuculuk"]], "bolumler": [{"tab": "anlama", "baslik": "Anlama ve kavrama", "ar": "الفهم والاستيعاب", "ex": [{"t": "cls", "ar": "املأ الجدول بالمطلوب: اسم الشخصية ← صفاتها المعنوية", "tr": "Her sıfatı, metinde anlatıldığı şahsiyetin altına yerleştir.", "cats": ["عمر بن الخطاب", "توماس أديسون", "صلاح الدين الأيوبي", "الإمام مالك"], "items": [{"ar": "حازم في مواطن الحزم", "cat": 0, "tr": "kararlı"}, {"ar": "رفيق في مواطن الرفق", "cat": 0, "tr": "nazik"}, {"ar": "حقّق العدل", "cat": 0, "tr": "adaleti sağladı"}, {"ar": "عبقري", "cat": 1, "tr": "dâhi"}, {"ar": "فضولي", "cat": 1, "tr": "meraklı"}, {"ar": "شارد الذهن", "cat": 1, "tr": "dalgın"}, {"ar": "لا ييأس ولا يستسلم", "cat": 1, "tr": "pes etmez"}, {"ar": "يحافظ على صلاة الجماعة", "cat": 2, "tr": "cemaati terk etmez"}, {"ar": "خاشع القلب غزير الدمع", "cat": 2, "tr": "huşû dolu"}, {"ar": "صابر عند الشدائد", "cat": 2, "tr": "sabırlı"}, {"ar": "ذاكرة قوية", "cat": 3, "tr": "güçlü hafıza"}, {"ar": "مخلص في طلب العلم", "cat": 3, "tr": "ilimde ihlâslı"}, {"ar": "صاحب فراسة", "cat": 3, "tr": "firâset sahibi"}], "not_": "«عادل» hem Ömer'de hem Selahaddin'de geçer; burada her biri için ayırt edici sıfatlar seçildi."}, {"t": "tf", "ar": "أجب بـ (صح) أو (خطأ)، ثم صحح الخطأ", "tr": "Doğru/yanlış de, yanlışı düzelt.", "items": [{"ar": "كلّف الأستاذ إبراهيم طلابه بالكتابة عن صفاتهم المعنوية.", "tr": "Hoca İbrahim öğrencilerine kendi manevî özellikleri hakkında yazmalarını söyledi.", "ans": false, "not_": "Ünlü bir şahsiyetin manevî özellikleri hakkında yazmaları istendi."}, {"ar": "كان توماس أديسون شريد الذهن أكثر الأحيان.", "tr": "Edison çoğu zaman dalgındı.", "ans": true, "not_": "«شارد الذهن في كثير من الأحيان» — doğru."}, {"ar": "كان عمر بن الخطاب رضي الله عنه حازماً في المواطن كلّها.", "tr": "Ömer her yerde kararlıydı.", "ans": false, "not_": "Kararlılık gereken yerlerde kararlı, yumuşaklık gereken yerlerde nazikti."}, {"ar": "كان صلاح الدين يترك صلاة الجماعة عندما يكون مريضاً.", "tr": "Selahaddin hasta olunca cemaati bırakırdı.", "ans": false, "not_": "Hasta olsa bile cemaate devam ederdi."}, {"ar": "وصل الإمام مالك إلى أعلى درجات العلم بذاكرته القوية.", "tr": "İmam Mâlik ilmin en yüksek derecelerine yalnızca güçlü hafızasıyla ulaştı.", "ans": false, "not_": "Metne göre sabır, irade, gayret ve azimle ulaştı (hafızası da güçlüydü)."}]}, {"t": "qa", "ar": "أجب عن الأسئلة الآتية", "tr": "Metne göre cevapla.", "items": [{"ar": "ما الواجب الذي كلّف الأستاذ طلابه به؟", "tr": "Hoca öğrencilerine hangi ödevi verdi?", "cev": "البحث عن شخصية مشهورة ذات شأن والكتابة عنها مع التركيز على صفاتها المعنوية.", "cevtr": "Önemli, ünlü bir şahsiyeti araştırıp onun manevî özelliklerine odaklanarak yazmak."}, {"ar": "ما العبقرية برأي توماس أديسون؟", "tr": "Edison'a göre dehâ nedir?", "cev": "العبقرية 1% إلهام و99% تعب ومجهود.", "cevtr": "Yüzde bir ilham, yüzde doksan dokuz yorgunluk ve çaba."}, {"ar": "كم براءة اختراع حصل عليها توماس أديسون؟", "tr": "Edison kaç patent aldı?", "cev": "أكثر من ألف براءة اختراع.", "cevtr": "Bin'den fazla."}, {"ar": "ما أهم إجراءات صلاح الدين الأيوبي؟", "tr": "Selahaddin Eyyûbî'nin en önemli icraatları nelerdir?", "cev": "أسّس الدولة الأيوبية وحرّر بيت المقدس من الصليبيين عام 1187م.", "cevtr": "Eyyûbî Devleti'ni kurdu; 1187'de Beytülmakdis'i Haçlılardan kurtardı."}, {"ar": "اكتب ثلاثة أسطر عن شخصية تحبّها.", "tr": "Sevdiğin bir şahsiyet hakkında üç satır yaz.", "cev": "مثال: أحب الإمام أبا حنيفة. كان عالماً ذكياً وتاجراً أميناً. ترك علماً كثيراً.", "cevtr": "Örnek: İmam Ebû Hanîfe'yi severim. Zeki bir âlim ve güvenilir bir tüccardı; geride çok ilim bıraktı. (Kişisel cevap.)"}]}]}, {"tab": "anlam", "baslik": "Sözcük ve anlam", "ar": "المعنى اللفظي والدلالي", "ex": [{"t": "sel", "ar": "املأ الفراغات بالكلمات المناسبة مما بين قوسين", "tr": "Boşlukları parantezdeki uygun sözcüklerle doldur.", "bank": ["ملتزم", "نظاميّ", "أمارس", "مدير", "متّفقة", "مُنغلِقة", "هادئ", "الفراغ"], "items": [{"ar": "اسمي ليلى، أنا طالبة في السنة التحضيرية؛ أنا ___ مع صديقاتي كثيراً.", "ans": "متّفقة", "tr": "Arkadaşlarımla çok iyi anlaşırım."}, {"ar": "___ الرياضة في أوقات الفراغ.", "ans": "أمارس", "tr": "Boş vakitlerde spor yaparım."}, {"ar": "أمارس الرياضة في أوقات ___.", "ans": "الفراغ", "tr": "…boş zamanlarda."}, {"ar": "تقول عني صديقاتي: إني ___ على نفسي.", "ans": "مُنغلِقة", "tr": "Arkadaşlarım benim için «kendi içine kapanık» der."}, {"ar": "أبي ___ مصرِف في مدينة أنقرة.", "ans": "مدير", "tr": "Babam Ankara'da bir bankanın müdürüdür."}, {"ar": "أبي ___، يهتم بعمله.", "ans": "نظاميّ", "tr": "Babam düzenlidir, işine önem verir."}, {"ar": "و___ بالدوام الوظيفي كثيراً.", "ans": "ملتزم", "tr": "…mesai saatlerine çok bağlıdır."}, {"ar": "هو جدّيّ، وهو إنسان ___ جداً، لا يغضب منّا أبداً.", "ans": "هادئ", "tr": "Ciddi ve çok sakin biridir, bize asla kızmaz."}]}, {"t": "sel", "ar": "اكتب ضد ما تحته خط مما بين قوسين", "tr": "Altı çizili sözcüklerin zıddını parantezdeki sözcüklerden seç.", "bank": ["غليظ", "عبوس", "جَزوع", "عصبيّ", "متشائم", "مبغوض", "وَقِح"], "items": [{"ar": "أمي [[بشوشة الوجه]] ___.", "ans": "عبوس", "tr": "Annem güler yüzlü (↔ asık suratlı)."}, {"ar": "أمي [[هادئة]] ___.", "ans": "عصبيّ", "tr": "Annem sakindir (↔ sinirli)."}, {"ar": "أمي [[صبورة]] ___.", "ans": "جَزوع", "tr": "Annem sabırlıdır (↔ sabırsız)."}, {"ar": "أمي [[متفائلة]] ___.", "ans": "متشائم", "tr": "Annem iyimserdir (↔ kötümser)."}, {"ar": "أخي [[محبوب]] ___.", "ans": "مبغوض", "tr": "Kardeşim sevilir (↔ nefret edilen)."}, {"ar": "أخي [[قريب من القلب]] ___.", "ans": "غليظ", "tr": "Kardeşim gönle yakındır (↔ kaba/katı)."}, {"ar": "وهو أيضاً [[حييّ]] ___ وخجول.", "ans": "وَقِح", "tr": "O ayrıca hayâlidir (↔ arsız) ve utangaçtır."}]}, {"t": "mc", "ar": "استبعد الكلمة الغريبة", "tr": "Uyumsuz olanı ele.", "items": [{"q": "بشوش الوجه، يغضب بسرعة، يحبّ مساعدة الآخرين، متفائل", "opts": ["بشوش الوجه", "يغضب بسرعة", "يحب مساعدة الآخرين", "متفائل"], "ans": 1, "not_": "Diğerleri olumlu özellik; çabuk kızmak olumsuz."}, {"q": "الغِيبة، النّميمة، الفتنة، الشّجاعة", "opts": ["الغيبة", "النميمة", "الفتنة", "الشجاعة"], "ans": 3, "not_": "Diğerleri kötü huy; cesaret güzel bir huydur."}, {"q": "هَمَجيّ، حييّ، فَوْضَويّ، متشائم", "opts": ["همجي", "حيي", "فوضوي", "متشائم"], "ans": 1, "not_": "Diğerleri olumsuz; «hayâlı» olumludur."}, {"q": "طَموح، صبور، جميل الوجه، عادل", "opts": ["طموح", "صبور", "جميل الوجه", "عادل"], "ans": 2, "not_": "Diğerleri manevî sıfat; «güzel yüzlü» fiziksel."}, {"q": "فضوليّ، غزير الدّمع، يحافظ على صلاة الجماعة، حكيم", "opts": ["فضولي", "غزير الدمع", "يحافظ على صلاة الجماعة", "حكيم"], "ans": 0, "not_": "Diğerleri dinî/ahlâkî övgü sıfatı; «fuzûlî» (meraklı, fazla soran) bu sınıfta değil."}]}]}, {"tab": "dil", "baslik": "Dil alıştırmaları", "ar": "تدريبات لغوية", "ex": [{"t": "type", "ar": "اكتب الصفة المناسبة للاسم", "tr": "İsme uygun sıfatı yaz (birkaç doğru cevap olabilir).", "items": [{"ar": "الحياء", "ans": ["حييّ", "حيي", "خجول"]}, {"ar": "الكرم", "ans": ["كريم"]}, {"ar": "الخوف", "ans": ["خائف", "خوّاف", "جبان"]}, {"ar": "الشجاعة", "ans": ["شجاع"]}, {"ar": "الحلم", "ans": ["حليم"]}, {"ar": "الصدق", "ans": ["صادق"]}, {"ar": "البرودة", "ans": ["بارد"]}, {"ar": "المزاح", "ans": ["مزّاح", "مازح"]}, {"ar": "الرتابة", "ans": ["رتيب"]}, {"ar": "الفتنة", "ans": ["فتّان", "فاتن", "مفتون"]}, {"ar": "التواضع", "ans": ["متواضع"]}, {"ar": "الكبر", "ans": ["متكبّر", "كبير", "متكبر"]}, {"ar": "الرحمة", "ans": ["رحيم", "رحمن"]}, {"ar": "العدل", "ans": ["عادل"]}, {"ar": "اليأس", "ans": ["يائس"]}]}, {"t": "type", "ar": "املأ الجدول بالجمع والمفرد", "tr": "Tekilin çoğulunu / çoğulun tekilini yaz.", "items": [{"ar": "خليفة ← (الجمع)", "ans": ["خلفاء", "خلائف"]}, {"ar": "أمير ← (الجمع)", "ans": ["أمراء"]}, {"ar": "أنحاء ← (المفرد)", "ans": ["نحو", "ناحية"]}, {"ar": "فقراء ← (المفرد)", "ans": ["فقير"]}, {"ar": "مواطن ← (المفرد)", "ans": ["موطن"]}, {"ar": "طفل ← (الجمع)", "ans": ["أطفال"]}, {"ar": "مصباح ← (الجمع)", "ans": ["مصابيح"]}, {"ar": "جائزة ← (الجمع)", "ans": ["جوائز"]}]}, {"t": "write", "ar": "استخدم ما تحته خط في جملة من إنشائك", "tr": "Altı çizili yapıyı kendi cümlende kullan.", "items": [{"ar": "أبي [[مهتمّ بعمله]]، [[وملتزم بالدوام الوظيفي]] [[كذلك]].", "tr": "Babam işine önem verir, mesaisine de bağlıdır.", "ex": "أخي مهتمّ بدروسه، وملتزم بمواعيده كذلك."}, {"ar": "[[إنّ]] للإمام مالك ذاكرة قوية جداً، [[إلى درجة أنه]] كان يحفظ كل ما يسمع.", "tr": "İmam Mâlik'in hafızası çok güçlüydü; öyle ki duyduğunu ezberlerdi.", "ex": "إنّ لأحمد صوتاً جميلاً، إلى درجة أنه يؤذّن في المسجد."}, {"ar": "[[كان]] صلاح الدين شديد [[المحافظة على]] صلاة الجماعة، [[كما كان]] محافظاً على أداء السنن.", "tr": "Selahaddin cemaate çok düşkündü; sünnetleri eda etmeye de devam ederdi.", "ex": "كان جدّي شديد المحافظة على الصلاة، كما كان محافظاً على صيام الاثنين."}, {"ar": "[[بالصبر]] والإرادة والجدّ، [[استطاع أن]] يصل إلى أعلى درجات العلم.", "tr": "Sabır, irade ve gayretle ilmin en yüksek derecelerine ulaşabildi.", "ex": "بالصبر والجدّ استطاع أن ينجح في الامتحان."}]}]}]};
+var PFX = "k2u" + U.no + ":";
+var ST = {}; try { ST = JSON.parse(localStorage.getItem(PFX+"st") || "{}"); } catch(e) { ST = {}; }
+function kaydet(){ try { localStorage.setItem(PFX+"st", JSON.stringify(ST)); } catch(e){} }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function norm(s){ return String(s).replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[«»"“”.,؟?!:؛،\s]+/g,""); }
+function ul(s){ return esc(s).replace(/\[\[(.+?)\]\]/g,"<u>$1</u>"); }
+function toast(m){ var t=document.getElementById("toast"); t.textContent=m; t.className="toast g"; clearTimeout(toast.h); toast.h=setTimeout(function(){t.className="toast";},1400); }
+function puan(){ var n=0; for (var k in ST.ok||{}) n+= (ST.ok[k]?1:0); document.getElementById("puan").textContent="★ "+n; }
+function ok(key){ ST.ok=ST.ok||{}; if(!ST.ok[key]){ ST.ok[key]=1; kaydet(); puan(); } }
+function seed(n){ var s=n*9301+49297; return function(){ s=(s*9301+49297)%233280; return s/233280; }; }
+function kar(a,sd){ var r=seed(sd), b=a.slice(); for(var i=b.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+function ses(t){ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t.replace(/[﴿﴾]/g,"")); u.lang="ar-SA"; u.rate=.85; speechSynthesis.speak(u);}catch(e){ toast("Bu tarayıcıda sesli okuma yok"); } }
+
+var TABLAR = [["metin","Metin","النَّصُّ"],["kelime","Kelimeler","المُفْرَداتُ"]];
+U.bolumler.forEach(function(b){ TABLAR.push([b.tab,b.baslik,b.ar]); });
+TABLAR.push(["sinav","Kelime sınavı","الاخْتِبارُ"]);
+var AKTIF = ST.tab || "metin";
+
+function sekmeler(){ var h=""; TABLAR.forEach(function(t){ h+='<button role="tab" aria-selected="'+(t[0]===AKTIF)+'" data-t="'+t[0]+'">'+esc(t[1])+'</button>'; });
+  var n=document.getElementById("sekmeler"); n.innerHTML=h; n.onclick=function(e){ var b=e.target.closest("button"); if(!b) return; AKTIF=b.dataset.t; ST.tab=AKTIF; kaydet(); ciz(); window.scrollTo(0,0); }; }
+
+/* ---------------- METİN ---------------- */
+function metin(){
+  var h='<div class="kart"><h2>'+esc(U.tr)+'<span class="ar">'+esc(U.ar)+'</span></h2>';
+  h+='<div class="hazirlik">'; U.hazirlik.forEach(function(a,i){ h+='<div class="ar">• '+esc(a)+'</div><small>'+esc(U.hazirlik_tr[i])+'</small>'; }); h+='</div>';
+  h+='<p class="yonerge" style="margin-top:10px">Cümleye dokunarak Türkçesini aç/kapat. 🔊 ile Arapça sesli okutabilirsin (tarayıcıda Arapça ses varsa).</p>';
+  h+='<div class="arac"><button class="btn" id="tumBtn" type="button">Tüm çevirileri göster</button><button class="btn" id="kucukBtn" type="button">A−</button><button class="btn" id="buyukBtn" type="button">A+</button><button class="btn" id="ozetBtn" type="button">Özet (TR)</button></div>';
+  h+='<div class="ozet" id="ozet">'+esc(U.ozet)+'</div></div>';
+  h+='<div class="kart"><div class="arb" id="metinAlan">';
+  var n=0;
+  U.metin.forEach(function(b){
+    if(b.k==="h"){ h+='<div class="baslikbant">'+esc(b.t)+'</div>'; return; }
+    if(b.k==="n"){ h+='<p class="par">'; b.s.forEach(function(s){ n++; h+='<span class="cumle" data-i="'+n+'">'+esc(s[0])+'</span> <button class="ses" type="button" data-s="'+esc(s[0])+'" title="Sesli oku">🔊</button><span class="cev" id="c'+n+'">'+esc(s[1])+'</span> '; }); h+='</p>'; }
+    else if(b.k==="d"){ n++; h+='<div class="dlg"><span class="kim">'+esc(b.who)+' :</span><div><span class="cumle" data-i="'+n+'">'+esc(b.ar)+'</span> <button class="ses" type="button" data-s="'+esc(b.ar)+'">🔊</button><span class="cev" id="c'+n+'">'+esc(b.tr)+'</span></div></div>'; }
+    else if(b.k==="a"){ n++; h+='<div class="ayet"><span class="cumle" data-i="'+n+'">'+esc(b.ar)+'</span><span class="cev" id="c'+n+'">'+esc(b.tr)+'</span></div>'; }
+  });
+  h+='</div></div>'; return h;
+}
+function metinOlay(){
+  var a=document.getElementById("metinAlan"); if(!a) return;
+  a.addEventListener("click",function(e){
+    var s=e.target.closest(".ses"); if(s){ ses(s.dataset.s); return; }
+    var c=e.target.closest(".cumle"); if(c){ var t=document.getElementById("c"+c.dataset.i); t.classList.toggle("goster"); c.classList.toggle("acik"); }
+  });
+  var set=function(id,fn){ var b=document.getElementById(id); if(b) b.onclick=fn; };
+  set("tumBtn",function(){ a.classList.toggle("tumunu"); this.textContent=a.classList.contains("tumunu")?"Çevirileri gizle":"Tüm çevirileri göster"; this.classList.toggle("on"); });
+  set("kucukBtn",function(){ boyut(-.15); }); set("buyukBtn",function(){ boyut(.15); }); set("ozetBtn",function(){ document.getElementById("ozet").classList.toggle("acik"); });
+}
+function boyut(d){ var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--arpt"))||1.7; v=Math.max(1.1,Math.min(2.6,v+d)); document.documentElement.style.setProperty("--arpt",v+"rem"); }
+
+/* ---------------- KELİMELER ---------------- */
+function kelime(){
+  var h='<div class="kart"><h2>Kelimeler<span class="ar">المُفْرَداتُ</span></h2><p class="yonerge">Arapça sözcüğe dokun, anlamını gör. Kendini sına: anlamları gizli tut. Toplam '+U.kelime.length+' sözcük/kalıp.</p>';
+  h+='<div class="arac"><input class="ara" id="ara" placeholder="Ara (Arapça veya Türkçe)…"><button class="btn" id="hepsiBtn" type="button">Hepsinin anlamını göster</button></div><div class="kl" id="kl">';
+  U.kelime.forEach(function(k,i){ h+='<div class="k" data-i="'+i+'"><span class="a">'+esc(k[0])+'</span><span class="t">'+esc(k[1])+'</span></div>'; });
+  return h+'</div></div>';
+}
+function kelimeOlay(){
+  var kl=document.getElementById("kl"); if(!kl) return;
+  kl.onclick=function(e){ var k=e.target.closest(".k"); if(k) k.classList.toggle("ac"); };
+  document.getElementById("hepsiBtn").onclick=function(){ kl.classList.toggle("hepsi"); this.textContent=kl.classList.contains("hepsi")?"Anlamları gizle":"Hepsinin anlamını göster"; this.classList.toggle("on"); };
+  document.getElementById("ara").oninput=function(){ var q=norm(this.value).toLowerCase(), q2=this.value.toLowerCase().trim();
+    [].forEach.call(kl.children,function(c){ var k=U.kelime[c.dataset.i]; var m=!q2 || norm(k[0]).indexOf(q)>-1 || k[1].toLowerCase().indexOf(q2)>-1; c.style.display=m?"":"none"; }); };
+}
+
+/* ---------------- ALIŞTIRMALAR ---------------- */
+function baslikEx(ex,no){ return '<h3><span class="sirano">'+no+'.</span><span class="ar" style="font-size:1.4rem">'+esc(ex.ar)+'</span></h3><p class="yonerge">'+esc(ex.tr||"")+'</p>'; }
+function bolum(b){
+  var h='<div class="kart"><h2>'+esc(b.baslik)+'<span class="ar">'+esc(b.ar)+'</span></h2><p class="yonerge">Her alıştırmada cevabını seç/yaz; doğru ilk denemeler ★ kazandırır.</p></div>';
+  b.ex.forEach(function(ex,ei){ var id=b.tab+"."+ei; h+='<section class="kart" data-id="'+id+'" data-t="'+ex.t+'">'+baslikEx(ex,ei+1)+EX[ex.t](ex,id)+'</section>'; });
+  return h;
+}
+var EX = {};
+EX.tf = function(ex,id){ var h=""; ex.items.forEach(function(it,i){
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+esc(it.ar)+'</div><div class="trs">'+esc(it.tr)+'</div><div class="secenekler"><button class="sec" data-v="1" type="button">صَحيحٌ ✓</button><button class="sec" data-v="0" type="button">خَطَأٌ ✗</button></div><div class="not" id="n_'+id+'_'+i+'"></div></div>'; }); return h; };
+EX.mc = function(ex,id){ var h=""; ex.items.forEach(function(it,i){
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+esc(it.q)+'</div><div class="secenekler">'; it.opts.forEach(function(o,j){ h+='<button class="sec" data-v="'+j+'" type="button">'+esc(o)+'</button>'; }); h+='</div><div class="not" id="n_'+id+'_'+i+'"></div></div>'; }); return h; };
+EX.qa = function(ex,id){ var h=""; ex.items.forEach(function(it,i){ var k=PFX+"w."+id+"."+i; var v=(ST.w&&ST.w[k])||"";
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+esc(it.ar)+'</div><div class="trs">'+esc(it.tr)+'</div><textarea data-k="'+k+'" placeholder="Cevabını buraya yaz (isteğe bağlı)…">'+esc(v)+'</textarea><div class="arac" style="margin-top:6px"><button class="btn gos" type="button">Örnek cevabı göster</button></div><div class="not"><div class="ar" style="font-size:1.3rem">'+esc(it.cev)+'</div>'+esc(it.cevtr)+'</div></div>'; }); return h; };
+EX.write = function(ex,id){ var h=""; ex.items.forEach(function(it,i){ var k=PFX+"w."+id+"."+i; var v=(ST.w&&ST.w[k])||"";
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+ul(it.ar)+'</div><div class="trs">'+esc(it.tr||"")+'</div><textarea data-k="'+k+'" placeholder="Kendi cümleni yaz…">'+esc(v)+'</textarea><div class="arac" style="margin-top:6px"><button class="btn gos" type="button">Örnek cümleyi göster</button></div><div class="not"><div class="ar" style="font-size:1.3rem">'+esc(it.ex)+'</div></div></div>'; }); return h; };
+EX.sel = function(ex,id){ var bank=kar(ex.bank,id.length*7+ex.items.length); var h='<div class="bank">'; bank.forEach(function(w){ h+='<span>'+esc(w)+'</span>'; }); h+='</div>';
+  ex.items.forEach(function(it,i){ var sel='<select class="bosluk" data-a="'+esc(it.ans)+'"><option value="">…</option>'; bank.forEach(function(w){ sel+='<option>'+esc(w)+'</option>'; }); sel+='</select>';
+    var s=ul(it.ar); if(s.indexOf("___")>-1) s=s.replace("___",sel); else s+=" "+sel;
+    h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+s+'</div><div class="trs">'+esc(it.tr||"")+'</div></div>'; });
+  h+='<div class="arac"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; if(ex.not_) h+='<div class="not goster">'+esc(ex.not_)+'</div>'; return h; };
+EX.type = function(ex,id){ var h=""; ex.items.forEach(function(it,i){ h+='<div class="satir" data-i="'+i+'"><span class="a">'+esc(it.ar)+'</span><input class="yaz" data-a="'+esc(it.ans.join("|"))+'" placeholder="…" autocomplete="off"></div>'; });
+  return h+'<div class="arac" style="margin-top:8px"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; };
+EX.cls = function(ex,id){ var h='<div class="bank">'; ex.cats.forEach(function(c){ h+='<span>'+esc(c)+'</span>'; }); h+='</div>';
+  var items=ex.items.map(function(it,i){return [it,i];}); kar(items,id.length*11).forEach(function(p){ var it=p[0], i=p[1]; var sel='<select class="bosluk" data-a="'+it.cat+'"><option value="">…</option>'; ex.cats.forEach(function(c,j){ sel+='<option value="'+j+'">'+esc(c)+'</option>'; }); sel+='</select>';
+    h+='<div class="satir" data-i="'+i+'">'+sel+'<span class="a">'+esc(it.ar)+' <small style="font:13px var(--govde);color:var(--soluk)">'+esc(it.tr||"")+'</small></span></div>'; });
+  h+='<div class="arac" style="margin-top:8px"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; if(ex.not_) h+='<div class="not goster">'+esc(ex.not_)+'</div>'; return h; };
+EX.seq = function(ex,id){ var h=""; var n=ex.items.length; kar(ex.items.map(function(it,i){return [it,i];}),id.length*13+3).forEach(function(p){ var it=p[0], i=p[1]; var sel='<select class="bosluk" data-a="'+it.n+'"><option value="">#</option>'; for(var k=1;k<=n;k++) sel+='<option>'+k+'</option>'; sel+='</select>';
+    h+='<div class="satir" data-i="'+i+'">'+sel+'<span class="a">'+esc(it.ar)+'</span></div>'; });
+  return h+'<div class="arac" style="margin-top:8px"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; };
+EX.order = function(ex,id){ var h=""; ex.items.forEach(function(it,i){
+  var tk=kar(it.words,i*31+id.length); var b=""; tk.forEach(function(w,j){ b+='<button type="button" data-j="'+j+'">'+esc(w)+'</button>'; });
+  h+='<div class="soru oso" data-i="'+i+'" data-a="'+esc(it.ans.join("|"))+'"><div class="trs">'+(i+1)+'. '+esc(it.tr||"")+'</div><div class="tok hedef"></div><div class="tok havuz">'+b+'</div><div class="arac"><button class="btn birincil kontrol" type="button">Kontrol</button><button class="btn sifirla" type="button">Sıfırla</button><button class="btn goster" type="button">Cevabı göster</button></div><div class="sonuc"></div></div>'; }); return h; };
+
+function isaret(el,d){ el.classList.remove("d","y"); if(d!==null) el.classList.add(d?"d":"y"); }
+function olayEx(root){
+  root.querySelectorAll("section.kart[data-id]").forEach(function(sec){
+    var id=sec.dataset.id, t=sec.dataset.t, ex=exBul(id);
+    if(t==="tf"||t==="mc"){
+      sec.querySelectorAll(".soru").forEach(function(q){ var i=+q.dataset.i, it=ex.items[i], nt=q.querySelector(".not");
+        q.querySelectorAll(".sec").forEach(function(b){ b.onclick=function(){ var key=id+"."+i; var v=+b.dataset.v; var dogru= t==="tf" ? (!!v)===it.ans : v===it.ans;
+          q.querySelectorAll(".sec").forEach(function(x){x.classList.remove("d","y");}); b.classList.add(dogru?"d":"y");
+          if(!dogru){ var dd= t==="tf" ? q.querySelector('.sec[data-v="'+(it.ans?1:0)+'"]') : q.querySelector('.sec[data-v="'+it.ans+'"]'); if(dd) dd.classList.add("d"); }
+          nt.className="not goster "+(dogru?"d":"y"); nt.innerHTML=(dogru?"✓ Doğru. ":"✗ Doğrusu işaretlendi. ")+esc(it.not_||"");
+          if(dogru){ if(!(ST.once&&ST.once[key])){ ST.once=ST.once||{}; ST.once[key]=1; ok(key); } toast("★ +1"); } }; }); });
+    } else if(t==="qa"||t==="write"){
+      sec.querySelectorAll(".soru").forEach(function(q){ var g=q.querySelector(".gos"), nt=q.querySelector(".not"), ta=q.querySelector("textarea");
+        g.onclick=function(){ nt.classList.toggle("goster"); }; ta.oninput=function(){ ST.w=ST.w||{}; ST.w[ta.dataset.k]=ta.value; kaydet(); if(ta.value.trim().length>8) ok("w"+ta.dataset.k); }; });
+    } else if(t==="sel"||t==="cls"||t==="seq"||t==="type"){
+      var kont=sec.querySelector(".kontrol"), gos=sec.querySelector(".goster"), sn=sec.querySelector(".sonuc");
+      var alan=function(){ return t==="type"? sec.querySelectorAll("input.yaz") : sec.querySelectorAll("select.bosluk"); };
+      kont.onclick=function(){ var d=0,top=0; alan().forEach(function(el,idx){ top++; var val=el.value, a=el.dataset.a, good;
+          if(t==="type"){ good=a.split("|").some(function(x){ return norm(x)===norm(val); }); } else if(t==="sel"){ good=norm(val)===norm(a); } else { good=val!=="" && val===a; }
+          isaret(el,val===""?null:good); if(good){ d++; var key=id+"."+idx; if(!(ST.once&&ST.once[key])){ ST.once=ST.once||{}; ST.once[key]=1; ok(key); } } });
+        sn.className="sonuc "+(d===top?"d":"y"); sn.textContent=d+" / "+top+" doğru"+(d===top?" — aferin!":""); if(d===top) toast("★ Tamam!"); };
+      gos.onclick=function(){ alan().forEach(function(el){ var a=el.dataset.a; if(t==="type"){ el.value=a.split("|")[0]; } else if(t==="sel"){ el.value=a; } else { el.value=a; } isaret(el,true); }); };
+    } else if(t==="order"){
+      sec.querySelectorAll(".oso").forEach(function(q){ var hed=q.querySelector(".hedef"), hav=q.querySelector(".havuz"), sn=q.querySelector(".sonuc"); var ans=q.dataset.a.split("|"); var i=+q.dataset.i;
+        function tikla(b){ if(b.parentNode===hav){ var c=b.cloneNode(true); c.dataset.src=b.dataset.j; hed.appendChild(c); b.classList.add("kul"); } else { var s=hav.querySelector('[data-j="'+b.dataset.src+'"]'); if(s) s.classList.remove("kul"); b.remove(); } sn.textContent=""; hed.style.borderColor=""; }
+        q.onclick=function(e){ var b=e.target.closest(".tok button"); if(b) tikla(b); };
+        q.querySelector(".sifirla").onclick=function(){ hed.innerHTML=""; hav.querySelectorAll("button").forEach(function(x){x.classList.remove("kul");}); sn.textContent=""; };
+        q.querySelector(".kontrol").onclick=function(){ var w=[].map.call(hed.children,function(x){return x.textContent;}); var good=norm(w.join(""))===norm(ans.join("")); sn.className="sonuc "+(good?"d":"y"); sn.textContent=good?"✓ Doğru!":"✗ Tekrar dene"; if(good){ var key=id+"."+i; if(!(ST.once&&ST.once[key])){ ST.once=ST.once||{}; ST.once[key]=1; ok(key); } toast("★ +1"); } };
+        q.querySelector(".goster").onclick=function(){ sn.className="sonuc d"; sn.textContent=ans.join(" "); sn.style.fontFamily="var(--arap)"; sn.style.fontSize="1.4rem"; sn.style.direction="rtl"; };
+      });
+    }
+  });
+}
+function exBul(id){ var p=id.split("."); var b=U.bolumler.filter(function(x){return x.tab===p[0];})[0]; return b.ex[+p[1]]; }
+
+/* ---------------- SINAV ---------------- */
+var SV=null;
+function sinavYeni(){ var pool=U.kelime.filter(function(k){ return k[1].length<46; }); var r=seed(Date.now()%9973); var q=[]; var idx=pool.map(function(_,i){return i;});
+  for(var i=idx.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+  idx.slice(0,Math.min(10,pool.length)).forEach(function(i,n){ var yanlis=[]; var k=0; while(yanlis.length<3 && k<200){ var c=pool[Math.floor(r()*pool.length)][1]; if(c!==pool[i][1] && yanlis.indexOf(c)<0) yanlis.push(c); k++; }
+    var opts=yanlis.concat([pool[i][1]]); for(var a=opts.length-1;a>0;a--){ var b=Math.floor(r()*(a+1)); var tt=opts[a]; opts[a]=opts[b]; opts[b]=tt; } q.push({ar:pool[i][0],opts:opts,ans:pool[i][1]}); });
+  SV={q:q,n:0,d:0,bitti:false}; }
+function sinav(){ if(!SV) sinavYeni(); var h='<div class="kart"><h2>Kelime sınavı<span class="ar">الاخْتِبارُ</span></h2><p class="yonerge">Arapça sözcüğün Türkçe karşılığını seç. 10 soru.</p><div class="ilerle"><i style="width:'+Math.round(SV.n/SV.q.length*100)+'%"></i></div>';
+  if(SV.n>=SV.q.length){ h+='<h3>Sonuç: '+SV.d+' / '+SV.q.length+'</h3><div class="arac"><button class="btn birincil" id="yeniSinav" type="button">Yeni sınav</button></div></div>'; return h; }
+  var q=SV.q[SV.n]; h+='<div class="soru"><div class="ar" style="font-size:2.1rem;text-align:center">'+esc(q.ar)+'</div><div class="secenekler" style="direction:ltr;justify-content:center">'; q.opts.forEach(function(o){ h+='<button class="sec sv" style="font:1.05rem var(--govde)" type="button">'+esc(o)+'</button>'; }); h+='</div></div></div>'; return h; }
+function sinavOlay(){ var y=document.getElementById("yeniSinav"); if(y) y.onclick=function(){ SV=null; ciz(); };
+  document.querySelectorAll(".sv").forEach(function(b){ b.onclick=function(){ var q=SV.q[SV.n]; var dogru=b.textContent===q.ans; b.classList.add(dogru?"d":"y"); if(dogru){ SV.d++; ok("sv"+q.ar); } else { document.querySelectorAll(".sv").forEach(function(x){ if(x.textContent===q.ans) x.classList.add("d"); }); }
+    document.querySelectorAll(".sv").forEach(function(x){x.disabled=true;}); setTimeout(function(){ SV.n++; ciz(); },dogru?500:1300); }; }); }
+
+/* ---------------- ÇİZİM ---------------- */
+function ciz(){ sekmeler(); var a=document.getElementById("ana"), h="";
+  if(AKTIF==="metin") h=metin(); else if(AKTIF==="kelime") h=kelime(); else if(AKTIF==="sinav") h=sinav();
+  else { var b=U.bolumler.filter(function(x){return x.tab===AKTIF;})[0]; h=b?bolum(b):""; }
+  a.innerHTML=h; if(AKTIF==="metin") metinOlay(); else if(AKTIF==="kelime") kelimeOlay(); else if(AKTIF==="sinav") sinavOlay(); else olayEx(a); puan(); }
+function tema(){ var r=document.documentElement; var k=localStorage.getItem("k2tema"); if(k) r.setAttribute("data-theme",k); }
+document.getElementById("temaBtn").onclick=function(){ var r=document.documentElement; var d=r.getAttribute("data-theme")==="dark"|| (!r.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches); var n=d?"light":"dark"; r.setAttribute("data-theme",n); try{localStorage.setItem("k2tema",n);}catch(e){} };
+tema(); ciz();
+</script></body></html>

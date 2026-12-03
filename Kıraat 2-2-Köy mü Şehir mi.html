@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sakin Köy mü, Kalabalık Şehir mi? · Kıraat 2 · 2. Ünite</title>
+<meta name="description" content="Kıraat 2. Kitap, 2. ünite (القرية الهادئة أم المدينة المزدحمة؟): okuma metni, kelimeler ve etkileşimli alıştırmalar">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap');
+:root{
+  --baslik:"Cormorant Garamond",Georgia,serif; --govde:"Source Sans 3","Segoe UI",system-ui,sans-serif; --arap:"Scheherazade New","Amiri","Traditional Arabic","Geeza Pro",serif;
+  --bg:#f6f1e6; --yuzey:#fffdf7; --yumusak:#efe7d6; --cizgi:#e2d8c3; --murekkep:#2a2823; --soluk:#6d675b; --vurgu:#1e6b58; --vurgu-acik:#d7ebe4; --altin:#a8781f; --altin-acik:#f6e7c4;
+  --dogru:#2c7a4b; --dogru-acik:#dcf0e2; --yanlis:#b23c2a; --yanlis-acik:#f8e0da; --golge:0 1px 2px rgba(60,45,20,.06),0 6px 18px rgba(60,45,20,.07); --arpt:1.7rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141716;--yuzey:#1d2120;--yumusak:#252a29;--cizgi:#343b39;--murekkep:#ebe6da;--soluk:#a49f93;--vurgu:#63c4a8;--vurgu-acik:#1f3a33;--altin:#e2b35a;--altin-acik:#3a3020;--dogru:#6fcf91;--dogru-acik:#1e3a28;--yanlis:#f08672;--yanlis-acik:#43231d;--golge:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{--bg:#141716;--yuzey:#1d2120;--yumusak:#252a29;--cizgi:#343b39;--murekkep:#ebe6da;--soluk:#a49f93;--vurgu:#63c4a8;--vurgu-acik:#1f3a33;--altin:#e2b35a;--altin-acik:#3a3020;--dogru:#6fcf91;--dogru-acik:#1e3a28;--yanlis:#f08672;--yanlis-acik:#43231d;--golge:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--murekkep);font:16px/1.55 var(--govde)}
+button,select,textarea,input{font:inherit;color:inherit}button{cursor:pointer}
+.ar{font-family:var(--arap);direction:rtl;text-align:right}
+header.ust{position:sticky;top:0;z-index:5;background:var(--yuzey);border-bottom:1px solid var(--cizgi)}
+.ust-ic{max-width:900px;margin:auto;padding:10px 14px 0}
+.ust-satir{display:flex;align-items:center;gap:10px}
+.logo{flex:1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.logo h1{margin:0;font:700 1.45rem var(--baslik)}.logo .ar{font-size:1.4rem;color:var(--vurgu)}
+.logo small{color:var(--soluk)}
+.puan{background:var(--altin-acik);color:var(--altin);border-radius:99px;padding:3px 12px;font-weight:700}
+.ikon-btn{border:1px solid var(--cizgi);background:var(--yumusak);border-radius:8px;padding:4px 10px}
+.sekmeler{display:flex;gap:2px;overflow-x:auto;margin-top:8px}
+.sekmeler button{border:0;background:none;padding:9px 13px;border-bottom:3px solid transparent;color:var(--soluk);white-space:nowrap;font-weight:600}
+.sekmeler button[aria-selected=true]{color:var(--vurgu);border-color:var(--vurgu)}
+main{max-width:900px;margin:auto;padding:16px 14px 80px}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:14px;box-shadow:var(--golge);padding:16px 18px;margin:0 0 16px}
+h2{font:700 1.5rem var(--baslik);margin:0 0 4px}h2 .ar{font-size:1.5rem;color:var(--vurgu);margin-inline-start:8px}
+h3{margin:0 0 4px;font-size:1.05rem}.yonerge{color:var(--soluk);margin:0 0 10px}
+.arb{font-family:var(--arap);font-size:var(--arpt);line-height:2.1;direction:rtl;text-align:right}
+.hazirlik{display:grid;gap:4px;border-inline-start:4px solid var(--altin);padding-inline-start:12px;background:var(--altin-acik);border-radius:8px;padding-block:8px}
+.hazirlik .ar{font-size:1.35rem}.hazirlik small{color:var(--soluk)}
+.arac{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.btn{border:1px solid var(--cizgi);background:var(--yumusak);border-radius:9px;padding:6px 13px;font-weight:600}
+.btn.on{background:var(--vurgu);color:#fff;border-color:var(--vurgu)}.btn.birincil{background:var(--vurgu);color:#fff;border-color:var(--vurgu)}
+.cumle{cursor:pointer;border-radius:8px;padding:2px 6px;display:inline}
+.cumle:hover{background:var(--vurgu-acik)}.cumle.acik{background:var(--vurgu-acik)}
+.cev{display:none;direction:ltr;text-align:left;font:15px/1.5 var(--govde);color:var(--soluk);margin:2px 0 10px;padding:6px 10px;background:var(--yumusak);border-radius:8px}
+.tumunu .cev,.cev.goster{display:block}
+.par{margin:0 0 12px}
+.dlg{display:grid;grid-template-columns:1fr;gap:2px;margin:8px 0}
+.kim{font:700 1.15rem var(--arap);color:var(--altin)}
+.ayet{background:var(--vurgu-acik);border-radius:10px;padding:8px 14px;margin:10px 0}
+.baslikbant{text-align:center;color:var(--altin);font-weight:700;margin:18px 0 6px}
+.ses{border:0;background:none;font-size:1.05rem;opacity:.7}
+.ozet{background:var(--yumusak);border-radius:10px;padding:8px 12px;margin-top:10px;display:none}.ozet.acik{display:block}
+.soru{border-top:1px dashed var(--cizgi);padding:12px 0}.soru:first-of-type{border-top:0}
+.soru .ar{font-size:1.45rem;line-height:1.9}.soru .trs{color:var(--soluk);font-size:.92rem;direction:ltr;text-align:left}
+.secenekler{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;justify-content:flex-end;direction:rtl}
+.sec{border:1.5px solid var(--cizgi);background:var(--yuzey);border-radius:10px;padding:6px 14px;font:1.25rem var(--arap)}
+.sec:hover{border-color:var(--vurgu)}
+.sec.d{background:var(--dogru-acik);border-color:var(--dogru)}.sec.y{background:var(--yanlis-acik);border-color:var(--yanlis)}
+.not{display:none;margin-top:6px;padding:6px 10px;border-radius:8px;font-size:.93rem;background:var(--yumusak);direction:ltr;text-align:left}.not.goster{display:block}
+.not.d{background:var(--dogru-acik)}.not.y{background:var(--yanlis-acik)}
+u{text-decoration-color:var(--altin);text-decoration-thickness:2px;text-underline-offset:5px}
+select.bosluk{font:1.15rem var(--arap);border:1.5px solid var(--cizgi);border-radius:8px;background:var(--yuzey);padding:2px 6px;max-width:100%}
+select.bosluk.d,input.d,textarea.d{background:var(--dogru-acik);border-color:var(--dogru)}select.bosluk.y,input.y{background:var(--yanlis-acik);border-color:var(--yanlis)}
+input.yaz{font:1.3rem var(--arap);direction:rtl;border:1.5px solid var(--cizgi);border-radius:8px;padding:3px 10px;width:12em;max-width:100%;background:var(--yuzey)}
+textarea{width:100%;min-height:70px;border:1.5px solid var(--cizgi);border-radius:10px;padding:8px 10px;background:var(--yuzey);font:1.25rem/1.8 var(--arap);direction:rtl}
+.bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;direction:rtl;margin:0 0 10px}
+.bank span{background:var(--altin-acik);border-radius:8px;padding:2px 10px;font:1.15rem var(--arap)}
+.tok{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;direction:rtl;min-height:44px;padding:6px;border-radius:10px}
+.tok.hedef{border:2px dashed var(--cizgi);background:var(--yumusak);margin:6px 0}
+.tok button{border:1.5px solid var(--cizgi);background:var(--yuzey);border-radius:9px;padding:3px 12px;font:1.3rem var(--arap)}
+.tok button.kul{opacity:.3;pointer-events:none}
+.sonuc{font-weight:700;margin:6px 0 0}.sonuc.d{color:var(--dogru)}.sonuc.y{color:var(--yanlis)}
+.satir{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;direction:rtl;padding:6px 0;border-top:1px dashed var(--cizgi)}
+.satir:first-of-type{border-top:0}.satir .a{font:1.4rem var(--arap);flex:1;min-width:10em}
+.sirano{font-weight:700;color:var(--soluk);margin:0 6px}
+.kl{display:grid;grid-template-columns:1fr;gap:6px}
+.kl .k{display:flex;justify-content:space-between;gap:12px;align-items:baseline;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;padding:8px 14px;cursor:pointer;direction:rtl}
+.kl .k .a{font:1.5rem var(--arap)}.kl .k .t{direction:ltr;color:var(--vurgu);font-weight:600;text-align:left;visibility:hidden}
+.kl.hepsi .k .t,.kl .k.ac .t{visibility:visible}
+input.ara{border:1px solid var(--cizgi);border-radius:9px;padding:6px 12px;background:var(--yuzey);min-width:12em}
+.ilerle{height:8px;background:var(--cizgi);border-radius:9px;overflow:hidden;margin:6px 0 12px}.ilerle i{display:block;height:100%;background:var(--vurgu);width:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--murekkep);color:var(--bg);padding:8px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s}.toast.g{opacity:1}
+@media(max-width:560px){.logo h1{font-size:1.2rem}.arb{font-size:1.45rem}}
+</style></head><body>
+<header class="ust"><div class="ust-ic">
+ <div class="ust-satir"><div class="logo"><h1>Sakin Köy mü, Kalabalık Şehir mi?</h1><span class="ar">القرية الهادئة أم المدينة المزدحمة؟</span><small>Kıraat 2 · 2. Ünite · s. 12-17</small></div>
+ <span class="puan" id="puan" title="Toplam puan">★ 0</span><button class="ikon-btn" id="temaBtn" type="button" title="Açık / koyu tema">☾</button></div>
+ <nav class="sekmeler" id="sekmeler" role="tablist" aria-label="Bölümler"></nav>
+</div></header>
+<main id="ana"></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+var U = {"no": 2, "slug": "Köy mü Şehir mi", "ar": "القرية الهادئة أم المدينة المزدحمة؟", "tr": "Sakin Köy mü, Kalabalık Şehir mi?", "sayfa": "12-17", "hazirlik": ["أتفضِّل العيش في الريف أم في المدينة لماذا؟", "ما مشكلات الحياة في كل منهما؟"], "hazirlik_tr": ["Köyde mi yaşamayı tercih edersin, şehirde mi? Neden?", "Her ikisinde de hayatın sorunları nelerdir?"], "ozet": "Metin köy ve şehrin olumlu/olumsuz yanlarını karşılaştırır, iç göç ve İstanbul'un nüfusuna değinir; yazar şehirde yaşamayı, tatili köyde geçirmeyi tercih ettiğini söyler.", "metin": [{"k": "n", "s": [["الرّيف أو القرية ذلك المكان الجميل الأخضر، المليءُ بالبساتين والأشجار والوُرود والأزهار، ماؤه نقيّ وهواؤه عليل وطقسه معتدل وطبيعته خَلّابة، تسمع فيه أصوات العصافير، وفي الليل تُشاهد القمر والنجوم تتلألأ في سمائه.", "Kırsal bölge ya da köy; bahçeler, ağaçlar, güller ve çiçeklerle dolu o güzel yeşil yerdir. Suyu berrak, havası hafif ve ferahlatıcı, iklimi ılıman, doğası büyüleyicidir; orada kuş seslerini duyarsın, geceleyse ay ve yıldızların göğünde parıldadığını seyredersin."]]}, {"k": "n", "s": [["وأضِفْ إلى ذلك أنك تستنشِق هواءه النظيف وتستمتع بجوّه اللطيف، وتقضي فيه العطلة وأوقات الفراغ مع أسرتك أو أصدقائك أيضاً،", "Buna şunu da ekle: temiz havasını solur, hoş havasından zevk alır, tatili ve boş vakitlerini ailenle ya da arkadaşlarınla orada geçirirsin."], ["ولكن -مع الأسف- لا تجد فيه المستشفيات الكبيرة ولا الجامعات التخصصية ولا المواصلات العامة ولا صالات السينما والمسرح كما في المدينة.", "Fakat — maalesef — orada şehirdeki gibi büyük hastaneler, uzmanlık üniversiteleri, toplu taşıma, sinema ve tiyatro salonları bulamazsın."]]}, {"k": "n", "s": [["أمّا المدينة فتجد فيها كلّ شيء تقريباً، من المطارات الكبيرة والمستشفيات التخصصية إلى الجامعات الكثيرة ومن أماكن الترفيه المختلفة كصالات السينما والمسرح والمتاحف، إلى المواصلات العامة والخاصة كمِتْرُو الأنفاق والحافلات الكبيرة والمطاعم والفنادق والسّفارات ووزارات الدولة والمؤسسات الرسمية والشركات التجارية وغير ذلك.", "Şehirde ise hemen her şeyi bulursun: büyük havalimanlarından uzmanlık hastanelerine, çok sayıda üniversiteye; sinema, tiyatro ve müzeler gibi çeşitli eğlence yerlerinden metro ve büyük otobüsler gibi toplu ve özel ulaşıma; lokantalara, otellere, büyükelçiliklere, devlet bakanlıklarına, resmî kurumlara, ticaret şirketlerine ve benzerlerine kadar."], ["وإضافة إلى ذلك تجد فُرَصاً للعمل متنوعة ومختلفة.", "Ayrıca çeşitli ve farklı iş fırsatları bulursun."]]}, {"k": "n", "s": [["ولكن، هل فكَّرت يوماً في سلبيّات الحياة في المدينة، هل فكرت في الازدحام الشديد وضَياع الوقت في الطريق من البيت إلى العمل أو الجامعة، وهل نسيت تلوّث الهواء الذي يؤدي إلى الأمراض المختلفة، وهل نسيت الضجيج وارتفاع الأسعار فيها.", "Ama hiç şehir hayatının olumsuz yanlarını düşündün mü? Yoğun kalabalığı, evden işe ya da üniversiteye giderken yolda zaman kaybını düşündün mü? Çeşitli hastalıklara yol açan hava kirliliğini, gürültüyü ve fiyatların yüksekliğini unuttun mu?"]]}, {"k": "n", "s": [["الدراسات الحديثة تقول: إنّ معظم الناس يهاجرون من الريف إلى المدينة من أجل العمل أو الدراسة، ففي تركيا مثلاً نجد أنّ أكثر من 70% من السكان يعيشون في المدن، والباقي يعيشون في الريف، ويسمّي العلماء هذه الهجرة بـ«الهجرة الداخلية»، وهذا يُسبّب ضغطاً على المدن، ونقصاً في اليد العاملة في الريف، لأن الفلاّح يترك أرضه وزراعته ويأتي ليعمل في المدينة.", "Yeni araştırmalar şunu söylüyor: İnsanların çoğu iş ya da eğitim için köyden şehre göç eder. Mesela Türkiye'de nüfusun %70'inden fazlasının şehirlerde, geri kalanının köylerde yaşadığını görürüz. Bilim insanları bu göçe «iç göç» der. Bu durum şehirlerde baskı, köylerde işgücü eksikliği doğurur; çünkü çiftçi toprağını ve ekinini bırakıp şehirde çalışmaya gelir."]]}, {"k": "n", "s": [["تُعَدّ مدينةُ إسطنبول إحدى أكبر المراكز السكانية في العالم، وقد بلغ عدد سكانها 14 مليوناً و160.000 نَسَمةٍ تقريباً حسبَ إحصاءات رسمية لنهاية عام 2017، والرقم الحقيقي أكبر من هذا بكثير.", "İstanbul dünyanın en büyük nüfus merkezlerinden biri sayılır; 2017 sonu resmî istatistiklerine göre nüfusu yaklaşık 14 milyon 160 bin kişiye ulaşmıştır; gerçek rakam bundan çok daha büyüktür."]]}, {"k": "n", "s": [["إن كنت من مُحبّي المُدن الكبرى، يجب عليك أن تتذكّر هذه المشكلات التي ستُواجهك، أما إنْ كنت من محبّي الراحة والهدوء والطبيعة الجميلة، يجب عليك أن تذهبَ إلى الريف وتسكُن هناك.", "Büyük şehirleri seviyorsan karşılaşacağın bu sorunları hatırlamalısın; ama rahatı, huzuru ve güzel doğayı seviyorsan köye gidip orada oturmalısın."], ["بالنسبة لي، أنا أُفضِّل العَيش في المدينة وقضاء عطلتي في الريف.", "Bana gelince, ben şehirde yaşamayı ve tatilimi köyde geçirmeyi tercih ederim."]]}], "kelime": [["الرِّيفُ", "kırsal bölge, kır"], ["القَرْيَةُ", "köy"], ["بُسْتانٌ (ج بَساتينُ)", "bahçe, meyve bahçesi"], ["وَرْدٌ / زَهْرٌ", "gül / çiçek"], ["نَقِيٌّ", "berrak, temiz"], ["هَواءٌ عَليلٌ", "hafif, ferahlatıcı hava"], ["مُعْتَدِلٌ", "ılıman, ölçülü"], ["خَلّابٌ", "büyüleyici"], ["تَتَلَأْلَأُ", "parıldamak, ışıldamak"], ["القَمَرُ", "ay"], ["نَجْمٌ (ج نُجومٌ)", "yıldız"], ["اِسْتَنْشَقَ", "solumak, içine çekmek"], ["اِسْتَمْتَعَ بِـ", "-den zevk almak"], ["أَوْقاتُ الفَراغِ", "boş vakitler"], ["التَّخَصُّصِيَّةُ", "uzmanlık (alanlı)"], ["الـمُواصَلاتُ العامَّةُ", "toplu taşıma"], ["الـمَسْرَحُ", "tiyatro"], ["الـمَطارُ", "havalimanı"], ["الـتَّرْفيهُ", "eğlence, hoşça vakit"], ["الـمَتْحَفُ", "müze"], ["مِتْرُو الأَنْفاقِ", "metro"], ["السِّفارَةُ", "büyükelçilik"], ["الـمُؤَسَّساتُ الرَّسْمِيَّةُ", "resmî kurumlar"], ["فُرَصُ العَمَلِ", "iş fırsatları"], ["سَلْبِيَّاتٌ ≠ إيجابِيَّاتٌ", "olumsuz yanlar ≠ olumlu yanlar"], ["الازْدِحامُ", "kalabalık, sıkışıklık"], ["ضَياعُ الوَقْتِ", "zaman kaybı"], ["تَلَوُّثُ الهَواءِ", "hava kirliliği"], ["الضَّجيجُ", "gürültü"], ["ارْتِفاعُ الأَسْعارِ", "fiyatların yükselmesi"], ["يُهاجِرُ", "göç etmek"], ["الهِجْرَةُ الداخِلِيَّةُ", "iç göç"], ["ضَغْطٌ", "baskı, yük"], ["اليَدُ العامِلَةُ", "işgücü"], ["الفَلّاحُ", "çiftçi, köylü"], ["الـمَراكِزُ السُّكّانِيَّةُ", "nüfus merkezleri"], ["نَسَمَةٌ", "kişi, can (nüfus birimi)"], ["إِحْصاءاتٌ", "istatistikler"], ["مُحِبُّو", "-severler"], ["أُفَضِّلُ", "tercih etmek"]], "bolumler": [{"tab": "anlama", "baslik": "Anlama ve kavrama", "ar": "الفهم والاستيعاب", "ex": [{"t": "tf", "ar": "ضع (صح) أو (خطأ) أمام العبارات الآتية وعلل الخطأ", "tr": "«Doğru/yanlış» işaretle, yanlışın nedenini açıkla.", "items": [{"ar": "الريف مكان جميل ولكنه دون مستشفيات كبيرة.", "tr": "Köy güzel bir yerdir ama büyük hastaneleri yoktur.", "ans": true, "not_": "Metin: köyde büyük hastane, uzmanlık üniversiteleri vb. bulunmaz."}, {"ar": "في المدينة نستمتع بالهواء العليل والجو النظيف.", "tr": "Şehirde ferah hava ve temiz ortamdan zevk alırız.", "ans": false, "not_": "Bu köyün özelliğidir; şehirde hava kirliliği ve gürültü vardır."}, {"ar": "وزارات الدولة والمؤسسات الكبرى موجودة في الريف.", "tr": "Devlet bakanlıkları ve büyük kurumlar köydedir.", "ans": false, "not_": "Bunlar şehirde bulunur."}, {"ar": "فرص العمل في الريف أكثر من المدينة.", "tr": "Köyde iş fırsatları şehirden fazladır.", "ans": false, "not_": "Şehirde iş fırsatları çeşitli ve fazladır; köyde işgücü eksiktir."}, {"ar": "عدد سكان الريف التركي أقلُّ من عدد سكان المدن.", "tr": "Türkiye'de köy nüfusu şehir nüfusundan azdır.", "ans": true, "not_": "Nüfusun %70'inden fazlası şehirlerde yaşar."}, {"ar": "يُفضِّل الناس قضاء عطلتهم في الريف وليس المدن.", "tr": "İnsanlar tatillerini şehirde değil köyde geçirmeyi tercih eder.", "ans": true, "not_": "Metin köyü tatil ve boş vakit mekânı olarak anlatır; yazar da tatilini köyde geçirir."}]}, {"t": "qa", "ar": "أجب عن الأسئلة التالية حسب فهمك للنص", "tr": "Metne göre cevapla.", "items": [{"ar": "ما الذي يجعل الريف جميلاً؟", "tr": "Köyü güzel kılan nedir?", "cev": "البساتين والأشجار والأزهار، والماء النقي، والهواء العليل، والطقس المعتدل والطبيعة الخلابة.", "cevtr": "Bahçeler, ağaçlar, çiçekler; berrak su, ferah hava, ılıman iklim ve büyüleyici doğa."}, {"ar": "كيف الليل في الريف؟", "tr": "Köyde gece nasıldır?", "cev": "تُشاهَد فيه القمر والنجوم تتلألأ في السماء، وتسمع أصوات العصافير.", "cevtr": "Ay ve yıldızlar gökte parıldar (kuş sesleri duyulur)."}, {"ar": "ماذا نجد في المدينة؟", "tr": "Şehirde ne buluruz?", "cev": "المطارات والمستشفيات التخصصية والجامعات وأماكن الترفيه والمواصلات والمطاعم والفنادق والسفارات والوزارات وفرص العمل.", "cevtr": "Havalimanları, uzmanlık hastaneleri, üniversiteler, eğlence yerleri, ulaşım, lokanta, otel, büyükelçilik, bakanlık ve iş fırsatları."}, {"ar": "اذكر بعض سلبيات الريف.", "tr": "Köyün bazı olumsuz yanlarını söyle.", "cev": "لا توجد فيه مستشفيات كبيرة ولا جامعات تخصصية ولا مواصلات عامة ولا سينما ولا مسرح.", "cevtr": "Büyük hastane, üniversite, toplu taşıma, sinema ve tiyatro yoktur."}, {"ar": "اذكر بعض إيجابيات المدن.", "tr": "Şehirlerin bazı olumlu yanlarını söyle.", "cev": "فيها كل شيء تقريباً من الخدمات، وفيها فرص عمل متنوعة.", "cevtr": "Neredeyse her türlü hizmet vardır, çeşitli iş fırsatları sunar."}]}, {"t": "mc", "ar": "اختر الإجابة الصحيحة حسب النص السابق", "tr": "Metne göre doğru seçeneği seç.", "items": [{"q": "الجملة التي تلخّص موقف النص:", "opts": ["كل السلبيات في الريف وكل الإيجابيات في المدينة.", "كل الإيجابيات في الريف وكل السلبيات في المدينة.", "للريف سلبياته وإيجابياته، وللمدينة سلبياتها وإيجابياتها.", "الريف متطور أكثر من المدينة.", "لا فرق بين الريف والمدينة."], "ans": 2, "not_": "Metin her ikisinin de artı ve eksilerini dengeli anlatır."}, {"q": "حسب فهمك للنص فالحياة في المدينة أفضل من الحياة في الريف:", "opts": ["هذا كلام صحيح، فالمدينة فيها الخدمات وفرص العمل.", "بالتأكيد، فالريف فارغ، وليس به غير الماء والأشجار.", "طبعاً، لأنّ المدينة مزدحمة ويوجد بها مترو الأنفاق.", "هذا غير مقبول، للمدينة حسنات، وللريف حسنات أيضاً.", "هواء المدينة نظيف وهواء الريف ملوَّث."], "ans": 3, "not_": "Metin kesin bir üstünlük iddia etmez."}, {"q": "الفكرة التي لا يتحدَّثُ عنها النص السابق:", "opts": ["المقارنة بين الريف والمدينة.", "تلوّث الهواء في المدينة ونقاؤه في الريف.", "جمال الطبيعة في الريف، والخدمات العامة في المدينة.", "الجرائم والحوادث والسَّرِقات في المدينة.", "عدد السكّان في مدينة استانبول."], "ans": 3, "not_": "Suç, kaza ve hırsızlık metinde geçmez."}, {"q": "حسب فهمك للنص فأي جملة من الجمل التالية «خطأ»؟", "opts": ["بعض الفلاحين يهاجرون من الريف إلى المدينة.", "الريف مكان مناسب للإجازة، والمدينة مكان للعمل.", "كثير من الناس يهاجرون من المدينة إلى الريف.", "المدينة صاخبة والريف هادئ.", "ارتفاع الأسعار في المدينة أكثر من الريف."], "ans": 2, "not_": "Metin, göçün köyden şehre doğru olduğunu söyler."}]}]}, {"tab": "anlam", "baslik": "Sözcük ve anlam", "ar": "المعنى اللفظي والدلالي", "ex": [{"t": "sel", "ar": "اختر الضدَّ الصحيح لكلٍّ مما يلي مما بين قوسين", "tr": "Parantez içinden zıt anlamlıyı seç.", "bank": ["مُتعبة", "قبيح", "العامة", "تذكَّر", "حلّ", "ضَوضاء"], "items": [{"ar": "الريف مكان [[جميل]]، وهذا لا يعني أن المدينة مكان ___.", "ans": "قبيح", "tr": "Köy güzel bir yer; bu şehrin çirkin olduğu anlamına gelmez."}, {"ar": "إذا كنت لا تُحب [[هدوء]] الريف فجرِّب العيش في ___ المدينة.", "ans": "ضَوضاء", "tr": "Köyün sessizliğini sevmiyorsan şehrin gürültüsünde yaşamayı dene."}, {"ar": "في المدينة تتوفّر وسائل النقل [[الخاصة]] و___.", "ans": "العامة", "tr": "Şehirde özel ve toplu ulaşım araçları bulunur."}, {"ar": "الحياة في المدينة ___ ولكنها [[مريحة]] في الريف.", "ans": "مُتعبة", "tr": "Şehirde hayat yorucudur ama köyde rahattır."}, {"ar": "إذا أردت أن [[تنسى]] ضجيج المدينة، فَـ ___ جمال الهدوء في القرية.", "ans": "تذكَّر", "tr": "Şehrin gürültüsünü unutmak istiyorsan köydeki sessizliğin güzelliğini hatırla."}, {"ar": "لكل [[مشكلة]] في الحياة ___ مناسب.", "ans": "حلّ", "tr": "Hayattaki her sorunun uygun bir çözümü vardır."}]}, {"t": "sel", "ar": "اكتب مرادف ما تحته خط مما بين قوسين", "tr": "Altı çizili sözcüğün eş anlamlısını seç (bir sözcük fazladır).", "bank": ["أُرجِّح", "لِسوء الحظ", "تلذَّذ", "تُمضي", "يجب", "اللطيف", "أكره"], "items": [{"ar": "في الريف [[يستمتع]] الزائر بالجو اللطيف والهواء العليل.", "ans": "تلذَّذ", "tr": "Köyde ziyaretçi hoş havadan zevk alır."}, {"ar": "[[تقضي]] الأسرة العطلة في الريف أو على شاطئ البحر.", "ans": "تُمضي", "tr": "Aile tatili köyde ya da sahilde geçirir."}, {"ar": "الريف مكان جميل ولكن [[مع الأسف]] الخدمات فيه قليلة.", "ans": "لِسوء الحظ", "tr": "Köy güzel ama maalesef hizmetler az."}, {"ar": "إذا أردت السباحة [[فلا بدَّ]] أن تذهب إلى شاطئ البحر.", "ans": "يجب", "tr": "Yüzmek istiyorsan sahile gitmelisin."}, {"ar": "أنا [[أُفضِّل]] البقاء في المدينة وزيارة الأسواق الكبيرة.", "ans": "أُرجِّح", "tr": "Ben şehirde kalmayı ve büyük çarşıları gezmeyi tercih ederim."}, {"ar": "في الريف يستمتع الزائر بالجو اللطيف والهواء [[العليل]].", "ans": "اللطيف", "tr": "…hafif, ferah hava."}], "not_": "«أكره» fazladan verilmiş bir çeldiricidir."}]}, {"tab": "dil", "baslik": "Dil alıştırmaları", "ar": "تدريبات لغوية", "ex": [{"t": "type", "ar": "اكتب المفرد الصحيح لكل جمع مما يلي", "tr": "Her çoğulun doğru tekilini yaz.", "items": [{"ar": "بساتين", "ans": ["بستان"]}, {"ar": "النجوم", "ans": ["النجم", "نجم"]}, {"ar": "العصافير", "ans": ["العصفور", "عصفور"]}, {"ar": "أوقات", "ans": ["وقت"]}, {"ar": "أماكن", "ans": ["مكان"]}, {"ar": "مؤسسات", "ans": ["مؤسسة"]}, {"ar": "إيجابيات", "ans": ["إيجابية"]}, {"ar": "وزارات", "ans": ["وزارة"]}, {"ar": "مشكلات", "ans": ["مشكلة"]}]}, {"t": "order", "ar": "رتب الكلمات التالية لتكون جملة مفيدة", "tr": "Kelimeleri sırala, anlamlı cümle kur.", "items": [{"words": ["مكان", "الأزهار", "تملؤه", "البساتين", "و", "جميل", "الريف"], "ans": ["الريف", "مكان", "جميل", "تملؤه", "البساتين", "و", "الأزهار"], "tr": "Köy; bahçelerin ve çiçeklerin kapladığı güzel bir yerdir."}, {"words": ["المدينة", "كثيراً", "نجد", "في", "المستشفيات", "من", "والجامعات"], "ans": ["نجد", "كثيراً", "من", "المستشفيات", "والجامعات", "في", "المدينة"], "tr": "Şehirde çok sayıda hastane ve üniversite buluruz."}, {"words": ["هل", "الضجيج", "و", "في", "انعدام", "نسيت", "الهدوء", "المدينة"], "ans": ["هل", "نسيت", "الضجيج", "و", "انعدام", "الهدوء", "في", "المدينة"], "tr": "Şehirdeki gürültüyü ve sessizliğin yokluğunu unuttun mu?"}, {"words": ["أكثر", "أحب", "أنا", "من", "الريف", "المدينة"], "ans": ["أنا", "أحب", "المدينة", "أكثر", "من", "الريف"], "tr": "Ben şehri köyden daha çok severim."}, {"words": ["مكان", "الريف", "للعطلة", "مناسب", "للعمل", "والمدينة"], "ans": ["الريف", "مكان", "مناسب", "للعطلة", "والمدينة", "للعمل"], "tr": "Köy tatil için, şehir iş için uygun bir yerdir."}, {"words": ["هل", "الريف", "فكرت في", "مقارنة", "ارتفاع", "مع", "أسعار", "المدينة"], "ans": ["هل", "فكرت في", "مقارنة", "ارتفاع", "أسعار", "المدينة", "مع", "الريف"], "tr": "Şehirdeki fiyat yüksekliğini köyle karşılaştırmayı düşündün mü?"}]}, {"t": "cls", "ar": "املأ الجدول الآتي بالمطلوب", "tr": "İfadeleri doğru sütuna yerleştir.", "cats": ["إيجابيات الريف", "إيجابيات المدينة", "سلبيات الريف", "سلبيات المدينة"], "items": [{"ar": "ارتفاع الأسعار", "cat": 3, "tr": "fiyat yüksekliği"}, {"ar": "مستشفيات قليلة ومواصلات عامة قليلة", "cat": 2, "tr": "az hastane ve az toplu taşıma"}, {"ar": "ماء نقي وطقس معتدل", "cat": 0, "tr": "berrak su, ılıman iklim"}, {"ar": "هواء عليل", "cat": 0, "tr": "ferah hava"}, {"ar": "مراكز تسوق كبرى", "cat": 1, "tr": "büyük alışveriş merkezleri"}, {"ar": "مناسب للعطلة وأوقات الفراغ", "cat": 0, "tr": "tatil ve boş vakitler için uygun"}, {"ar": "مواصلات عامة ومترو الأنفاق", "cat": 1, "tr": "toplu taşıma ve metro"}, {"ar": "مليء بالبساتين والأشجار", "cat": 0, "tr": "bahçe ve ağaçlarla dolu"}, {"ar": "فرص عمل كثيرة", "cat": 1, "tr": "çok iş fırsatı"}, {"ar": "تلوث الهواء", "cat": 3, "tr": "hava kirliliği"}, {"ar": "الازدحام", "cat": 3, "tr": "kalabalık"}]}, {"t": "write", "ar": "كتابة", "tr": "Yazma çalışmaları (kendi cümlelerinle).", "items": [{"ar": "ضع عنواناً جديداً للنص السابق، ثم ضع عنواناً للفقرات الفرعية.", "tr": "Metne yeni bir başlık, alt paragraflara da başlıklar koy.", "ex": "الريف والمدينة: لكلٍّ مزاياه. (فقرات: جمال الريف — خدمات المدينة — سلبيات المدينة — الهجرة الداخلية)"}, {"ar": "لخِّص النص السابق في خمسة أفكار فرعية، كل فكرة منها في جملة واحدة.", "tr": "Metni beş alt fikirde özetle; her fikir tek cümle olsun.", "ex": "١) الريف جميل وهادئ. ٢) لكن خدماته قليلة. ٣) المدينة فيها كل الخدمات. ٤) لكن فيها ازدحام وتلوث. ٥) كثيرون يهاجرون من الريف إلى المدينة."}, {"ar": "اكتب مرادف ما تحته خط واستخدمه في جمل: [[يستمتع]] — [[تقضي]] — [[مع الأسف]] — [[فلا بدَّ]] — [[أُفضِّل]]", "tr": "Yukarıdaki kalıpları kendi cümlelerinde kullan.", "ex": "أُفضِّل قضاء العطلة في الريف، ولكن مع الأسف لا توجد فيه مستشفيات كبيرة."}]}]}]};
+var PFX = "k2u" + U.no + ":";
+var ST = {}; try { ST = JSON.parse(localStorage.getItem(PFX+"st") || "{}"); } catch(e) { ST = {}; }
+function kaydet(){ try { localStorage.setItem(PFX+"st", JSON.stringify(ST)); } catch(e){} }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function norm(s){ return String(s).replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[«»"“”.,؟?!:؛،\s]+/g,""); }
+function ul(s){ return esc(s).replace(/\[\[(.+?)\]\]/g,"<u>$1</u>"); }
+function toast(m){ var t=document.getElementById("toast"); t.textContent=m; t.className="toast g"; clearTimeout(toast.h); toast.h=setTimeout(function(){t.className="toast";},1400); }
+function puan(){ var n=0; for (var k in ST.ok||{}) n+= (ST.ok[k]?1:0); document.getElementById("puan").textContent="★ "+n; }
+function ok(key){ ST.ok=ST.ok||{}; if(!ST.ok[key]){ ST.ok[key]=1; kaydet(); puan(); } }
+function seed(n){ var s=n*9301+49297; return function(){ s=(s*9301+49297)%233280; return s/233280; }; }
+function kar(a,sd){ var r=seed(sd), b=a.slice(); for(var i=b.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+function ses(t){ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t.replace(/[﴿﴾]/g,"")); u.lang="ar-SA"; u.rate=.85; speechSynthesis.speak(u);}catch(e){ toast("Bu tarayıcıda sesli okuma yok"); } }
+
+var TABLAR = [["metin","Metin","النَّصُّ"],["kelime","Kelimeler","المُفْرَداتُ"]];
+U.bolumler.forEach(function(b){ TABLAR.push([b.tab,b.baslik,b.ar]); });
+TABLAR.push(["sinav","Kelime sınavı","الاخْتِبارُ"]);
+var AKTIF = ST.tab || "metin";
+
+function sekmeler(){ var h=""; TABLAR.forEach(function(t){ h+='<button role="tab" aria-selected="'+(t[0]===AKTIF)+'" data-t="'+t[0]+'">'+esc(t[1])+'</button>'; });
+  var n=document.getElementById("sekmeler"); n.innerHTML=h; n.onclick=function(e){ var b=e.target.closest("button"); if(!b) return; AKTIF=b.dataset.t; ST.tab=AKTIF; kaydet(); ciz(); window.scrollTo(0,0); }; }
+
+/* ---------------- METİN ---------------- */
+function metin(){
+  var h='<div class="kart"><h2>'+esc(U.tr)+'<span class="ar">'+esc(U.ar)+'</span></h2>';
+  h+='<div class="hazirlik">'; U.hazirlik.forEach(function(a,i){ h+='<div class="ar">• '+esc(a)+'</div><small>'+esc(U.hazirlik_tr[i])+'</small>'; }); h+='</div>';
+  h+='<p class="yonerge" style="margin-top:10px">Cümleye dokunarak Türkçesini aç/kapat. 🔊 ile Arapça sesli okutabilirsin (tarayıcıda Arapça ses varsa).</p>';
+  h+='<div class="arac"><button class="btn" id="tumBtn" type="button">Tüm çevirileri göster</button><button class="btn" id="kucukBtn" type="button">A−</button><button class="btn" id="buyukBtn" type="button">A+</button><button class="btn" id="ozetBtn" type="button">Özet (TR)</button></div>';
+  h+='<div class="ozet" id="ozet">'+esc(U.ozet)+'</div></div>';
+  h+='<div class="kart"><div class="arb" id="metinAlan">';
+  var n=0;
+  U.metin.forEach(function(b){
+    if(b.k==="h"){ h+='<div class="baslikbant">'+esc(b.t)+'</div>'; return; }
+    if(b.k==="n"){ h+='<p class="par">'; b.s.forEach(function(s){ n++; h+='<span class="cumle" data-i="'+n+'">'+esc(s[0])+'</span> <button class="ses" type="button" data-s="'+esc(s[0])+'" title="Sesli oku">🔊</button><span class="cev" id="c'+n+'">'+esc(s[1])+'</span> '; }); h+='</p>'; }
+    else if(b.k==="d"){ n++; h+='<div class="dlg"><span class="kim">'+esc(b.who)+' :</span><div><span class="cumle" data-i="'+n+'">'+esc(b.ar)+'</span> <button class="ses" type="button" data-s="'+esc(b.ar)+'">🔊</button><span class="cev" id="c'+n+'">'+esc(b.tr)+'</span></div></div>'; }
+    else if(b.k==="a"){ n++; h+='<div class="ayet"><span class="cumle" data-i="'+n+'">'+esc(b.ar)+'</span><span class="cev" id="c'+n+'">'+esc(b.tr)+'</span></div>'; }
+  });
+  h+='</div></div>'; return h;
+}
+function metinOlay(){
+  var a=document.getElementById("metinAlan"); if(!a) return;
+  a.addEventListener("click",function(e){
+    var s=e.target.closest(".ses"); if(s){ ses(s.dataset.s); return; }
+    var c=e.target.closest(".cumle"); if(c){ var t=document.getElementById("c"+c.dataset.i); t.classList.toggle("goster"); c.classList.toggle("acik"); }
+  });
+  var set=function(id,fn){ var b=document.getElementById(id); if(b) b.onclick=fn; };
+  set("tumBtn",function(){ a.classList.toggle("tumunu"); this.textContent=a.classList.contains("tumunu")?"Çevirileri gizle":"Tüm çevirileri göster"; this.classList.toggle("on"); });
+  set("kucukBtn",function(){ boyut(-.15); }); set("buyukBtn",function(){ boyut(.15); }); set("ozetBtn",function(){ document.getElementById("ozet").classList.toggle("acik"); });
+}
+function boyut(d){ var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--arpt"))||1.7; v=Math.max(1.1,Math.min(2.6,v+d)); document.documentElement.style.setProperty("--arpt",v+"rem"); }
+
+/* ---------------- KELİMELER ---------------- */
+function kelime(){
+  var h='<div class="kart"><h2>Kelimeler<span class="ar">المُفْرَداتُ</span></h2><p class="yonerge">Arapça sözcüğe dokun, anlamını gör. Kendini sına: anlamları gizli tut. Toplam '+U.kelime.length+' sözcük/kalıp.</p>';
+  h+='<div class="arac"><input class="ara" id="ara" placeholder="Ara (Arapça veya Türkçe)…"><button class="btn" id="hepsiBtn" type="button">Hepsinin anlamını göster</button></div><div class="kl" id="kl">';
+  U.kelime.forEach(function(k,i){ h+='<div class="k" data-i="'+i+'"><span class="a">'+esc(k[0])+'</span><span class="t">'+esc(k[1])+'</span></div>'; });
+  return h+'</div></div>';
+}
+function kelimeOlay(){
+  var kl=document.getElementById("kl"); if(!kl) return;
+  kl.onclick=function(e){ var k=e.target.closest(".k"); if(k) k.classList.toggle("ac"); };
+  document.getElementById("hepsiBtn").onclick=function(){ kl.classList.toggle("hepsi"); this.textContent=kl.classList.contains("hepsi")?"Anlamları gizle":"Hepsinin anlamını göster"; this.classList.toggle("on"); };
+  document.getElementById("ara").oninput=function(){ var q=norm(this.value).toLowerCase(), q2=this.value.toLowerCase().trim();
+    [].forEach.call(kl.children,function(c){ var k=U.kelime[c.dataset.i]; var m=!q2 || norm(k[0]).indexOf(q)>-1 || k[1].toLowerCase().indexOf(q2)>-1; c.style.display=m?"":"none"; }); };
+}
+
+/* ---------------- ALIŞTIRMALAR ---------------- */
+function baslikEx(ex,no){ return '<h3><span class="sirano">'+no+'.</span><span class="ar" style="font-size:1.4rem">'+esc(ex.ar)+'</span></h3><p class="yonerge">'+esc(ex.tr||"")+'</p>'; }
+function bolum(b){
+  var h='<div class="kart"><h2>'+esc(b.baslik)+'<span class="ar">'+esc(b.ar)+'</span></h2><p class="yonerge">Her alıştırmada cevabını seç/yaz; doğru ilk denemeler ★ kazandırır.</p></div>';
+  b.ex.forEach(function(ex,ei){ var id=b.tab+"."+ei; h+='<section class="kart" data-id="'+id+'" data-t="'+ex.t+'">'+baslikEx(ex,ei+1)+EX[ex.t](ex,id)+'</section>'; });
+  return h;
+}
+var EX = {};
+EX.tf = function(ex,id){ var h=""; ex.items.forEach(function(it,i){
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+esc(it.ar)+'</div><div class="trs">'+esc(it.tr)+'</div><div class="secenekler"><button class="sec" data-v="1" type="button">صَحيحٌ ✓</button><button class="sec" data-v="0" type="button">خَطَأٌ ✗</button></div><div class="not" id="n_'+id+'_'+i+'"></div></div>'; }); return h; };
+EX.mc = function(ex,id){ var h=""; ex.items.forEach(function(it,i){
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+esc(it.q)+'</div><div class="secenekler">'; it.opts.forEach(function(o,j){ h+='<button class="sec" data-v="'+j+'" type="button">'+esc(o)+'</button>'; }); h+='</div><div class="not" id="n_'+id+'_'+i+'"></div></div>'; }); return h; };
+EX.qa = function(ex,id){ var h=""; ex.items.forEach(function(it,i){ var k=PFX+"w."+id+"."+i; var v=(ST.w&&ST.w[k])||"";
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+esc(it.ar)+'</div><div class="trs">'+esc(it.tr)+'</div><textarea data-k="'+k+'" placeholder="Cevabını buraya yaz (isteğe bağlı)…">'+esc(v)+'</textarea><div class="arac" style="margin-top:6px"><button class="btn gos" type="button">Örnek cevabı göster</button></div><div class="not"><div class="ar" style="font-size:1.3rem">'+esc(it.cev)+'</div>'+esc(it.cevtr)+'</div></div>'; }); return h; };
+EX.write = function(ex,id){ var h=""; ex.items.forEach(function(it,i){ var k=PFX+"w."+id+"."+i; var v=(ST.w&&ST.w[k])||"";
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+ul(it.ar)+'</div><div class="trs">'+esc(it.tr||"")+'</div><textarea data-k="'+k+'" placeholder="Kendi cümleni yaz…">'+esc(v)+'</textarea><div class="arac" style="margin-top:6px"><button class="btn gos" type="button">Örnek cümleyi göster</button></div><div class="not"><div class="ar" style="font-size:1.3rem">'+esc(it.ex)+'</div></div></div>'; }); return h; };
+EX.sel = function(ex,id){ var bank=kar(ex.bank,id.length*7+ex.items.length); var h='<div class="bank">'; bank.forEach(function(w){ h+='<span>'+esc(w)+'</span>'; }); h+='</div>';
+  ex.items.forEach(function(it,i){ var sel='<select class="bosluk" data-a="'+esc(it.ans)+'"><option value="">…</option>'; bank.forEach(function(w){ sel+='<option>'+esc(w)+'</option>'; }); sel+='</select>';
+    var s=ul(it.ar); if(s.indexOf("___")>-1) s=s.replace("___",sel); else s+=" "+sel;
+    h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+s+'</div><div class="trs">'+esc(it.tr||"")+'</div></div>'; });
+  h+='<div class="arac"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; if(ex.not_) h+='<div class="not goster">'+esc(ex.not_)+'</div>'; return h; };
+EX.type = function(ex,id){ var h=""; ex.items.forEach(function(it,i){ h+='<div class="satir" data-i="'+i+'"><span class="a">'+esc(it.ar)+'</span><input class="yaz" data-a="'+esc(it.ans.join("|"))+'" placeholder="…" autocomplete="off"></div>'; });
+  return h+'<div class="arac" style="margin-top:8px"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; };
+EX.cls = function(ex,id){ var h='<div class="bank">'; ex.cats.forEach(function(c){ h+='<span>'+esc(c)+'</span>'; }); h+='</div>';
+  var items=ex.items.map(function(it,i){return [it,i];}); kar(items,id.length*11).forEach(function(p){ var it=p[0], i=p[1]; var sel='<select class="bosluk" data-a="'+it.cat+'"><option value="">…</option>'; ex.cats.forEach(function(c,j){ sel+='<option value="'+j+'">'+esc(c)+'</option>'; }); sel+='</select>';
+    h+='<div class="satir" data-i="'+i+'">'+sel+'<span class="a">'+esc(it.ar)+' <small style="font:13px var(--govde);color:var(--soluk)">'+esc(it.tr||"")+'</small></span></div>'; });
+  h+='<div class="arac" style="margin-top:8px"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; if(ex.not_) h+='<div class="not goster">'+esc(ex.not_)+'</div>'; return h; };
+EX.seq = function(ex,id){ var h=""; var n=ex.items.length; kar(ex.items.map(function(it,i){return [it,i];}),id.length*13+3).forEach(function(p){ var it=p[0], i=p[1]; var sel='<select class="bosluk" data-a="'+it.n+'"><option value="">#</option>'; for(var k=1;k<=n;k++) sel+='<option>'+k+'</option>'; sel+='</select>';
+    h+='<div class="satir" data-i="'+i+'">'+sel+'<span class="a">'+esc(it.ar)+'</span></div>'; });
+  return h+'<div class="arac" style="margin-top:8px"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; };
+EX.order = function(ex,id){ var h=""; ex.items.forEach(function(it,i){
+  var tk=kar(it.words,i*31+id.length); var b=""; tk.forEach(function(w,j){ b+='<button type="button" data-j="'+j+'">'+esc(w)+'</button>'; });
+  h+='<div class="soru oso" data-i="'+i+'" data-a="'+esc(it.ans.join("|"))+'"><div class="trs">'+(i+1)+'. '+esc(it.tr||"")+'</div><div class="tok hedef"></div><div class="tok havuz">'+b+'</div><div class="arac"><button class="btn birincil kontrol" type="button">Kontrol</button><button class="btn sifirla" type="button">Sıfırla</button><button class="btn goster" type="button">Cevabı göster</button></div><div class="sonuc"></div></div>'; }); return h; };
+
+function isaret(el,d){ el.classList.remove("d","y"); if(d!==null) el.classList.add(d?"d":"y"); }
+function olayEx(root){
+  root.querySelectorAll("section.kart[data-id]").forEach(function(sec){
+    var id=sec.dataset.id, t=sec.dataset.t, ex=exBul(id);
+    if(t==="tf"||t==="mc"){
+      sec.querySelectorAll(".soru").forEach(function(q){ var i=+q.dataset.i, it=ex.items[i], nt=q.querySelector(".not");
+        q.querySelectorAll(".sec").forEach(function(b){ b.onclick=function(){ var key=id+"."+i; var v=+b.dataset.v; var dogru= t==="tf" ? (!!v)===it.ans : v===it.ans;
+          q.querySelectorAll(".sec").forEach(function(x){x.classList.remove("d","y");}); b.classList.add(dogru?"d":"y");
+          if(!dogru){ var dd= t==="tf" ? q.querySelector('.sec[data-v="'+(it.ans?1:0)+'"]') : q.querySelector('.sec[data-v="'+it.ans+'"]'); if(dd) dd.classList.add("d"); }
+          nt.className="not goster "+(dogru?"d":"y"); nt.innerHTML=(dogru?"✓ Doğru. ":"✗ Doğrusu işaretlendi. ")+esc(it.not_||"");
+          if(dogru){ if(!(ST.once&&ST.once[key])){ ST.once=ST.once||{}; ST.once[key]=1; ok(key); } toast("★ +1"); } }; }); });
+    } else if(t==="qa"||t==="write"){
+      sec.querySelectorAll(".soru").forEach(function(q){ var g=q.querySelector(".gos"), nt=q.querySelector(".not"), ta=q.querySelector("textarea");
+        g.onclick=function(){ nt.classList.toggle("goster"); }; ta.oninput=function(){ ST.w=ST.w||{}; ST.w[ta.dataset.k]=ta.value; kaydet(); if(ta.value.trim().length>8) ok("w"+ta.dataset.k); }; });
+    } else if(t==="sel"||t==="cls"||t==="seq"||t==="type"){
+      var kont=sec.querySelector(".kontrol"), gos=sec.querySelector(".goster"), sn=sec.querySelector(".sonuc");
+      var alan=function(){ return t==="type"? sec.querySelectorAll("input.yaz") : sec.querySelectorAll("select.bosluk"); };
+      kont.onclick=function(){ var d=0,top=0; alan().forEach(function(el,idx){ top++; var val=el.value, a=el.dataset.a, good;
+          if(t==="type"){ good=a.split("|").some(function(x){ return norm(x)===norm(val); }); } else if(t==="sel"){ good=norm(val)===norm(a); } else { good=val!=="" && val===a; }
+          isaret(el,val===""?null:good); if(good){ d++; var key=id+"."+idx; if(!(ST.once&&ST.once[key])){ ST.once=ST.once||{}; ST.once[key]=1; ok(key); } } });
+        sn.className="sonuc "+(d===top?"d":"y"); sn.textContent=d+" / "+top+" doğru"+(d===top?" — aferin!":""); if(d===top) toast("★ Tamam!"); };
+      gos.onclick=function(){ alan().forEach(function(el){ var a=el.dataset.a; if(t==="type"){ el.value=a.split("|")[0]; } else if(t==="sel"){ el.value=a; } else { el.value=a; } isaret(el,true); }); };
+    } else if(t==="order"){
+      sec.querySelectorAll(".oso").forEach(function(q){ var hed=q.querySelector(".hedef"), hav=q.querySelector(".havuz"), sn=q.querySelector(".sonuc"); var ans=q.dataset.a.split("|"); var i=+q.dataset.i;
+        function tikla(b){ if(b.parentNode===hav){ var c=b.cloneNode(true); c.dataset.src=b.dataset.j; hed.appendChild(c); b.classList.add("kul"); } else { var s=hav.querySelector('[data-j="'+b.dataset.src+'"]'); if(s) s.classList.remove("kul"); b.remove(); } sn.textContent=""; hed.style.borderColor=""; }
+        q.onclick=function(e){ var b=e.target.closest(".tok button"); if(b) tikla(b); };
+        q.querySelector(".sifirla").onclick=function(){ hed.innerHTML=""; hav.querySelectorAll("button").forEach(function(x){x.classList.remove("kul");}); sn.textContent=""; };
+        q.querySelector(".kontrol").onclick=function(){ var w=[].map.call(hed.children,function(x){return x.textContent;}); var good=norm(w.join(""))===norm(ans.join("")); sn.className="sonuc "+(good?"d":"y"); sn.textContent=good?"✓ Doğru!":"✗ Tekrar dene"; if(good){ var key=id+"."+i; if(!(ST.once&&ST.once[key])){ ST.once=ST.once||{}; ST.once[key]=1; ok(key); } toast("★ +1"); } };
+        q.querySelector(".goster").onclick=function(){ sn.className="sonuc d"; sn.textContent=ans.join(" "); sn.style.fontFamily="var(--arap)"; sn.style.fontSize="1.4rem"; sn.style.direction="rtl"; };
+      });
+    }
+  });
+}
+function exBul(id){ var p=id.split("."); var b=U.bolumler.filter(function(x){return x.tab===p[0];})[0]; return b.ex[+p[1]]; }
+
+/* ---------------- SINAV ---------------- */
+var SV=null;
+function sinavYeni(){ var pool=U.kelime.filter(function(k){ return k[1].length<46; }); var r=seed(Date.now()%9973); var q=[]; var idx=pool.map(function(_,i){return i;});
+  for(var i=idx.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+  idx.slice(0,Math.min(10,pool.length)).forEach(function(i,n){ var yanlis=[]; var k=0; while(yanlis.length<3 && k<200){ var c=pool[Math.floor(r()*pool.length)][1]; if(c!==pool[i][1] && yanlis.indexOf(c)<0) yanlis.push(c); k++; }
+    var opts=yanlis.concat([pool[i][1]]); for(var a=opts.length-1;a>0;a--){ var b=Math.floor(r()*(a+1)); var tt=opts[a]; opts[a]=opts[b]; opts[b]=tt; } q.push({ar:pool[i][0],opts:opts,ans:pool[i][1]}); });
+  SV={q:q,n:0,d:0,bitti:false}; }
+function sinav(){ if(!SV) sinavYeni(); var h='<div class="kart"><h2>Kelime sınavı<span class="ar">الاخْتِبارُ</span></h2><p class="yonerge">Arapça sözcüğün Türkçe karşılığını seç. 10 soru.</p><div class="ilerle"><i style="width:'+Math.round(SV.n/SV.q.length*100)+'%"></i></div>';
+  if(SV.n>=SV.q.length){ h+='<h3>Sonuç: '+SV.d+' / '+SV.q.length+'</h3><div class="arac"><button class="btn birincil" id="yeniSinav" type="button">Yeni sınav</button></div></div>'; return h; }
+  var q=SV.q[SV.n]; h+='<div class="soru"><div class="ar" style="font-size:2.1rem;text-align:center">'+esc(q.ar)+'</div><div class="secenekler" style="direction:ltr;justify-content:center">'; q.opts.forEach(function(o){ h+='<button class="sec sv" style="font:1.05rem var(--govde)" type="button">'+esc(o)+'</button>'; }); h+='</div></div></div>'; return h; }
+function sinavOlay(){ var y=document.getElementById("yeniSinav"); if(y) y.onclick=function(){ SV=null; ciz(); };
+  document.querySelectorAll(".sv").forEach(function(b){ b.onclick=function(){ var q=SV.q[SV.n]; var dogru=b.textContent===q.ans; b.classList.add(dogru?"d":"y"); if(dogru){ SV.d++; ok("sv"+q.ar); } else { document.querySelectorAll(".sv").forEach(function(x){ if(x.textContent===q.ans) x.classList.add("d"); }); }
+    document.querySelectorAll(".sv").forEach(function(x){x.disabled=true;}); setTimeout(function(){ SV.n++; ciz(); },dogru?500:1300); }; }); }
+
+/* ---------------- ÇİZİM ---------------- */
+function ciz(){ sekmeler(); var a=document.getElementById("ana"), h="";
+  if(AKTIF==="metin") h=metin(); else if(AKTIF==="kelime") h=kelime(); else if(AKTIF==="sinav") h=sinav();
+  else { var b=U.bolumler.filter(function(x){return x.tab===AKTIF;})[0]; h=b?bolum(b):""; }
+  a.innerHTML=h; if(AKTIF==="metin") metinOlay(); else if(AKTIF==="kelime") kelimeOlay(); else if(AKTIF==="sinav") sinavOlay(); else olayEx(a); puan(); }
+function tema(){ var r=document.documentElement; var k=localStorage.getItem("k2tema"); if(k) r.setAttribute("data-theme",k); }
+document.getElementById("temaBtn").onclick=function(){ var r=document.documentElement; var d=r.getAttribute("data-theme")==="dark"|| (!r.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches); var n=d?"light":"dark"; r.setAttribute("data-theme",n); try{localStorage.setItem("k2tema",n);}catch(e){} };
+tema(); ciz();
+</script></body></html>

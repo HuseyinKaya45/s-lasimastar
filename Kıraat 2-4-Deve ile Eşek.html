@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deve ile Eşek · Kıraat 2 · 4. Ünite</title>
+<meta name="description" content="Kıraat 2. Kitap, 4. ünite (الجمل والحمار): okuma metni, kelimeler ve etkileşimli alıştırmalar">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap');
+:root{
+  --baslik:"Cormorant Garamond",Georgia,serif; --govde:"Source Sans 3","Segoe UI",system-ui,sans-serif; --arap:"Scheherazade New","Amiri","Traditional Arabic","Geeza Pro",serif;
+  --bg:#f6f1e6; --yuzey:#fffdf7; --yumusak:#efe7d6; --cizgi:#e2d8c3; --murekkep:#2a2823; --soluk:#6d675b; --vurgu:#1e6b58; --vurgu-acik:#d7ebe4; --altin:#a8781f; --altin-acik:#f6e7c4;
+  --dogru:#2c7a4b; --dogru-acik:#dcf0e2; --yanlis:#b23c2a; --yanlis-acik:#f8e0da; --golge:0 1px 2px rgba(60,45,20,.06),0 6px 18px rgba(60,45,20,.07); --arpt:1.7rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141716;--yuzey:#1d2120;--yumusak:#252a29;--cizgi:#343b39;--murekkep:#ebe6da;--soluk:#a49f93;--vurgu:#63c4a8;--vurgu-acik:#1f3a33;--altin:#e2b35a;--altin-acik:#3a3020;--dogru:#6fcf91;--dogru-acik:#1e3a28;--yanlis:#f08672;--yanlis-acik:#43231d;--golge:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{--bg:#141716;--yuzey:#1d2120;--yumusak:#252a29;--cizgi:#343b39;--murekkep:#ebe6da;--soluk:#a49f93;--vurgu:#63c4a8;--vurgu-acik:#1f3a33;--altin:#e2b35a;--altin-acik:#3a3020;--dogru:#6fcf91;--dogru-acik:#1e3a28;--yanlis:#f08672;--yanlis-acik:#43231d;--golge:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--murekkep);font:16px/1.55 var(--govde)}
+button,select,textarea,input{font:inherit;color:inherit}button{cursor:pointer}
+.ar{font-family:var(--arap);direction:rtl;text-align:right}
+header.ust{position:sticky;top:0;z-index:5;background:var(--yuzey);border-bottom:1px solid var(--cizgi)}
+.ust-ic{max-width:900px;margin:auto;padding:10px 14px 0}
+.ust-satir{display:flex;align-items:center;gap:10px}
+.logo{flex:1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.logo h1{margin:0;font:700 1.45rem var(--baslik)}.logo .ar{font-size:1.4rem;color:var(--vurgu)}
+.logo small{color:var(--soluk)}
+.puan{background:var(--altin-acik);color:var(--altin);border-radius:99px;padding:3px 12px;font-weight:700}
+.ikon-btn{border:1px solid var(--cizgi);background:var(--yumusak);border-radius:8px;padding:4px 10px}
+.sekmeler{display:flex;gap:2px;overflow-x:auto;margin-top:8px}
+.sekmeler button{border:0;background:none;padding:9px 13px;border-bottom:3px solid transparent;color:var(--soluk);white-space:nowrap;font-weight:600}
+.sekmeler button[aria-selected=true]{color:var(--vurgu);border-color:var(--vurgu)}
+main{max-width:900px;margin:auto;padding:16px 14px 80px}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:14px;box-shadow:var(--golge);padding:16px 18px;margin:0 0 16px}
+h2{font:700 1.5rem var(--baslik);margin:0 0 4px}h2 .ar{font-size:1.5rem;color:var(--vurgu);margin-inline-start:8px}
+h3{margin:0 0 4px;font-size:1.05rem}.yonerge{color:var(--soluk);margin:0 0 10px}
+.arb{font-family:var(--arap);font-size:var(--arpt);line-height:2.1;direction:rtl;text-align:right}
+.hazirlik{display:grid;gap:4px;border-inline-start:4px solid var(--altin);padding-inline-start:12px;background:var(--altin-acik);border-radius:8px;padding-block:8px}
+.hazirlik .ar{font-size:1.35rem}.hazirlik small{color:var(--soluk)}
+.arac{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.btn{border:1px solid var(--cizgi);background:var(--yumusak);border-radius:9px;padding:6px 13px;font-weight:600}
+.btn.on{background:var(--vurgu);color:#fff;border-color:var(--vurgu)}.btn.birincil{background:var(--vurgu);color:#fff;border-color:var(--vurgu)}
+.cumle{cursor:pointer;border-radius:8px;padding:2px 6px;display:inline}
+.cumle:hover{background:var(--vurgu-acik)}.cumle.acik{background:var(--vurgu-acik)}
+.cev{display:none;direction:ltr;text-align:left;font:15px/1.5 var(--govde);color:var(--soluk);margin:2px 0 10px;padding:6px 10px;background:var(--yumusak);border-radius:8px}
+.tumunu .cev,.cev.goster{display:block}
+.par{margin:0 0 12px}
+.dlg{display:grid;grid-template-columns:1fr;gap:2px;margin:8px 0}
+.kim{font:700 1.15rem var(--arap);color:var(--altin)}
+.ayet{background:var(--vurgu-acik);border-radius:10px;padding:8px 14px;margin:10px 0}
+.baslikbant{text-align:center;color:var(--altin);font-weight:700;margin:18px 0 6px}
+.ses{border:0;background:none;font-size:1.05rem;opacity:.7}
+.ozet{background:var(--yumusak);border-radius:10px;padding:8px 12px;margin-top:10px;display:none}.ozet.acik{display:block}
+.soru{border-top:1px dashed var(--cizgi);padding:12px 0}.soru:first-of-type{border-top:0}
+.soru .ar{font-size:1.45rem;line-height:1.9}.soru .trs{color:var(--soluk);font-size:.92rem;direction:ltr;text-align:left}
+.secenekler{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;justify-content:flex-end;direction:rtl}
+.sec{border:1.5px solid var(--cizgi);background:var(--yuzey);border-radius:10px;padding:6px 14px;font:1.25rem var(--arap)}
+.sec:hover{border-color:var(--vurgu)}
+.sec.d{background:var(--dogru-acik);border-color:var(--dogru)}.sec.y{background:var(--yanlis-acik);border-color:var(--yanlis)}
+.not{display:none;margin-top:6px;padding:6px 10px;border-radius:8px;font-size:.93rem;background:var(--yumusak);direction:ltr;text-align:left}.not.goster{display:block}
+.not.d{background:var(--dogru-acik)}.not.y{background:var(--yanlis-acik)}
+u{text-decoration-color:var(--altin);text-decoration-thickness:2px;text-underline-offset:5px}
+select.bosluk{font:1.15rem var(--arap);border:1.5px solid var(--cizgi);border-radius:8px;background:var(--yuzey);padding:2px 6px;max-width:100%}
+select.bosluk.d,input.d,textarea.d{background:var(--dogru-acik);border-color:var(--dogru)}select.bosluk.y,input.y{background:var(--yanlis-acik);border-color:var(--yanlis)}
+input.yaz{font:1.3rem var(--arap);direction:rtl;border:1.5px solid var(--cizgi);border-radius:8px;padding:3px 10px;width:12em;max-width:100%;background:var(--yuzey)}
+textarea{width:100%;min-height:70px;border:1.5px solid var(--cizgi);border-radius:10px;padding:8px 10px;background:var(--yuzey);font:1.25rem/1.8 var(--arap);direction:rtl}
+.bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;direction:rtl;margin:0 0 10px}
+.bank span{background:var(--altin-acik);border-radius:8px;padding:2px 10px;font:1.15rem var(--arap)}
+.tok{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;direction:rtl;min-height:44px;padding:6px;border-radius:10px}
+.tok.hedef{border:2px dashed var(--cizgi);background:var(--yumusak);margin:6px 0}
+.tok button{border:1.5px solid var(--cizgi);background:var(--yuzey);border-radius:9px;padding:3px 12px;font:1.3rem var(--arap)}
+.tok button.kul{opacity:.3;pointer-events:none}
+.sonuc{font-weight:700;margin:6px 0 0}.sonuc.d{color:var(--dogru)}.sonuc.y{color:var(--yanlis)}
+.satir{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;direction:rtl;padding:6px 0;border-top:1px dashed var(--cizgi)}
+.satir:first-of-type{border-top:0}.satir .a{font:1.4rem var(--arap);flex:1;min-width:10em}
+.sirano{font-weight:700;color:var(--soluk);margin:0 6px}
+.kl{display:grid;grid-template-columns:1fr;gap:6px}
+.kl .k{display:flex;justify-content:space-between;gap:12px;align-items:baseline;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;padding:8px 14px;cursor:pointer;direction:rtl}
+.kl .k .a{font:1.5rem var(--arap)}.kl .k .t{direction:ltr;color:var(--vurgu);font-weight:600;text-align:left;visibility:hidden}
+.kl.hepsi .k .t,.kl .k.ac .t{visibility:visible}
+input.ara{border:1px solid var(--cizgi);border-radius:9px;padding:6px 12px;background:var(--yuzey);min-width:12em}
+.ilerle{height:8px;background:var(--cizgi);border-radius:9px;overflow:hidden;margin:6px 0 12px}.ilerle i{display:block;height:100%;background:var(--vurgu);width:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--murekkep);color:var(--bg);padding:8px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s}.toast.g{opacity:1}
+@media(max-width:560px){.logo h1{font-size:1.2rem}.arb{font-size:1.45rem}}
+</style></head><body>
+<header class="ust"><div class="ust-ic">
+ <div class="ust-satir"><div class="logo"><h1>Deve ile Eşek</h1><span class="ar">الجمل والحمار</span><small>Kıraat 2 · 4. Ünite · s. 24-29</small></div>
+ <span class="puan" id="puan" title="Toplam puan">★ 0</span><button class="ikon-btn" id="temaBtn" type="button" title="Açık / koyu tema">☾</button></div>
+ <nav class="sekmeler" id="sekmeler" role="tablist" aria-label="Bölümler"></nav>
+</div></header>
+<main id="ana"></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+var U = {"no": 4, "slug": "Deve ile Eşek", "ar": "الجمل والحمار", "tr": "Deve ile Eşek", "sayfa": "24-29", "hazirlik": ["هل شاهدت جملاً، ماذا تعرف عنه؟", "ما الصفات التي تعرفها عن الجمل والحمار؟"], "hazirlik_tr": ["Hiç deve gördün mü, onun hakkında ne biliyorsun?", "Deve ve eşek hakkında bildiğin özellikler nelerdir?"], "ozet": "Bir kervandan kaçan deve ile eşek; eşeğin şarkı söylemesi yüzünden yakalanır. Dönüş yolunda deve, öfkeyle tehlikeli bir yerde oynayıp eşeği vadiye düşürür. Ünitede ayrıca karga hakkında kısa bir bilgi parçası ve «Tavus Kuşu» hikâyesi vardır.", "metin": [{"k": "n", "s": [["يُحكَى أنَّ جملاً وَحمارًا كانا في قافلة، وكانت هذه القافلة تسير في الغابة، فمَلّ الجمل والحمار من حياة العمل، وتَعِبَا من المَشاقِّ والأحمال كثيراً، ولذلك قرّرا الهُروب أثناء إحدى الاستراحات، وعندما سَنَحَتْ الفرصة هربا من القافلة.", "Anlatılır ki bir kervanda bir deve ile bir eşek vardı; kervan ormanda yürüyordu. Deve ile eşek çalışma hayatından bıktı, zahmetlerden ve yüklerden çok yoruldu; bu yüzden molalardan birinde kaçmaya karar verdiler ve fırsat doğunca kervandan kaçtılar."], ["بعد فترة من الزمن تفقَّد أصحاب القافلة الحيوانات المرافقة لهم فوجدوا أنّ الجمل والحمار قد هربا أثناء إحدى الاستراحات.", "Bir süre sonra kervan sahipleri beraberlerindeki hayvanları kontrol etti ve devenin ile eşeğin mola sırasında kaçtığını gördü."]]}, {"k": "n", "s": [["وبينما كان الجمل والحمار في الغابة أراد الحمار أن يغنّي؛ لأنه مبسوط، فطلب الجمل من الحمار ألاّ يغنّي، لكي لا تَلحَق القافلة بهما وتُمْسِكَهما فتُعاقبَهما عند ذلك عِقاباً شديداً.", "Deve ile eşek ormandayken eşek mutlu olduğu için şarkı söylemek istedi; deve, kervan onlara yetişip yakalamasın da o zaman şiddetli ceza vermesin diye eşekten şarkı söylememesini istedi."], ["ولكنّ الحمار رفض، وبدأ بالغِناء بصوت مرتفع، فعرف أصحاب القافلة مكان الجمل والحمار، فجاؤوا بسرعة وأخذوهما.", "Fakat eşek reddetti ve yüksek sesle şarkı söylemeye başladı; kervan sahipleri devenin ve eşeğin yerini öğrendi, hızla geldi ve onları aldı."]]}, {"k": "n", "s": [["في الطريق لا يريد الحمار أن يمشي، فقرّرت القافلة أن تحمله فوق ظَهْر الجمل، فرَفَعَت الحمارَ ووضعَته على ظهْر الجمل. غضِب الجمل غضَباً شديداً،", "Yolda eşek yürümek istemedi; kervan onu devenin sırtında taşımaya karar verdi, eşeği kaldırıp devenin sırtına koydu. Deve çok öfkelendi."], ["ثم مرّت القافلة في طريق خطير، وكان بجانب الطريق مُنْحَدَر ووادٍ عميقٌ. في هذا المكان الخطير قرر الجمل أن يرقُص ليُوقِع الحمار، فرَجا الحمار الجمل ألاّ يرقص، أو أن يُؤجِّل الرقص إلى مكان آخر، فرفض الجمل طلب الحمار، وبدأ بالرقص...", "Sonra kervan tehlikeli bir yoldan geçti; yolun yanında bir yamaç ve derin bir vadi vardı. Bu tehlikeli yerde deve, eşeği düşürmek için oynamaya karar verdi; eşek devenin oynamamasını ya da oyunu başka bir yere ertelemesini rica etti; deve eşeğin isteğini reddetti ve oynamaya başladı…"], ["وفي النهاية، سقط الحمار عن ظهر الجمل، وتَدَحْرَج إلى الوادي العميق، فانكسرت عُنُقه فمات.", "Sonunda eşek devenin sırtından düştü, derin vadiye yuvarlandı, boynu kırıldı ve öldü."]]}, {"k": "h", "t": "— ملحق 1: الغراب (Ek metin 1: Karga) —"}, {"k": "n", "s": [["الغراب: يكره معظم الناس الغراب، لأن لونه أسود، وصوته قبيح. يُصَنَّف الغراب من الحيوانات الذكيّة جداً في العالم، علماً أنّ الغراب في المرتبة السادسة بين الحيوانات الذكية بعد الكلب والحُوت والفيل والدّلفين والقِرد.", "Karga: Çoğu insan kargadan hoşlanmaz; çünkü rengi siyah, sesi çirkindir. Karga dünyanın çok zeki hayvanlarından sayılır; zeki hayvanlar arasında köpek, balina, fil, yunus ve maymundan sonra altıncı sıradadır."], ["الغراب يأكل الحشرات، إضافة إلى ذلك يأكل القمح في الأراضي الزراعية، ولذلك لا يحبه الفلاحون.", "Karga böcek yer; ayrıca tarlalardaki buğdayı yer, bu yüzden çiftçiler onu sevmez."], ["بشكل عام يعيش الغراب 59 عاماً، ولكن في بعض القصص والأساطير يُذكَر أنّ عُمْر الغراب يصل إلى مئتَي سنة أو أكثر من ذلك.", "Genel olarak karga 59 yıl yaşar; ancak bazı hikâye ve efsanelerde kargaların ömrünün iki yüz yıla ya da daha fazlasına ulaştığı söylenir."]]}, {"k": "h", "t": "— ملحق 2: الطاووس (Ek metin 2: Tavus kuşu) —"}, {"k": "n", "s": [["وقف الطاووس يوماً أمام المرآة ونظر إلى رِيشه الملوَّن الجميل ثم صاح بفَخر: «أنا أجمل مخلوق في الدنيا ويجب على الطيور أن تُطيعني وتقدّم لي ما أحتاج إليه من طعام».", "Tavus kuşu bir gün aynanın önünde durdu, renkli güzel tüylerine baktı, sonra gururla bağırdı: «Ben dünyanın en güzel yaratığıyım; kuşların bana itaat etmesi ve ihtiyacım olan yiyeceği getirmesi gerekir.»"], ["انتظر الطاووس أن تسرع الطيور الى طاعته، ولكنها لم تفعل، فظهَر عليه الغضب وجاء إلى البطّة وقال: «هيّا! قدِّمي إليّ طعامك، فأنا أجمل الطيور.» قالت البطة: «ابحث عن طعامك بنفسك».", "Tavus kuşu kuşların itaate koşmasını bekledi ama koşmadılar; öfkelendi, ördeğe gelip dedi ki: «Haydi! Yiyeceğini bana sun, çünkü ben kuşların en güzeliyim.» Ördek: «Yiyeceğini kendin ara» dedi."], ["شاهد الطاووس نَملة تحمل حَبّة قمح، فقال لها: إذا أعطيتني حبّة القمح أعطيتك ريشة جميلة. قالت النملة: وماذا أصنع بريشك؟ النمل يفضل القمح على الريش.", "Tavus kuşu bir karıncanın buğday tanesi taşıdığını gördü, ona dedi ki: «Bana buğday tanesini verirsen sana güzel bir tüy veririm.» Karınca: «Tüyünü ne yapayım? Karıncalar buğdayı tüye tercih eder» dedi."], ["جاع الطاووس كثيرا، فسار إلى بيت الدجاجة وقال لها: أعطِني قليلا من القمح لأعطيك ريشي كله. وافقت الدجاجة على ذلك فصار منظر الطاووس قبيحا وبدأ يرتجف من البرد.", "Tavus kuşu çok acıktı, tavuğun evine gidip ona dedi: «Bana biraz buğday ver de sana bütün tüylerimi vereyim.» Tavuk kabul etti; bunun üzerine tavus kuşunun görünüşü çirkinleşti ve soğuktan titremeye başladı."], ["رآه الثعلب فاشتهَى لَحمَه وقال له: أخشى أن تموت من البرد يا صديقي وأنا أرحّب بك في بيتي. خاف الطاووس عندما سمع كلام الثعلب وبدأ يفِرّ ثم لَحِقه الثعلب وأمسكه وأكله.", "Tilki onu görünce etine iştah duydu ve ona dedi ki: «Dostum, soğuktan ölmenden korkuyorum; seni evimde ağırlarım.» Tavus kuşu tilkinin sözünü duyunca korktu ve kaçmaya başladı; tilki ona yetişti, yakaladı ve yedi."]]}], "kelime": [["يُحْكى أَنَّ", "anlatılır ki (= يُرْوى أَنَّ)"], ["قافِلَةٌ", "kervan"], ["الغابَةُ", "orman"], ["مَلَّ / سَئِمَ", "bıkmak, usanmak"], ["الـمَشاقُّ", "zahmetler, meşakkatler"], ["الأَحْمالُ / الأَثْقالُ", "yükler"], ["قَرَّرَ", "karar vermek"], ["الهُروبُ", "kaçış"], ["إِحْدى الاسْتِراحاتِ", "molalardan biri"], ["سَنَحَتِ الفُرْصَةُ", "fırsat doğdu"], ["تَفَقَّدَ", "kontrol etmek, yoklamak"], ["الـمُرافِقَةُ", "eşlik eden"], ["مَبْسوطٌ ≠ حَزينٌ", "mutlu ≠ üzgün"], ["لَحِقَ / أَدْرَكَ", "yetişmek"], ["أَمْسَكَ", "yakalamak"], ["عاقَبَ", "cezalandırmak"], ["عِقابٌ شَديدٌ", "şiddetli ceza"], ["رَفَضَ", "reddetmek"], ["بِصَوْتٍ مُرْتَفِعٍ", "yüksek sesle"], ["ظَهْرٌ (ج ظُهورٌ)", "sırt"], ["رَفَعَ ≠ وَضَعَ", "kaldırmak ≠ koymak"], ["غَضِبَ ≠ رَضِيَ", "öfkelenmek ≠ razı olmak"], ["مُنْحَدَرٌ", "yamaç, iniş"], ["وادٍ عَميقٌ ≠ سَطْحِيٌّ", "derin vadi ≠ yüzeysel"], ["خَطيرٌ ≠ آمِنٌ", "tehlikeli ≠ güvenli"], ["رَقَصَ", "dans etmek, oynamak"], ["أَوْقَعَ ≠ أَسْقَطَ", "düşürmek"], ["رَجا", "rica etmek"], ["أَجَّلَ ≠ عَجَّلَ", "ertelemek ≠ acele ettirmek"], ["تَدَحْرَجَ", "yuvarlanmak"], ["انْكَسَرَتْ عُنُقُهُ", "boynu kırıldı"], ["الغُرابُ", "karga"], ["الحَشَراتُ", "böcekler"], ["يُصَنَّفُ", "sınıflandırılır"], ["الأَساطيرُ", "efsaneler"], ["الطّاووسُ", "tavus kuşu"], ["المِرْآةُ", "ayna"], ["رِيشٌ", "tüy"], ["فَخْرٌ", "övünme, gurur"], ["نَمْلَةٌ", "karınca"], ["حَبَّةُ قَمْحٍ", "buğday tanesi"], ["الدَّجاجَةُ", "tavuk"], ["يَرْتَجِفُ", "titremek"], ["اِشْتَهى", "iştah duymak, canı çekmek"], ["فَرَّ", "kaçmak"]], "bolumler": [{"tab": "anlama", "baslik": "Anlama ve kavrama", "ar": "الفهم والاستيعاب", "ex": [{"t": "tf", "ar": "أجب بـ (صح) أو (خطأ) ثم صحح الخطأ", "tr": "Doğru/yanlış de, yanlışı düzelt.", "items": [{"ar": "هرب الجمل والحمار من القافلة بسبب المَلَل.", "tr": "Deve ile eşek bıkkınlıktan dolayı kervandan kaçtı.", "ans": true, "not_": "Çalışma hayatından, zahmet ve yüklerden bıkıp yoruldular."}, {"ar": "حين هرب الجمل والحمار رآهما أصحابُ القافلة فمنعوهما من الهرب.", "tr": "Kaçarlarken kervan sahipleri onları görüp engelledi.", "ans": false, "not_": "Bir süre sonra kontrol edince kaçtıklarını fark ettiler."}, {"ar": "طلب الجمل من الحمار ألا يغني لأن صوته قبيح.", "tr": "Deve, sesi çirkin olduğu için eşekten şarkı söylememesini istedi.", "ans": false, "not_": "Kervan onlara yetişip yakalamasın ve cezalandırmasın diye istedi."}, {"ar": "عرف أصحاب القافلة مكان الجمل والحمار بسبب غناء الحمار.", "tr": "Kervan sahipleri onların yerini eşeğin şarkısı sayesinde öğrendi.", "ans": true, "not_": "Yüksek sesle şarkı söyledi."}, {"ar": "قررت القافلة أن تحمل الحمار على ظهر الجمل لأن الحمار رفض المشيَ.", "tr": "Kervan, eşek yürümeyi reddettiği için onu devenin sırtına yükledi.", "ans": true, "not_": "Eşek yürümek istemedi."}, {"ar": "كان هدف الجمل من رقصه أنْ يوقعَ الحمار من فوق ظهره.", "tr": "Devenin oynamaktan amacı eşeği sırtından düşürmekti.", "ans": true, "not_": "«قرر الجمل أن يرقص ليوقع الحمار»."}]}, {"t": "qa", "ar": "أجب عن الأسئلة الآتية حسب النص", "tr": "Metne göre cevapla.", "items": [{"ar": "لماذا قرر الجمل والحمار الهرب؟", "tr": "Deve ile eşek neden kaçmaya karar verdi?", "cev": "لأنهما مَلّا من حياة العمل وتعبا من المشاق والأحمال.", "cevtr": "Çalışmaktan bıktılar; zahmet ve yüklerden yoruldular."}, {"ar": "لماذا رَجَا الجملُ الحمارَ ألا يُغنِّي في الغابة؟", "tr": "Deve eşekten ormanda neden şarkı söylememesini rica etti?", "cev": "لكي لا تلحق بهما القافلة وتمسكهما وتعاقبهما.", "cevtr": "Kervan yetişip yakalamasın, cezalandırmasın diye."}, {"ar": "لماذا حملت القافلة الحمارَ على ظهر الجمل؟", "tr": "Kervan eşeği neden devenin sırtına yükledi?", "cev": "لأن الحمار لا يريد أن يمشي.", "cevtr": "Çünkü eşek yürümek istemiyordu."}, {"ar": "لماذا قرر الجمل أن يرقصَ؟", "tr": "Deve neden oynamaya karar verdi?", "cev": "غضب غضباً شديداً وأراد أن يوقع الحمار من فوق ظهره.", "cevtr": "Çok öfkelendi ve eşeği sırtından düşürmek istedi."}, {"ar": "ماذا تفهم من القصة؟", "tr": "Hikâyeden ne anlıyorsun?", "cev": "أن الإنسان يجب أن يسمع نصيحة الناصح، وأن الانتقام قد يضرّ صاحبه أيضاً.", "cevtr": "İnsan öğüdü dinlemeli; intikam ve öfke, yapana da zarar verebilir. (Kişisel yorum.)"}, {"ar": "تحدث عن قصة تعرفها، فيها حكمة.", "tr": "Bildiğin, hikmet içeren bir hikâyeyi anlat.", "cev": "مثال: قصة الغراب والثعلب: يُعجَب الغراب بمدح الثعلب فيغنّي، فتسقط قطعة الجبن.", "cevtr": "Örnek: Karga ile tilki — karga övgüye kapılıp ötünce peyniri düşer. (Kişisel cevap.)"}]}, {"t": "seq", "ar": "أعِد ترتيبَ أحداث القصة بوضع الأرقام المناسبة من 1 إلى 5", "tr": "Olayları 1'den 5'e doğru sıraya diz.", "items": [{"ar": "أعادت القافلة الجملَ والحمارَ.", "n": 3}, {"ar": "رَفَضَ الحمارُ المسيرَ، فحُمِلَ على ظهر الجمل.", "n": 4}, {"ar": "رَقَصَ الجمل فوقع الحمارُ عن ظهره.", "n": 5}, {"ar": "هرب الحمار والجمل من القافلة.", "n": 1}, {"ar": "غنّى الحمارُ فسَمِعَتْهُ القافلة.", "n": 2}]}]}, {"tab": "anlam", "baslik": "Sözcük ve anlam", "ar": "المعنى اللفظي والدلالي", "ex": [{"t": "sel", "ar": "هات ضد المفردات التي تحتها خط مما بين قوسين", "tr": "Altı çizili sözcüklerin zıddını seç.", "bank": ["حَزِن", "رَضِيَ", "انْخَفَض", "سطْحيّ", "يعجّل", "آمِن", "وضع", "يقدّم", "قَبِلَ"], "items": [{"ar": "تدحرج الحمار من فوق ظهر الجمل إلى الوادي [[العميق]].", "ans": "سطْحيّ", "tr": "derin ↔ yüzeysel"}, {"ar": "أراد الجمل أن [[يؤخّر]] الغناء إلى وقت آخر.", "ans": "يعجّل", "tr": "ertelemek ↔ acele ettirmek"}, {"ar": "أراد الحمار أن يُغَنِّيَ لأنه [[مبسوط]].", "ans": "حَزِن", "tr": "mutlu ↔ üzgün"}, {"ar": "غنّى الحمار بصوت [[مُرْتَفِع]].", "ans": "انْخَفَض", "tr": "yüksek ↔ alçak"}, {"ar": "[[غَضِبَ]] الجمل غضباً شديداً.", "ans": "رَضِيَ", "tr": "öfkelenmek ↔ razı olmak"}, {"ar": "مرّتْ القافلة في مكان [[خطير]].", "ans": "آمِن", "tr": "tehlikeli ↔ güvenli"}], "not_": "«وضع، يقدّم، قبل» fazladan verilmiş çeldiricilerdir."}, {"t": "sel", "ar": "اختر مرادف ما تحته خط مما بين قوسين", "tr": "Altı çizili sözcüğün eş anlamlısını seç.", "bank": ["يمشي", "أثقال", "سئِم", "يُروَى أنّ", "أسقَطَ", "فرّ", "أدرَك", "المصاحِبة"], "items": [{"ar": "[[يُحكى أنّ]] جَمَلاً وحماراً كانا في قافلة.", "ans": "يُروَى أنّ", "tr": "Anlatılır ki…"}, {"ar": "كانت هذه القافلة [[تسيرُ]] في الغابة.", "ans": "يمشي", "tr": "…ormanda yürüyordu."}, {"ar": "[[مَلَّ]] الجمل والحمار من حياة العمل.", "ans": "سئِم", "tr": "…çalışma hayatından bıktı."}, {"ar": "وتَعِبا من المَشاقّ و[[الأحمال]] كثيراً.", "ans": "أثقال", "tr": "…zahmet ve yüklerden çok yoruldu."}, {"ar": "وعندما سَنَحَتْ الفرصة [[هربا]] من القافلة.", "ans": "فرّ", "tr": "…kervandan kaçtılar."}, {"ar": "تفقَّد أصحابُ القافلة الحيوانات [[المرافقةَ]] لهم.", "ans": "المصاحِبة", "tr": "…kendilerine eşlik eden hayvanlar."}, {"ar": "قرّر الجملُ أن يرقصَ [[ليُوقِعَ]] الحمارَ.", "ans": "أسقَطَ", "tr": "…eşeği düşürmek için."}, {"ar": "لكي لا [[تَلْحَقَ]] القافلةُ بهما.", "ans": "أدرَك", "tr": "…kervan onlara yetişmesin diye."}]}, {"t": "sel", "ar": "املأ الفراغات بما يناسب (عن الغراب)", "tr": "Karga metnindeki boşlukları doldur.", "bank": ["لونه", "يُصَنَّفُ", "علماً أنّ", "الحشرات", "ولذلك", "عُمْر"], "items": [{"ar": "يكره معظم الناس الغراب، لأن ___ أسود، وصوته قبيح.", "ans": "لونه", "tr": "…çünkü rengi siyah…"}, {"ar": "___ الغراب من الحيوانات الذكيّة جداً في العالم.", "ans": "يُصَنَّفُ", "tr": "Karga çok zeki hayvanlardan sayılır."}, {"ar": "___ الغراب في المرتبة السادسة بين الحيوانات الذكية.", "ans": "علماً أنّ", "tr": "…karga zeki hayvanlar arasında altıncı sıradadır."}, {"ar": "الغراب يأكل ___، إضافة إلى ذلك يأكل القمح.", "ans": "الحشرات", "tr": "Karga böcek yer…"}, {"ar": "يأكل القمح في الأراضي الزراعية، ___ لا يحبه الفلاحون.", "ans": "ولذلك", "tr": "…bu yüzden çiftçiler onu sevmez."}, {"ar": "يُذكَر أنّ ___ الغراب يصل إلى مئتَي سنة.", "ans": "عُمْر", "tr": "…kargaların ömrü iki yüz yıla ulaşır."}]}]}, {"tab": "dil", "baslik": "Dil alıştırmaları", "ar": "تدريبات لغوية", "ex": [{"t": "mc", "ar": "الضمائر", "tr": "Zamirler ne/kime döner?", "items": [{"q": "الضمير المستتر في عبارة «وتدحرج إلى الوادي العميق ومات» يعود إلى:", "opts": ["الجمل", "الحمار", "القافلة", "السائق"], "ans": 1, "not_": "Vadiye yuvarlanıp ölen eşektir."}, {"q": "الضمير (الواو) في عبارة «ولذلك جاؤوا بسرعة وأخذوهما» يعود إلى:", "opts": ["الجمل والحمار", "أصحاب القافلة", "أهل القرية", "صاحب مزرعة الحيوان"], "ans": 1, "not_": "Gelip onları alanlar kervan sahipleridir."}, {"q": "المشاقّ: مفردها…", "opts": ["مَاشِق", "مَشَقَّة", "مَشْقُوقَة"], "ans": 1, "not_": "مشقّة ← مشاقّ"}, {"q": "الأحمال: مفردها…", "opts": ["حَمْل", "حِمْل", "حَامِل"], "ans": 1, "not_": "حِمْل ← أحمال (yük)"}, {"q": "أصحاب: مفردها…", "opts": ["صُحْبة", "صَحيب", "صاحب"], "ans": 2, "not_": "صاحب ← أصحاب"}]}, {"t": "type", "ar": "هات جمع المفردات الآتية", "tr": "Çoğullarını yaz.", "items": [{"ar": "حمار", "ans": ["حمير", "حميرات"]}, {"ar": "طريق", "ans": ["طرق", "طرقات"]}, {"ar": "وادي", "ans": ["أودية", "وديان"]}, {"ar": "ظهر", "ans": ["ظهور"]}, {"ar": "قافلة", "ans": ["قوافل"]}]}, {"t": "write", "ar": "أنشئ جملة على نمط الجملة الآتية مستخدماً ما تحته خط", "tr": "Altı çizili yapıyı kullanarak aynı kalıpta cümle kur.", "items": [{"ar": "[[عَلِمَ]] أصحابُ القافلة بهروب الجمل والحمار.", "tr": "Kervan sahipleri devenin ve eşeğin kaçtığını öğrendi.", "ex": "علم المعلّم بغياب الطالب."}, {"ar": "[[قَرَّرَ]] الجمل والحمار الهَرَبَ [[أثناءَ]] إحدى الاستراحات.", "tr": "Deve ile eşek, molalardan birinde kaçmaya karar verdi.", "ex": "قرّرتُ السفر أثناء العطلة."}, {"ar": "[[بينما كان]] الجمل والحمار يسيران في الغابة [[أرادَ]] الحمارُ أن يُغنِّيَ.", "tr": "Deve ile eşek ormanda yürürken eşek şarkı söylemek istedi.", "ex": "بينما كنتُ أقرأ في الحديقة أراد أخي أن يلعب."}]}]}, {"tab": "tavus", "baslik": "Tavus kuşu hikâyesi", "ar": "الطاووس", "ex": [{"t": "seq", "ar": "رتب الجمل التالية حسب الأحداث في القصة بوضع الأرقام من (1-5)", "tr": "Olayları hikâye sırasına göre numarala.", "items": [{"ar": "وافقت الدجاجة على طلب الطاووس.", "n": 4}, {"ar": "وقف الطاووس يوماً أمام المرآة.", "n": 1}, {"ar": "النمل يفضل القمح على الريش.", "n": 3}, {"ar": "خاف الطاووس عندما سمع كلام الثعلب.", "n": 5}, {"ar": "قالت البطة: «ابحث عن طعامك بنفسك».", "n": 2}]}, {"t": "mc", "ar": "ضَعْ دائرة حول الإجابة الصحيحة", "tr": "Doğru cevabı seç.", "items": [{"q": "الصفة الملائمة للثعلب في القصة:", "opts": ["الكسل", "المكر", "الغرور", "الوفاء"], "ans": 1, "not_": "Tilki sözde misafir eder, aslında avlar: mekir."}, {"q": "الصفة الملائمة للطاووس في القصة:", "opts": ["الكسل", "الغرور", "الوفاء", "الإخلاص"], "ans": 1, "not_": "«Ben en güzel yaratığım» diyen tavus: kibir/gurur."}]}]}]};
+var PFX = "k2u" + U.no + ":";
+var ST = {}; try { ST = JSON.parse(localStorage.getItem(PFX+"st") || "{}"); } catch(e) { ST = {}; }
+function kaydet(){ try { localStorage.setItem(PFX+"st", JSON.stringify(ST)); } catch(e){} }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function norm(s){ return String(s).replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[«»"“”.,؟?!:؛،\s]+/g,""); }
+function ul(s){ return esc(s).replace(/\[\[(.+?)\]\]/g,"<u>$1</u>"); }
+function toast(m){ var t=document.getElementById("toast"); t.textContent=m; t.className="toast g"; clearTimeout(toast.h); toast.h=setTimeout(function(){t.className="toast";},1400); }
+function puan(){ var n=0; for (var k in ST.ok||{}) n+= (ST.ok[k]?1:0); document.getElementById("puan").textContent="★ "+n; }
+function ok(key){ ST.ok=ST.ok||{}; if(!ST.ok[key]){ ST.ok[key]=1; kaydet(); puan(); } }
+function seed(n){ var s=n*9301+49297; return function(){ s=(s*9301+49297)%233280; return s/233280; }; }
+function kar(a,sd){ var r=seed(sd), b=a.slice(); for(var i=b.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+function ses(t){ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t.replace(/[﴿﴾]/g,"")); u.lang="ar-SA"; u.rate=.85; speechSynthesis.speak(u);}catch(e){ toast("Bu tarayıcıda sesli okuma yok"); } }
+
+var TABLAR = [["metin","Metin","النَّصُّ"],["kelime","Kelimeler","المُفْرَداتُ"]];
+U.bolumler.forEach(function(b){ TABLAR.push([b.tab,b.baslik,b.ar]); });
+TABLAR.push(["sinav","Kelime sınavı","الاخْتِبارُ"]);
+var AKTIF = ST.tab || "metin";
+
+function sekmeler(){ var h=""; TABLAR.forEach(function(t){ h+='<button role="tab" aria-selected="'+(t[0]===AKTIF)+'" data-t="'+t[0]+'">'+esc(t[1])+'</button>'; });
+  var n=document.getElementById("sekmeler"); n.innerHTML=h; n.onclick=function(e){ var b=e.target.closest("button"); if(!b) return; AKTIF=b.dataset.t; ST.tab=AKTIF; kaydet(); ciz(); window.scrollTo(0,0); }; }
+
+/* ---------------- METİN ---------------- */
+function metin(){
+  var h='<div class="kart"><h2>'+esc(U.tr)+'<span class="ar">'+esc(U.ar)+'</span></h2>';
+  h+='<div class="hazirlik">'; U.hazirlik.forEach(function(a,i){ h+='<div class="ar">• '+esc(a)+'</div><small>'+esc(U.hazirlik_tr[i])+'</small>'; }); h+='</div>';
+  h+='<p class="yonerge" style="margin-top:10px">Cümleye dokunarak Türkçesini aç/kapat. 🔊 ile Arapça sesli okutabilirsin (tarayıcıda Arapça ses varsa).</p>';
+  h+='<div class="arac"><button class="btn" id="tumBtn" type="button">Tüm çevirileri göster</button><button class="btn" id="kucukBtn" type="button">A−</button><button class="btn" id="buyukBtn" type="button">A+</button><button class="btn" id="ozetBtn" type="button">Özet (TR)</button></div>';
+  h+='<div class="ozet" id="ozet">'+esc(U.ozet)+'</div></div>';
+  h+='<div class="kart"><div class="arb" id="metinAlan">';
+  var n=0;
+  U.metin.forEach(function(b){
+    if(b.k==="h"){ h+='<div class="baslikbant">'+esc(b.t)+'</div>'; return; }
+    if(b.k==="n"){ h+='<p class="par">'; b.s.forEach(function(s){ n++; h+='<span class="cumle" data-i="'+n+'">'+esc(s[0])+'</span> <button class="ses" type="button" data-s="'+esc(s[0])+'" title="Sesli oku">🔊</button><span class="cev" id="c'+n+'">'+esc(s[1])+'</span> '; }); h+='</p>'; }
+    else if(b.k==="d"){ n++; h+='<div class="dlg"><span class="kim">'+esc(b.who)+' :</span><div><span class="cumle" data-i="'+n+'">'+esc(b.ar)+'</span> <button class="ses" type="button" data-s="'+esc(b.ar)+'">🔊</button><span class="cev" id="c'+n+'">'+esc(b.tr)+'</span></div></div>'; }
+    else if(b.k==="a"){ n++; h+='<div class="ayet"><span class="cumle" data-i="'+n+'">'+esc(b.ar)+'</span><span class="cev" id="c'+n+'">'+esc(b.tr)+'</span></div>'; }
+  });
+  h+='</div></div>'; return h;
+}
+function metinOlay(){
+  var a=document.getElementById("metinAlan"); if(!a) return;
+  a.addEventListener("click",function(e){
+    var s=e.target.closest(".ses"); if(s){ ses(s.dataset.s); return; }
+    var c=e.target.closest(".cumle"); if(c){ var t=document.getElementById("c"+c.dataset.i); t.classList.toggle("goster"); c.classList.toggle("acik"); }
+  });
+  var set=function(id,fn){ var b=document.getElementById(id); if(b) b.onclick=fn; };
+  set("tumBtn",function(){ a.classList.toggle("tumunu"); this.textContent=a.classList.contains("tumunu")?"Çevirileri gizle":"Tüm çevirileri göster"; this.classList.toggle("on"); });
+  set("kucukBtn",function(){ boyut(-.15); }); set("buyukBtn",function(){ boyut(.15); }); set("ozetBtn",function(){ document.getElementById("ozet").classList.toggle("acik"); });
+}
+function boyut(d){ var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--arpt"))||1.7; v=Math.max(1.1,Math.min(2.6,v+d)); document.documentElement.style.setProperty("--arpt",v+"rem"); }
+
+/* ---------------- KELİMELER ---------------- */
+function kelime(){
+  var h='<div class="kart"><h2>Kelimeler<span class="ar">المُفْرَداتُ</span></h2><p class="yonerge">Arapça sözcüğe dokun, anlamını gör. Kendini sına: anlamları gizli tut. Toplam '+U.kelime.length+' sözcük/kalıp.</p>';
+  h+='<div class="arac"><input class="ara" id="ara" placeholder="Ara (Arapça veya Türkçe)…"><button class="btn" id="hepsiBtn" type="button">Hepsinin anlamını göster</button></div><div class="kl" id="kl">';
+  U.kelime.forEach(function(k,i){ h+='<div class="k" data-i="'+i+'"><span class="a">'+esc(k[0])+'</span><span class="t">'+esc(k[1])+'</span></div>'; });
+  return h+'</div></div>';
+}
+function kelimeOlay(){
+  var kl=document.getElementById("kl"); if(!kl) return;
+  kl.onclick=function(e){ var k=e.target.closest(".k"); if(k) k.classList.toggle("ac"); };
+  document.getElementById("hepsiBtn").onclick=function(){ kl.classList.toggle("hepsi"); this.textContent=kl.classList.contains("hepsi")?"Anlamları gizle":"Hepsinin anlamını göster"; this.classList.toggle("on"); };
+  document.getElementById("ara").oninput=function(){ var q=norm(this.value).toLowerCase(), q2=this.value.toLowerCase().trim();
+    [].forEach.call(kl.children,function(c){ var k=U.kelime[c.dataset.i]; var m=!q2 || norm(k[0]).indexOf(q)>-1 || k[1].toLowerCase().indexOf(q2)>-1; c.style.display=m?"":"none"; }); };
+}
+
+/* ---------------- ALIŞTIRMALAR ---------------- */
+function baslikEx(ex,no){ return '<h3><span class="sirano">'+no+'.</span><span class="ar" style="font-size:1.4rem">'+esc(ex.ar)+'</span></h3><p class="yonerge">'+esc(ex.tr||"")+'</p>'; }
+function bolum(b){
+  var h='<div class="kart"><h2>'+esc(b.baslik)+'<span class="ar">'+esc(b.ar)+'</span></h2><p class="yonerge">Her alıştırmada cevabını seç/yaz; doğru ilk denemeler ★ kazandırır.</p></div>';
+  b.ex.forEach(function(ex,ei){ var id=b.tab+"."+ei; h+='<section class="kart" data-id="'+id+'" data-t="'+ex.t+'">'+baslikEx(ex,ei+1)+EX[ex.t](ex,id)+'</section>'; });
+  return h;
+}
+var EX = {};
+EX.tf = function(ex,id){ var h=""; ex.items.forEach(function(it,i){
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+esc(it.ar)+'</div><div class="trs">'+esc(it.tr)+'</div><div class="secenekler"><button class="sec" data-v="1" type="button">صَحيحٌ ✓</button><button class="sec" data-v="0" type="button">خَطَأٌ ✗</button></div><div class="not" id="n_'+id+'_'+i+'"></div></div>'; }); return h; };
+EX.mc = function(ex,id){ var h=""; ex.items.forEach(function(it,i){
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+esc(it.q)+'</div><div class="secenekler">'; it.opts.forEach(function(o,j){ h+='<button class="sec" data-v="'+j+'" type="button">'+esc(o)+'</button>'; }); h+='</div><div class="not" id="n_'+id+'_'+i+'"></div></div>'; }); return h; };
+EX.qa = function(ex,id){ var h=""; ex.items.forEach(function(it,i){ var k=PFX+"w."+id+"."+i; var v=(ST.w&&ST.w[k])||"";
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+esc(it.ar)+'</div><div class="trs">'+esc(it.tr)+'</div><textarea data-k="'+k+'" placeholder="Cevabını buraya yaz (isteğe bağlı)…">'+esc(v)+'</textarea><div class="arac" style="margin-top:6px"><button class="btn gos" type="button">Örnek cevabı göster</button></div><div class="not"><div class="ar" style="font-size:1.3rem">'+esc(it.cev)+'</div>'+esc(it.cevtr)+'</div></div>'; }); return h; };
+EX.write = function(ex,id){ var h=""; ex.items.forEach(function(it,i){ var k=PFX+"w."+id+"."+i; var v=(ST.w&&ST.w[k])||"";
+  h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+ul(it.ar)+'</div><div class="trs">'+esc(it.tr||"")+'</div><textarea data-k="'+k+'" placeholder="Kendi cümleni yaz…">'+esc(v)+'</textarea><div class="arac" style="margin-top:6px"><button class="btn gos" type="button">Örnek cümleyi göster</button></div><div class="not"><div class="ar" style="font-size:1.3rem">'+esc(it.ex)+'</div></div></div>'; }); return h; };
+EX.sel = function(ex,id){ var bank=kar(ex.bank,id.length*7+ex.items.length); var h='<div class="bank">'; bank.forEach(function(w){ h+='<span>'+esc(w)+'</span>'; }); h+='</div>';
+  ex.items.forEach(function(it,i){ var sel='<select class="bosluk" data-a="'+esc(it.ans)+'"><option value="">…</option>'; bank.forEach(function(w){ sel+='<option>'+esc(w)+'</option>'; }); sel+='</select>';
+    var s=ul(it.ar); if(s.indexOf("___")>-1) s=s.replace("___",sel); else s+=" "+sel;
+    h+='<div class="soru" data-i="'+i+'"><div class="ar">'+(i+1)+'. '+s+'</div><div class="trs">'+esc(it.tr||"")+'</div></div>'; });
+  h+='<div class="arac"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; if(ex.not_) h+='<div class="not goster">'+esc(ex.not_)+'</div>'; return h; };
+EX.type = function(ex,id){ var h=""; ex.items.forEach(function(it,i){ h+='<div class="satir" data-i="'+i+'"><span class="a">'+esc(it.ar)+'</span><input class="yaz" data-a="'+esc(it.ans.join("|"))+'" placeholder="…" autocomplete="off"></div>'; });
+  return h+'<div class="arac" style="margin-top:8px"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; };
+EX.cls = function(ex,id){ var h='<div class="bank">'; ex.cats.forEach(function(c){ h+='<span>'+esc(c)+'</span>'; }); h+='</div>';
+  var items=ex.items.map(function(it,i){return [it,i];}); kar(items,id.length*11).forEach(function(p){ var it=p[0], i=p[1]; var sel='<select class="bosluk" data-a="'+it.cat+'"><option value="">…</option>'; ex.cats.forEach(function(c,j){ sel+='<option value="'+j+'">'+esc(c)+'</option>'; }); sel+='</select>';
+    h+='<div class="satir" data-i="'+i+'">'+sel+'<span class="a">'+esc(it.ar)+' <small style="font:13px var(--govde);color:var(--soluk)">'+esc(it.tr||"")+'</small></span></div>'; });
+  h+='<div class="arac" style="margin-top:8px"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; if(ex.not_) h+='<div class="not goster">'+esc(ex.not_)+'</div>'; return h; };
+EX.seq = function(ex,id){ var h=""; var n=ex.items.length; kar(ex.items.map(function(it,i){return [it,i];}),id.length*13+3).forEach(function(p){ var it=p[0], i=p[1]; var sel='<select class="bosluk" data-a="'+it.n+'"><option value="">#</option>'; for(var k=1;k<=n;k++) sel+='<option>'+k+'</option>'; sel+='</select>';
+    h+='<div class="satir" data-i="'+i+'">'+sel+'<span class="a">'+esc(it.ar)+'</span></div>'; });
+  return h+'<div class="arac" style="margin-top:8px"><button class="btn birincil kontrol" type="button">Kontrol et</button><button class="btn goster" type="button">Cevapları göster</button></div><div class="sonuc"></div>'; };
+EX.order = function(ex,id){ var h=""; ex.items.forEach(function(it,i){
+  var tk=kar(it.words,i*31+id.length); var b=""; tk.forEach(function(w,j){ b+='<button type="button" data-j="'+j+'">'+esc(w)+'</button>'; });
+  h+='<div class="soru oso" data-i="'+i+'" data-a="'+esc(it.ans.join("|"))+'"><div class="trs">'+(i+1)+'. '+esc(it.tr||"")+'</div><div class="tok hedef"></div><div class="tok havuz">'+b+'</div><div class="arac"><button class="btn birincil kontrol" type="button">Kontrol</button><button class="btn sifirla" type="button">Sıfırla</button><button class="btn goster" type="button">Cevabı göster</button></div><div class="sonuc"></div></div>'; }); return h; };
+
+function isaret(el,d){ el.classList.remove("d","y"); if(d!==null) el.classList.add(d?"d":"y"); }
+function olayEx(root){
+  root.querySelectorAll("section.kart[data-id]").forEach(function(sec){
+    var id=sec.dataset.id, t=sec.dataset.t, ex=exBul(id);
+    if(t==="tf"||t==="mc"){
+      sec.querySelectorAll(".soru").forEach(function(q){ var i=+q.dataset.i, it=ex.items[i], nt=q.querySelector(".not");
+        q.querySelectorAll(".sec").forEach(function(b){ b.onclick=function(){ var key=id+"."+i; var v=+b.dataset.v; var dogru= t==="tf" ? (!!v)===it.ans : v===it.ans;
+          q.querySelectorAll(".sec").forEach(function(x){x.classList.remove("d","y");}); b.classList.add(dogru?"d":"y");
+          if(!dogru){ var dd= t==="tf" ? q.querySelector('.sec[data-v="'+(it.ans?1:0)+'"]') : q.querySelector('.sec[data-v="'+it.ans+'"]'); if(dd) dd.classList.add("d"); }
+          nt.className="not goster "+(dogru?"d":"y"); nt.innerHTML=(dogru?"✓ Doğru. ":"✗ Doğrusu işaretlendi. ")+esc(it.not_||"");
+          if(dogru){ if(!(ST.once&&ST.once[key])){ ST.once=ST.once||{}; ST.once[key]=1; ok(key); } toast("★ +1"); } }; }); });
+    } else if(t==="qa"||t==="write"){
+      sec.querySelectorAll(".soru").forEach(function(q){ var g=q.querySelector(".gos"), nt=q.querySelector(".not"), ta=q.querySelector("textarea");
+        g.onclick=function(){ nt.classList.toggle("goster"); }; ta.oninput=function(){ ST.w=ST.w||{}; ST.w[ta.dataset.k]=ta.value; kaydet(); if(ta.value.trim().length>8) ok("w"+ta.dataset.k); }; });
+    } else if(t==="sel"||t==="cls"||t==="seq"||t==="type"){
+      var kont=sec.querySelector(".kontrol"), gos=sec.querySelector(".goster"), sn=sec.querySelector(".sonuc");
+      var alan=function(){ return t==="type"? sec.querySelectorAll("input.yaz") : sec.querySelectorAll("select.bosluk"); };
+      kont.onclick=function(){ var d=0,top=0; alan().forEach(function(el,idx){ top++; var val=el.value, a=el.dataset.a, good;
+          if(t==="type"){ good=a.split("|").some(function(x){ return norm(x)===norm(val); }); } else if(t==="sel"){ good=norm(val)===norm(a); } else { good=val!=="" && val===a; }
+          isaret(el,val===""?null:good); if(good){ d++; var key=id+"."+idx; if(!(ST.once&&ST.once[key])){ ST.once=ST.once||{}; ST.once[key]=1; ok(key); } } });
+        sn.className="sonuc "+(d===top?"d":"y"); sn.textContent=d+" / "+top+" doğru"+(d===top?" — aferin!":""); if(d===top) toast("★ Tamam!"); };
+      gos.onclick=function(){ alan().forEach(function(el){ var a=el.dataset.a; if(t==="type"){ el.value=a.split("|")[0]; } else if(t==="sel"){ el.value=a; } else { el.value=a; } isaret(el,true); }); };
+    } else if(t==="order"){
+      sec.querySelectorAll(".oso").forEach(function(q){ var hed=q.querySelector(".hedef"), hav=q.querySelector(".havuz"), sn=q.querySelector(".sonuc"); var ans=q.dataset.a.split("|"); var i=+q.dataset.i;
+        function tikla(b){ if(b.parentNode===hav){ var c=b.cloneNode(true); c.dataset.src=b.dataset.j; hed.appendChild(c); b.classList.add("kul"); } else { var s=hav.querySelector('[data-j="'+b.dataset.src+'"]'); if(s) s.classList.remove("kul"); b.remove(); } sn.textContent=""; hed.style.borderColor=""; }
+        q.onclick=function(e){ var b=e.target.closest(".tok button"); if(b) tikla(b); };
+        q.querySelector(".sifirla").onclick=function(){ hed.innerHTML=""; hav.querySelectorAll("button").forEach(function(x){x.classList.remove("kul");}); sn.textContent=""; };
+        q.querySelector(".kontrol").onclick=function(){ var w=[].map.call(hed.children,function(x){return x.textContent;}); var good=norm(w.join(""))===norm(ans.join("")); sn.className="sonuc "+(good?"d":"y"); sn.textContent=good?"✓ Doğru!":"✗ Tekrar dene"; if(good){ var key=id+"."+i; if(!(ST.once&&ST.once[key])){ ST.once=ST.once||{}; ST.once[key]=1; ok(key); } toast("★ +1"); } };
+        q.querySelector(".goster").onclick=function(){ sn.className="sonuc d"; sn.textContent=ans.join(" "); sn.style.fontFamily="var(--arap)"; sn.style.fontSize="1.4rem"; sn.style.direction="rtl"; };
+      });
+    }
+  });
+}
+function exBul(id){ var p=id.split("."); var b=U.bolumler.filter(function(x){return x.tab===p[0];})[0]; return b.ex[+p[1]]; }
+
+/* ---------------- SINAV ---------------- */
+var SV=null;
+function sinavYeni(){ var pool=U.kelime.filter(function(k){ return k[1].length<46; }); var r=seed(Date.now()%9973); var q=[]; var idx=pool.map(function(_,i){return i;});
+  for(var i=idx.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+  idx.slice(0,Math.min(10,pool.length)).forEach(function(i,n){ var yanlis=[]; var k=0; while(yanlis.length<3 && k<200){ var c=pool[Math.floor(r()*pool.length)][1]; if(c!==pool[i][1] && yanlis.indexOf(c)<0) yanlis.push(c); k++; }
+    var opts=yanlis.concat([pool[i][1]]); for(var a=opts.length-1;a>0;a--){ var b=Math.floor(r()*(a+1)); var tt=opts[a]; opts[a]=opts[b]; opts[b]=tt; } q.push({ar:pool[i][0],opts:opts,ans:pool[i][1]}); });
+  SV={q:q,n:0,d:0,bitti:false}; }
+function sinav(){ if(!SV) sinavYeni(); var h='<div class="kart"><h2>Kelime sınavı<span class="ar">الاخْتِبارُ</span></h2><p class="yonerge">Arapça sözcüğün Türkçe karşılığını seç. 10 soru.</p><div class="ilerle"><i style="width:'+Math.round(SV.n/SV.q.length*100)+'%"></i></div>';
+  if(SV.n>=SV.q.length){ h+='<h3>Sonuç: '+SV.d+' / '+SV.q.length+'</h3><div class="arac"><button class="btn birincil" id="yeniSinav" type="button">Yeni sınav</button></div></div>'; return h; }
+  var q=SV.q[SV.n]; h+='<div class="soru"><div class="ar" style="font-size:2.1rem;text-align:center">'+esc(q.ar)+'</div><div class="secenekler" style="direction:ltr;justify-content:center">'; q.opts.forEach(function(o){ h+='<button class="sec sv" style="font:1.05rem var(--govde)" type="button">'+esc(o)+'</button>'; }); h+='</div></div></div>'; return h; }
+function sinavOlay(){ var y=document.getElementById("yeniSinav"); if(y) y.onclick=function(){ SV=null; ciz(); };
+  document.querySelectorAll(".sv").forEach(function(b){ b.onclick=function(){ var q=SV.q[SV.n]; var dogru=b.textContent===q.ans; b.classList.add(dogru?"d":"y"); if(dogru){ SV.d++; ok("sv"+q.ar); } else { document.querySelectorAll(".sv").forEach(function(x){ if(x.textContent===q.ans) x.classList.add("d"); }); }
+    document.querySelectorAll(".sv").forEach(function(x){x.disabled=true;}); setTimeout(function(){ SV.n++; ciz(); },dogru?500:1300); }; }); }
+
+/* ---------------- ÇİZİM ---------------- */
+function ciz(){ sekmeler(); var a=document.getElementById("ana"), h="";
+  if(AKTIF==="metin") h=metin(); else if(AKTIF==="kelime") h=kelime(); else if(AKTIF==="sinav") h=sinav();
+  else { var b=U.bolumler.filter(function(x){return x.tab===AKTIF;})[0]; h=b?bolum(b):""; }
+  a.innerHTML=h; if(AKTIF==="metin") metinOlay(); else if(AKTIF==="kelime") kelimeOlay(); else if(AKTIF==="sinav") sinavOlay(); else olayEx(a); puan(); }
+function tema(){ var r=document.documentElement; var k=localStorage.getItem("k2tema"); if(k) r.setAttribute("data-theme",k); }
+document.getElementById("temaBtn").onclick=function(){ var r=document.documentElement; var d=r.getAttribute("data-theme")==="dark"|| (!r.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches); var n=d?"light":"dark"; r.setAttribute("data-theme",n); try{localStorage.setItem("k2tema",n);}catch(e){} };
+tema(); ciz();
+</script></body></html>
