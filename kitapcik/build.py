@@ -201,7 +201,7 @@ S = [
 css = """
 @page{size:A5;margin:16mm 14mm}
 body{font-family:'Noto Serif','Times New Roman',serif;color:#1c1c1c;line-height:1.5;font-size:10.5pt}
-.cover{height:170mm;display:flex;flex-direction:column;justify-content:center;text-align:center;border:3px double #7a5c2e;padding:10mm;page-break-after:always}
+.cover{box-sizing:border-box;height:165mm;display:flex;flex-direction:column;justify-content:center;text-align:center;border:3px double #7a5c2e;padding:10mm;page-break-after:always}
 .cover h1{font-size:26pt;color:#4a3515;margin:0 0 8mm}.cover h2{font-size:13pt;font-weight:normal;color:#7a5c2e}
 .cover p{font-size:10pt;margin-top:14mm;color:#555}
 h2.ch{font-size:17pt;color:#4a3515;border-bottom:2px solid #7a5c2e;padding-bottom:3px;page-break-before:always}
@@ -210,9 +210,15 @@ h3{font-size:12pt;color:#7a5c2e;margin:14px 0 4px}
 .toc li{margin:2px 0}.toc{list-style:none;padding:0}.toc ul{list-style:none;padding-left:12px;font-size:9pt;color:#555}
 .note{background:#f6f0e2;padding:8px 10px;border-left:3px solid #7a5c2e;font-size:9.5pt}
 """
-o = ['<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Mehdi, Melâhim ve Kıyamet Alametleri — Tematik Kitapçık</title><style>'+css+'</style></head><body>']
-o.append('<div class="cover"><h1>Mehdi, Melâhim ve<br>Kıyamet Alametleri</h1><h2>Ferec b. Muhammed el-Hasenî Yazılarından<br>Tematik Derleme ve Özet</h2><p>139 yazı · 8 bölüm<br>Orijinal numaralar parantez içinde korunmuştur</p></div>')
-o.append('<h2 class="ch" style="page-break-before:avoid">Önsöz ve Kullanım Notu</h2><p>Bu kitapçık, aynı yazara ait 139 kısa yazıyı konu birliğine göre sekiz bölümde toplar. Her yazının başlığı ve ana fikri özetlenmiş, okuyucunun metne dönebilmesi için orijinal sıra numarası korunmuştur.</p><div class="note">Dikkat: Metinlerdeki tarih tahminleri, rüya yorumları, siyasi çıkarımlar ve diğer kişi/kanallara yönelik eleştiriler yazarın kendi kanaatleridir. Özetler yazarın görüşünü aktarır; bu görüşlerin doğruluğunu onaylamaz. Zayıf rivayetlerin değerlendirmesi de yazarın kendi tasnifine dayanır.</div>')
+import re
+T={};cur=None
+for blk in open('/home/user/s-lasimastar/kitapcik/metin/tum.txt',encoding='utf-8').read().split('@@ ')[1:]:
+    a,_,b=blk.partition('\n'); T[int(a)]=[x.strip() for x in b.strip().split('\n\n') if x.strip()]
+assert sorted(T)==list(range(1,140))
+css+=".a{margin:0 0 14px}.a h4{font-size:11.5pt;color:#4a3515;margin:12px 0 4px;page-break-after:avoid}.a p{margin:0 0 6px;text-align:justify}.a p.hd{font-style:italic;color:#7a5c2e}"
+o = ['<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Mehdi, Melâhim ve Kıyamet Alametleri — Tematik Kitapçık (Tam Metin)</title><style>'+css+'</style></head><body>']
+o.append('<div class="cover"><h1>Mehdi, Melâhim ve<br>Kıyamet Alametleri</h1><h2>Ferec b. Muhammed el-Hasenî Yazılarından<br>Tematik Derleme · Tam Metin</h2><p>139 yazı · 8 bölüm<br>Orijinal numaralar parantez içinde korunmuştur</p></div>')
+o.append('<h2 class="ch" style="page-break-before:avoid">Önsöz ve Kullanım Notu</h2><p>Bu kitapçık, aynı yazara ait 139 kısa yazıyı konu birliğine göre sekiz bölümde toplar. Yazıların tam metni, özetlenmeden ve kısaltılmadan aktarılmıştır; yalnızca konu başlıkları ve sıralama eklenmiştir. Orijinal sıra numarası her yazıda korunmuştur.</p><div class="note">Dikkat: Metinlerdeki tarih tahminleri, rüya yorumları, siyasi çıkarımlar ve diğer kişi/kanallara yönelik eleştiriler yazarın kendi kanaatleridir. Metinler yazarın görüşünü aktarır; bu görüşlerin doğruluğunu onaylamaz. Zayıf rivayetlerin değerlendirmesi de yazarın kendi tasnifine dayanır.</div>')
 o.append('<h2 class="ch">İçindekiler</h2><ul class="toc">')
 for i,(c,subs) in enumerate(S,1):
     o.append(f'<li><b>{i}. {html.escape(c)}</b><ul>'+''.join(f'<li>{html.escape(s)} ({len(e)})</li>' for s,e in subs)+'</ul></li>')
@@ -224,7 +230,9 @@ for i,(c,subs) in enumerate(S,1):
         o.append(f'<h3>{i}.{j} {html.escape(s)}</h3>')
         for n,t,d in es:
             tot+=1
-            o.append(f'<div class="e"><b>{html.escape(t)}</b> <span class="n">(No: {n})</span><br>{html.escape(d)}</div>')
+            ps=T[n]
+            body=''.join((f'<p class="hd">{html.escape(q[5:])}</p>' if q.startswith('[[h]]') else f'<p>{html.escape(q)}</p>') for q in ps)
+            o.append(f'<div class="a"><h4>{html.escape(t)} <span class="n">(No: {n})</span></h4>{body}</div>')
 o.append('</body></html>')
 assert tot==139, tot
 nums=sorted(n for c,subs in S for s,es in subs for n,_,_ in es)
