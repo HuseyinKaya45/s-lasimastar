@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>el-Kıraa 1. Kitap · Kelime Çalışma Programı</title>
+<style>
+:root{
+  --bg:#f4f1ea;--panel:#ffffff;--ink:#1d2a2a;--mute:#6b7775;--line:#e3ded2;
+  --brand:#0f766e;--brand2:#0b5c56;--gold:#c8962b;--goldbg:#fbf2dc;
+  --ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--chip:#ece7da;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 8px 24px rgba(20,40,40,.08);
+  --ar:'Amiri','Scheherazade New','Noto Naskh Arabic','Traditional Arabic','Geeza Pro','Segoe UI',Tahoma,serif;
+}
+[data-theme=dark]{
+  --bg:#0f1a1a;--panel:#162423;--ink:#e8efee;--mute:#93a5a2;--line:#243635;
+  --brand:#2dd4bf;--brand2:#5eead4;--gold:#e8b84a;--goldbg:#2b2614;
+  --ok:#4ade80;--okbg:#10301c;--bad:#f87171;--badbg:#3a1616;--chip:#1e2f2e;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(900px 400px at 85% -10%,rgba(15,118,110,.12),transparent 60%),radial-gradient(700px 400px at -10% 110%,rgba(200,150,43,.12),transparent 60%)}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo .m{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-family:var(--ar);font-size:24px;box-shadow:var(--shadow)}
+.logo small{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-top:-2px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav button{border:0;background:transparent;color:var(--mute);padding:8px 14px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+nav button:hover{background:var(--chip)}
+nav button.on{background:var(--brand);color:#fff}
+.icon{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px;position:relative}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.pad{padding:18px}
+h2{margin:0 0 4px;font-size:22px}
+.sub{color:var(--mute);margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{padding:14px 16px}
+.stat b{font-size:28px;display:block;line-height:1.1}
+.stat span{color:var(--mute);font-size:13px}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--chip) 0);display:grid;place-items:center;float:right;margin-left:8px}
+.ring i{width:48px;height:48px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.scope{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;padding:10px 14px}
+.scope .t{color:var(--mute);font-size:14px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:5px 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn{border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn.bad{background:var(--bad)}
+.btn.ok{background:var(--ok)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lesson{padding:14px 16px;cursor:pointer;border:2px solid transparent;transition:.15s}
+.lesson:hover{transform:translateY(-2px)}
+.lesson.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 6%,var(--panel))}
+.lesson .no{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--goldbg);color:var(--gold);font-weight:800;font-size:13px;padding:0 6px}
+.lesson .ttl{font-family:var(--ar);direction:rtl;font-size:19px;margin:8px 0 2px;line-height:1.5}
+.lesson .trt{color:var(--mute);font-size:13px}
+.pb{height:7px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:10px}
+.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--gold));border-radius:99px}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:5px}
+/* flashcard */
+.stage{display:flex;flex-direction:column;align-items:center;gap:16px}
+.fc{width:min(680px,100%);height:340px;perspective:1200px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;gap:8px;overflow:auto}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--panel),color-mix(in srgb,var(--brand) 8%,var(--panel)))}
+.face .big{font-size:56px;line-height:1.5}
+.face .big.m{font-size:38px}
+.face .big.s{font-size:28px}
+.face .tr{font-size:24px;font-weight:700;color:var(--brand)}
+.face .hint{font-size:13px;color:var(--mute);position:absolute;bottom:12px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--goldbg);color:var(--gold)}
+.badge.J{background:#e0f2fe;color:#075985}.badge.M{background:#ede9fe;color:#5b21b6}.badge.Z{background:#ffe4e6;color:#9f1239}.badge.K{background:#dcfce7;color:#166534}
+[data-theme=dark] .badge.J{background:#0c2b3d;color:#7dd3fc}[data-theme=dark] .badge.M{background:#2a2147;color:#c4b5fd}[data-theme=dark] .badge.Z{background:#411a24;color:#fda4af}[data-theme=dark] .badge.K{background:#10301c;color:#86efac}
+.rel{color:var(--mute);font-size:14px}
+.act{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.prog{width:min(680px,100%)}
+.kbd{font-size:12px;color:var(--mute)}
+kbd{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font:inherit;font-size:12px}
+/* quiz */
+.q{width:min(720px,100%);margin:0 auto}
+.qbox{padding:22px;text-align:center}
+.qbox .p{color:var(--mute);font-size:14px;margin-bottom:6px}
+.qbox .w{font-size:46px;line-height:1.6}
+.qbox .w.m{font-size:30px}
+.qbox .w.t{font-size:28px;font-weight:700;color:var(--brand);direction:ltr}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:640px){nav button{padding:7px 10px;font-size:14px}.bar{gap:8px}.opts{grid-template-columns:1fr}.face .big{font-size:42px}.fc{height:320px}nav{margin-inline-start:0}}
+.opt{padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font:inherit;font-size:17px;cursor:pointer;color:var(--ink);transition:.12s}
+.opt.ar{font-size:26px;font-family:var(--ar)}
+.opt:hover:not(:disabled){border-color:var(--brand);transform:translateY(-1px)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.res{text-align:center;padding:26px}
+.res .score{font-size:54px;font-weight:800;color:var(--brand)}
+.wl{text-align:start;margin-top:14px;display:grid;gap:8px}
+.wl div{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--chip);align-items:center}
+/* match */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:0 auto}
+.mg button{padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font:inherit;cursor:pointer;color:var(--ink);min-height:62px;font-size:16px}
+.mg button.ar{font-family:var(--ar);font-size:26px}
+.mg button.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--panel))}
+.mg button.done{border-color:var(--ok);background:var(--okbg);opacity:.45;cursor:default}
+.mg button.err{border-color:var(--bad);background:var(--badbg);animation:sh .25s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* dict */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input[type=search]{flex:1;min-width:200px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.dl{display:grid;gap:8px}
+.dh{margin:18px 0 4px;font-weight:800;display:flex;gap:10px;align-items:baseline}
+.dh .ar{font-size:20px;font-weight:600}
+.row{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:12px;align-items:center;padding:10px 14px}
+@media(max-width:640px){.row{grid-template-columns:auto 1fr auto}.row .trc{grid-column:1/-1;order:5}}
+.row .arc{font-size:24px;line-height:1.7;text-align:right;direction:rtl}
+.row .arc small{display:block;font-size:20px;color:var(--mute)}
+.row .trc{color:var(--ink)}
+.row .trc.hide{filter:blur(6px);cursor:pointer;user-select:none}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--chip);border:1px solid var(--line);cursor:pointer;display:inline-block}
+.dot[data-b="1"]{background:#fca5a5}.dot[data-b="2"]{background:#fcd34d}.dot[data-b="3"]{background:#4ade80}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:50;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+.hr{height:1px;background:var(--line);margin:14px 0}
+.foot{color:var(--mute);font-size:12.5px;text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo"><div class="m">ق</div><div>el-Kıraa 1. Kitap<small>Kelime Çalışma Programı</small></div></div>
+  <nav id="nav"></nav>
+  <button class="icon" id="theme" title="Koyu / açık tema">◐</button>
+</div></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+var DATA = [{"n":1,"ar":"الدرس الأول: التحيات والتعارف","tr":"Ders 1: Selamlaşma ve Tanışma","items":[["J","اسم","أسماء","isim, ad"],["J","لقب","ألقاب","lakap, unvan"],["M","أسكن في","أعيش في","Yaşıyorum / ikamet ediyorum"],["M","أجلس في","أقيم في","(bir yerde) oturuyorum, kalıyorum"],["K","أنا من","","…lıyım / …denim (memleket)"],["K","قريب من البيت","","Eve yakın"],["K","بعيد عن","","…den uzak"],["J","أخ","إخوة وإخوان","erkek kardeş"],["J","أخت","أختان – أخوات","kız kardeş (ikil: أختان)"],["J","أخ","أخوان – إخوة وإخوان","erkek kardeş (ikil: أخوان)"],["J","هواية","هوايات","hobi"],["K","أركب الدراجة","","Bisiklete biniyorum"],["J","عمر","أعمار","yaş, ömür"],["J","سنة","سنوات","yıl, sene"],["K","أنا أعزب","","Bekârım"],["K","أنا متزوج","","Evliyim"],["J","صَيْدَلِيٌّ","صَيَادِلَةٌ","eczacı"],["M","حي","محلة","mahalle"],["K","محلة آق شمس الدين","","Akşemsettin Mahallesi"],["J","حي","أحياء","mahalle (çoğul)"],["J","محلة","محلات","mahalle (çoğul)"],["J","شارع","شوارع","cadde, sokak"],["J","جادة","جادات","bulvar, ana cadde"],["J","سفر","أسفار","yolculuk, seyahat"],["J","طبيب","أطباء","doktor"],["M","أسرة","عائلة","aile"],["J","أسرة","أُسَرٌ","aile"],["J","عائلة","عائلات","aile"],["J","ولد","أولاد","oğul, çocuk"],["J","بنت","بنات","kız"],["J","عنوان","عناوين","adres, başlık"],["K","بريد","","posta"],["J","ولد","ولدان – أولاد","oğul, çocuk (ikil: ولدان)"],["J","بنت","بنتان – بنات","kız (ikil: بنتان)"],["K","كم عمرك؟ – ما عمرك؟","","Kaç yaşındasın?"],["K","عمري عشرون سنة","","Yaşım yirmi"],["K","أين تدرس يا عمر؟","","Nerede okuyorsun Ömer?"],["K","ما اسم مدينتك؟","","Şehrinin adı nedir?"],["K","أين تسكن؟","","Nerede oturuyorsun?"],["K","كم لغة تتكلم؟ – أي لغة تتكلم؟","","Kaç dil konuşuyorsun? – Hangi dili konuşuyorsun?"],["K","تنصر هي – تنصر أنت","","Yardım ediyor (o – sen)"],["K","كم لغة تعرف؟ أي لغة تعرف؟","","Kaç dil biliyorsun? Hangi dili biliyorsun?"],["M","شارع","طريق","yol, cadde"],["J","طريق","طُرُقٌ","yol"],["K","أعيش في مدينة دمشق","","Şam şehrinde yaşıyorum"],["K","أنا مدرس اللغة العربية","","Ben Arapça öğretmeniyim"],["K","أعلم اللغة العربية في جامعة مرمرة","","Marmara Üniversitesi'nde Arapça öğretiyorum"],["K","أسرة أحمد تسكن في مدينة إسطنبول","","Ahmed'in ailesi İstanbul şehrinde oturuyor"],["K","تسكن أسرة أحمد في مدينة إسطنبول","","Ahmed'in ailesi İstanbul şehrinde oturuyor (fiilli cümle)"],["K","التفقد","","yoklama"],["K","كم لغة تتكلم","","Kaç dil konuşuyorsun"]]},{"n":2,"ar":"الدرس الثاني: عائلة النبي صلى الله عليه وسلم","tr":"Ders 2: Peygamber'in (s.a.v.) Ailesi","items":[["J","رَسول","رُسُلٌ","elçi, resul"],["J","نبي","أنبياء","peygamber"],["M","والد","أب","baba"],["J","والد","والدون","baba"],["J","أم","أمهات","anne"],["J","جد","أجداد","dede"],["J","جدة","جدات","nine, büyükanne"],["J","قبيلة","قبائل","kabile"],["Z","مشهور","مغمور","ünlü ↔ bilinmeyen, mahcup"],["Z","مشهورة","مغمورة","ünlü (dişil) ↔ bilinmeyen (dişil)"],["K","ولد في – ولد بـ","","…de doğdu"],["K","الرعي","","çobanlık, otlatma"],["J","الراعي","الرُّعاة","çoban"],["K","مغمور","","bilinmeyen, sönük"],["M","مات","توفي","öldü, vefat etti"],["K","مات رسولنا محمد في المدينة المنورة","","Peygamberimiz Muhammed Medine-i Münevvere'de vefat etti"],["K","توفي رسولنا محمد في المدينة المنورة","","Peygamberimiz Muhammed Medine-i Münevvere'de vefat etti"],["J","عام","أعوام","yıl, sene"],["J","عائلة","عوائل وعائلات","aile"],["M","عائلة","أسرة","aile"],["J","أسرة","أُسَرٌ","aile"],["K","تتكون من","","…den oluşur"],["J","زوجة","زوجات","eş (kadın), hanım"],["J","زوج","أزواج","eş (erkek), koca"],["J","ولد","أولاد","oğul, çocuk"],["J","بنت","بنات","kız"],["J","حفيد","أحفاد","torun (erkek)"],["J","حفيدة","حفيدات","torun (kız)"],["J","ابن","أبناء","oğul"],["J","ابنة","بُنَيَاتٌ","kız evlat"],["J","عم","أعمام","amca"],["J","عمة","عمات","hala"],["J","خال","أخوال","dayı"],["J","خالة","خالات","teyze"],["K","محمد بن عبد الله صلى الله عليه وسلم","","Muhammed b. Abdullah (s.a.v.)"],["K","النبي صلى الله عليه وسلم عمل في التجارة والرعي","","Peygamber (s.a.v.) ticaret ve çobanlık yaptı"],["K","عائلة النبي محمد تتكون من اثني عشر شخصًا","","Peygamber Muhammed'in ailesi on iki kişiden oluşur"],["K","نبينا محمد صلى الله عليه وسلم ولد في مكة المكرمة ودفن في المدينة المنورة","","Peygamberimiz Mekke-i Mükerreme'de doğdu, Medine-i Münevvere'de defnedildi"],["K","لخالي سليمان بنت وولد","","Dayım Süleyman'ın bir kızı ve bir oğlu var"],["K","كم عمة للنبي محمد صلى الله عليه وسلم","","Peygamber Muhammed'in (s.a.v.) kaç halası var?"],["K","رسولنا محمد من قبيلة قريش","","Peygamberimiz Muhammed Kureyş kabilesindendir"],["K","سيدنا محمد بن عبد الله بن عبد المطلب بن هاشم رسول الله صلى الله عليه وسلم","","Efendimiz Muhammed b. Abdullah b. Abdülmuttalib b. Haşim, Allah'ın elçisi (s.a.v.)"],["K","ثمانية أحفاد","","sekiz torun"],["J","عاصمة","عواصم","başkent"],["J","العطلة","العُطَلُ","tatil"],["K","تمضي الأيام مثل الماء","","Günler su gibi geçer"]]},{"n":3,"ar":"الدرس الثالث: بيت عبد الرحمن","tr":"Ders 3: Abdurrahman'ın Evi","items":[["J","مدينة","مُدُنٌ","şehir"],["J","بيت","بيوت","ev"],["M","بيت","منزل","ev"],["Z","قريب من","بعيد عن","…e yakın ↔ …den uzak"],["M","شاطئ","ساحل","sahil"],["J","شاطئ","شواطئ","sahil"],["J","ساحل","سواحل","sahil"],["J","ضيف","ضيوف","misafir"],["Z","النوم","الاستيقاظ (القيام)","uyku ↔ uyanıklık, kalkış"],["J","حمام","حمّامات","banyo, hamam"],["J","مطبخ","مطابخ","mutfak"],["Z","واسع","ضيق","geniş ↔ dar"],["J","أرض","أراضي","yer, arazi"],["J","سجادة","سجاد وسجادات","halı, seccade"],["M","مفروشة","ممدودة","döşenmiş, serilmiş"],["J","حمام","حمامات","banyo"],["J","أريكة","أرائك","kanepe, koltuk"],["J","مكتبة","مكتبات","kütüphane"],["J","رف","رفوف","raf"],["J","جريدة","جرائد","gazete"],["J","مدفأة","مدافئ","soba"],["J","شرفة","شُرَفٌ","balkon, teras"],["M","مُطلة على","يُطل على","…e bakan (manzaralı) / bakıyor"],["J","بحر","بحور","deniz"],["M","نافذة","شباك","pencere"],["J","نافذة","نوافذ","pencere"],["J","شباك","شبابيك","pencere"],["J","ستارة","ستائر","perde"],["M","جدار","حائط","duvar"],["J","جدار","جدران","duvar"],["J","حائط","حِيطَان","duvar"],["J","سبورة","سبورات","yazı tahtası"],["J","تلفاز","تلفازات","televizyon"],["J","سرير","أَسِرَّةٌ","yatak, karyola"],["J","مِرْآةٌ","مَرَايَا","ayna"],["J","خزانة","خزانات","dolap"],["J","لِباس","ألبسة وملابس","giysi, elbise"],["M","لباس","ثوب","giysi, elbise"],["J","ثوب","أثواب","elbise, kıyafet"],["M","كرسي","مقعد","sandalye, koltuk"],["J","مقعد","مقاعد","oturak, koltuk"],["J","حاسوب","حواسيب","bilgisayar"],["J","طابعة","طابعات","yazıcı"],["J","منظر","مناظر","manzara, görünüm"],["M","رائع","جميل جدًّا وممتاز","harika, çok güzel ve mükemmel"],["J","فرن","أفران","fırın"],["J","ثلاجة","ثلاجات","buzdolabı"],["J","غسالة","غسالات","çamaşır makinesi"],["J","جلاية","جلايات","bulaşık makinesi"],["J","أداة","أدوات","alet, araç"],["J","طعام","أطعمة","yemek, yiyecek"],["J","شراب","أشربة","içecek"],["K","زهرة","","çiçek"],["Z","قبيحة","جميلة","çirkin ↔ güzel"],["Z","مختلفة","متشابهة","farklı ↔ benzer"],["M","يَقضي قضاء","يُمضي إمضاء","(vakit) geçirir"],["M","معظم","أكثر","çoğu, büyük kısmı"],["M","مِشْجَبٌ","عُلَيْقَةٌ","askılık, askı"]]},{"n":4,"ar":"الدرس الرابع: حول مائدة الطعام","tr":"Ders 4: Yemek Sofrası Hakkında","items":[["J","مائدة","موائد","sofra, yemek masası"],["J","الطعام","الأَطْعِمَةُ","yemek"],["M","غني","متنوع (كثير)","zengin, çeşitli (çok)"],["M","لذيذ","طيب","lezzetli"],["K","وجبة الغداء وجبة العشاء وجبة الفطور","","Öğle yemeği, akşam yemeği, kahvaltı öğünü"],["K","طعام الغداء طعام العشاء طعام الفطور","","Öğle yemeği, akşam yemeği, kahvaltı yemeği"],["M","نتناول","نأكل","yiyoruz, alıyoruz"],["Z","قبل","بعد","önce ↔ sonra"],["Z","ذهب إلى","رجع من","…e gitti ↔ …den döndü"],["Z","خرج من","دخل إلى","…den çıktı ↔ …e girdi"],["K","العلم صيد والكتابة قيد","","İlim avdır, yazı da onun kaydıdır (bağıdır)"],["M","عاد من","رجع من","…den döndü"],["M","عودة من","رجوع من","…den dönüş"],["J","مستشفى","مستشفيات","hastane"],["M","تجهز","تحضر","hazırlıyor (o/sen)"],["M","تجهيز","تحضير","hazırlama, hazırlık"],["M","الحليب","اللبن","süt"],["M","الرَّائِب","اللبن (yoğurt)","yoğurt"],["K","العيران","","ayran"],["M","تساعد","تعاون","yardım ediyor"],["M","المطبخ اللبناني","الطعام اللبناني","Lübnan mutfağı"],["J","حين","أحيان","zaman, vakit; bazen (çoğul)"],["M","طبخ أمي","طعام أمي","annemin yemeği"],["Z","وجبة خفيفة","وجبة دسمة (ثقيلة)","hafif öğün ↔ ağır (yağlı) öğün"],["J","مرة","مَرَّاتٌ","kere, defa"],["M","عادة","عموم","genellikle, çoğunlukla"],["J","فاكهة","فواكه","meyve"],["M","مثل","كـ (حرف جر)","gibi (ك edatı)"],["J","فريق","فِرَقٌ","takım, grup"],["K","مثل طعام الفطور","","kahvaltı yemeği gibi"],["K","كطعام الفطور","","kahvaltı yemeği gibi"],["M","النظام الغذائي","البرنامج الغذائي","beslenme düzeni, diyet"],["M","جميل","جيد","güzel, iyi"],["Z","مفيد","ضَارٌّ ومُضِرٌّ","yararlı ↔ zararlı"],["Z","جميل","قبيح","güzel ↔ çirkin"],["M","أوقات الطعام","ساعات الطعام","yemek saatleri"],["J","المسألة","المسائل","mesele, konu"],["K","بعض المسائل العائلية","","Bazı ailevi meseleler"],["Z","بعض","كُلُّ","bazı ↔ hepsi, her"],["K","بعض الأمور العائلية","","Bazı ailevi işler"]]},{"n":5,"ar":"الدرس الخامس: الدراسة في الجامعة","tr":"Ders 5: Üniversitede Eğitim","items":[["M","متفوق","متميز أو مجتهد","üstün başarılı, seçkin veya çalışkan"],["Z","متفوق","كسول","üstün başarılı ↔ tembel"],["M","كسول","تنبل وكسلان","tembel"],["Z","ناجح","راسب","başarılı ↔ başarısız (kalan)"],["Z","كسول","مجتهد","tembel ↔ çalışkan"],["M","يدرس","يقرأ ويتعلم","okuyor, çalışıyor ve öğreniyor"],["M","ماهر","بارع ومتفوق","usta, mahir"],["Z","ماضي","مستقبل","geçmiş ↔ gelecek"],["M","العام الدراسي","السنة الدراسية","eğitim yılı"],["K","أصبح يُصْبِحُ","","oldu, …laştı (olur)"],["M","العام","السنة","yıl"],["J","العام","الأعوام","yıl"],["J","السنة","السنوات","yıl"],["M","منتصف","وسط","orta, ortası"],["M","منتصف الشهر","وسط الشهر","ayın ortası"],["J","شهر","شهور وأشهر","ay"],["M","مدة","وقت وزمن","süre, zaman"],["J","مدة","مدات","süre"],["M","العطلة","الإجازة","tatil"],["J","العطلة","العُطَلُ","tatil"],["Z","الشتوية","الصيفية","kışlık ↔ yazlık"],["K","الخريفية ضد الربيعية","","Sonbahar ↔ ilkbahar (mevsimlik)"],["J","أسبوع","أسابيع","hafta"],["M","محاضرة","درس","ders, konferans"],["Z","كل","بعض","her, hepsi ↔ bazı"],["Z","بعد","قبل","sonra ↔ önce"],["J","أستاذ","أَسَاتِذَةٌ","öğretmen, profesör"],["J","أُسْتَاذَةٌ","أستاذات","bayan öğretmen, profesör"],["J","درس","دروس","ders"],["M","يعالج","يداوي","tedavi ediyor"],["M","علاج","دواء","tedavi, ilaç"],["J","مريض","المرضى","hasta"],["J","مادة","مواد","madde, ders"],["J","جامعة","جامعات","üniversite"],["J","مطعم","مطاعم","restoran"],["J","كلية","كليات","fakülte"],["Z","الإجازة الصيفية","الإجازة الشتوية","yaz tatili ↔ kış tatili"],["M","سعر","ثمن","fiyat"],["J","سعر","أسعار","fiyat"],["J","ثمن","أثمان","fiyat, bedel"],["Z","رخيصة","غالية","ucuz ↔ pahalı"],["M","باهظة","غالية","çok pahalı, ağır"],["M","مناسبة","ملائمة","uygun"],["M","يتناول","يأكل","yiyor, alıyor"],["Z","سريعة","بطيئة","hızlı ↔ yavaş"],["M","يتناول","يأخذ يأكل يشرب","alıyor (yiyor, içiyor)"],["J","مقصف","مقاصف","kafeterya, büfe"],["M","يتناول","يشرب","içiyor (alıyor)"],["Z","مأكولات","مشروبات","yiyecekler ↔ içecekler"],["Z","مأكول","مشروب","yenen şey ↔ içilen şey"],["M","أكثر","معظم أو غالب","çoğu, büyük kısmı"],["M","السنة التحضيرية","السنة التمهيدية","hazırlık yılı"],["M","مصنع","معمل","fabrika, atölye"],["J","مصنع","مصانع","fabrika"],["J","معمل","معامل","laboratuvar, atölye"]]},{"n":6,"ar":"الدرس السادس: المهن والأعمال","tr":"Ders 6: Meslekler ve İşler","items":[["M","عمل","مهنة","iş, meslek"],["M","طبيبة","دكتورة","kadın doktor"],["M","طبيب","دكتور","doktor"],["M","حكيم","طبيب ودكتور","hekim, doktor"],["M","حكيمة","دكتورة أو طبيبة","kadın hekim"],["J","دكتور","دكاترة","doktor"],["J","طبيب","أطباء","doktor, tabip"],["J","حكيم","حُكَمَاء","hekim, bilge"],["J","دكتورة","دكتورات","kadın doktor"],["J","طبيبة","طبيبات","kadın doktor"],["J","حكيمة","حكيمات","kadın hekim"],["J","قسم","أقسام","bölüm, kısım"],["M","حي","محلة","mahalle"],["J","محلة","محلات","mahalle"],["M","هادئ","ساكن","sakin, huzurlu"],["M","طابق","دور","kat"],["J","طابق","طوابق","kat"],["J","دور","أَدْوَارٌ","kat, rol"],["M","شَقَّةٌ","دائرة","daire (apartman dairesi)"],["J","شَقَّةٌ","شُقَقٌ","daire"],["J","دائرة","دَوائر","daire, dairesi"],["M","مُطِلَّةٌ على البحر","مُشْرِفَةٌ على البحر","denize bakan"],["J","البحر","بحور وأَبْحُرٌ","deniz"],["J","تلميذ","تلاميذ","öğrenci"],["J","جار","جيران","komşu"],["J","مرحلة","مراحل","aşama, evre"],["M","اكترى","استأجر","kiraladı"],["M","الاكتراء","الاستئجار","kiralama"],["Z","قريبة من","بعيدة عن","…e yakın (dişil) ↔ …den uzak (dişil)"],["J","مقص","مقصات","makas"],["J","ضوء","أضواء","ışık"],["J","ثوب","أثواب وثياب","elbise"],["J","شِعْر","أشعار","şiir"],["J","راكب","رُكَّابٌ ورَاكِبُون","yolcu, binici"],["K","الخباز يصنع/ يخبز الخبز ويبيعه","","Fırıncı ekmeği yapar/pişirir ve satar"],["K","الخياط يخيط الملابس ويبيعها ويصلحها","","Terzi giysileri diker, satar ve onarır"],["K","الجزار يذبح البقر والخراف والدجاج ويبيعها","","Kasap sığır, koyun ve tavuk keser ve satar"],["K","الحلاق يحلق – البناء يبني – النجار يصنع","","Berber tıraş eder – Duvar ustası inşa eder – Marangoz yapar"],["K","العطار يُعَطِّرُ","","Attar güzel koku sürer"],["J","دكان","دكاكين","dükkân"]]},{"n":7,"ar":"الدرس السابع: اليوم في حياة المسلم","tr":"Ders 7: Müslümanın Hayatında Bir Gün","items":[["J","الإنسان","الناس","insan"],["J","المرأة","النساء","kadın"],["J","المرآة","مرايا","ayna"],["M","أَقْسَمَ اللهُ","حَلَفَ الله","Allah yemin etti"],["M","ولذلك","لأجل ذلك","bu yüzden, bundan dolayı"],["K","أقسم الله بـ","","Allah …e yemin etti"],["M","المسلم الحق","المسلم الحقيقي","gerçek Müslüman"],["M","يَقضي","يُمضي","(vakit) geçiriyor"],["M","ذكر","وِرْدٌ","zikir, dua okuma, vird"],["J","ذِكر","أَذكارٌ","zikir"],["J","وِرْدٌ","أَوْرَادٌ","vird"],["M","خِلال","أثناء","sırasında"],["J","جزء","أجزاء","parça, cüz"],["J","قريب","أقارب","akraba"],["M","يتواصل","يراسل ويتكلم","iletişim kuruyor, yazışıyor ve konuşuyor"],["M","هاتف جوال","هاتف محمول","cep telefonu"],["J","مريض","مرضى","hasta"],["M","يستعد","يتجهز ويتحضر","hazırlanıyor"],["M","اليوم التالي","غدًا","ertesi gün, yarın"],["M","يَستريح","يُريح","dinleniyor, rahatlıyor"],["M","جسم","بدن","beden, vücut"],["J","جسم","أجسام","vücut"],["J","بدن","أبدان","beden"],["K","طُلوع/ خروج الفَجْر","","Fecrin doğması / Tan yerinin ağarması"],["K","طُلوع/ خروج الشَّمْس","","Güneşin doğması"],["K","غُروب/ غياب الشَّمْس","","Güneşin batması"],["K","ملاحظة لغوية: في التركية يُقال أيضًا","","Dil notu: Türkçede şöyle de denir"],["K","İmsak vakti: وقت الإمساك، المرتبط بطلوع الفجر الصادق","","İmsak vakti: Fecr-i sâdığın doğuşuna bağlı olan imsak vakti"],["K","Güneş doğuşu: شروق الشمس","","Güneş doğuşu: güneşin doğuşu"],["K","Güneş batışı: غروب الشمس","","Güneş batışı: güneşin batışı"],["J","ذِكر","أذكار","zikir"],["M","يردد","يكرر","tekrarlıyor"],["J","ركعة","ركعات","rekât"],["J","سنة","سُنَنٌ","sünnet"],["M","يقوم المسلم","يفعل","Müslüman yapar (yerine getirir)"],["M","خلال","أثناء","sırasında"],["M","يرجع","يعود","geri dönüyor"],["K","صلاة الفرض – صلاة السنة","","Farz namazı – Sünnet namazı"],["K","قبل الصلاة","","Namazdan önce"],["J","النشاط","الأنشطة","faaliyet, etkinlik"],["M","يتجهز","يتحضر يستعد","hazırlanıyor"]]},{"n":8,"ar":"الدرس الثامن: من أفضل الأشخاص في حياتي","tr":"Ders 8: Hayatımdaki En Değerli Kişilerden","items":[["M","أُحَدِّثُ","أتكلم","konuşuyorum, anlatıyorum"],["K","الأعداد الترتيبية: الأول الثاني الثالث…","","Sıra sayıları: birinci, ikinci, üçüncü…"],["M","فتاة","بنت","genç kız, kız"],["J","فتاة","فَتَيَاتٌ","genç kız"],["J","بنت","بنات","kız"],["K","يهديكم الله ويصلح بالكم","","Allah size hidayet versin ve hâlinizi ıslah etsin"],["M","أحدثكم عن","أتكلم عن","size …i anlatıyorum"],["M","رائعة","جيدة وممتازة وجميلة","harika, iyi, mükemmel ve güzel"],["M","حقًّا","حقيقة","gerçekten, hakikaten"],["K","عمرُها أو عُمرُها","","onun yaşı (ömrü)"],["M","لا طويلة ولا قصيرة","متوسطة الطول","ne uzun ne kısa, orta boylu"],["J","عين","عيون","göz, pınar"],["J","وزن","أوزان","ağırlık, vezin"],["Z","شعر أملس","شعر مجعد","düz saç ↔ kıvırcık saç"],["M","هادئة","ساكنة","sakin, huzurlu"],["Z","النظافة","الوَسَاخة","temizlik ↔ kirlilik"],["Z","الطهارة","النجاسة","temizlik, taharet ↔ necaset"],["K","طاهر طاهرة","","temiz, pak (eril, dişil)"],["Z","مرتبة","فوضوية","düzenli ↔ dağınık"],["M","تساعد","تعاون","yardım ediyor"],["J","مِكواة","مَكاوي ومِكْوايات","ütü"],["K","مِكواة (اسم آلة) – الفعل: تكوي","","Ütü (alet ismi) – fiil: ütülüyor"],["Z","عادل","ظالم","adil ↔ zalim"],["Z","عدل","ظلم","adalet ↔ zulüm"],["M","المفضل","القريب من قلبي","en sevdiğim, gönlüme yakın olan"],["M","جلد","بَشَرَةٌ","deri, cilt"],["K","الصفات الخُلقية (الصفات المعنوية)","","Ahlaki sıfatlar (manevi sıfatlar)"],["K","الصفات الخَلقية (الصفات المادية)","","Fiziksel sıfatlar (maddi sıfatlar)"],["M","زَمِيل","صديق أصدقاء = رفيق رُفقاء","meslektaş = arkadaş = yoldaş"],["J","زَمِيل","زُمَلَاء","meslektaş"],["J","صديق","أصدقاء","arkadaş"],["J","رفيق","رُفقاء","yoldaş"],["K","فتاة – شابة – بنت","","genç kız – genç – kız"],["M","ظريف","لطيف","nazik, zarif, şirin"],["M","أنيق","مُرَتَّب وجميل","şık, düzgün ve güzel"],["M","سأصفه لكم","سأتكلم عنه","Size onu tarif edeceğim"],["Z","متواضع","متكبر","alçakgönüllü ↔ kibirli"],["M","ذو أخلاق","صاحب أخلاق","ahlaklı"],["M","طيبة","جيدة وجميلة","iyi kalpli, güzel"],["J","الطول","الأطوال","boy, uzunluk"],["M","ليس سمينًا وليس نحيفًا","ممتلئ","ne şişman ne zayıf = dolgun"],["K","بشرة سمراء = جلد أسمر","","Esmer ten"],["M","نلتقي","نجتمع","buluşuyoruz"]]},{"n":9,"ar":"الدرس التاسع: فصول السنة","tr":"Ders 9: Yılın Mevsimleri","items":[["J","موسم","مواسم","mevsim, sezon"],["M","من أجمل الفصول","من أحلى الفصول","en güzel mevsimlerden"],["M","تتفتح الأزهار","تزهر الأزهار","çiçekler açar"],["M","تنمو الأزهار","تكبر الأزهار","çiçekler büyür"],["K","يَنْمُو: النُّمُو","","büyümek: büyüme"],["Z","خَلَعَ","لَبِسَ","çıkardı ↔ giydi"],["J","ثوب","أثواب وثياب","elbise"],["M","الجو=الهواء مُعْتَدِلٌ","الجو مُتَوَسِّطٌ","hava ılıman = orta"],["M","الجو=الهواء معتدل","الجو دَافِئٌ","hava ılıman = sıcacık"],["M","لباس شتوي","لباس صوفي = لباس ثقيل","kışlık giysi = yünlü giysi = kalın giysi"],["Z","تَقِلُّ","تكثُر","azalır ↔ çoğalır"],["Z","قليل","كثير","az ↔ çok"],["Z","أقل","أكثر","daha az ↔ daha çok"],["J","خُضرَةٌ","خضراوات","yeşillik, sebze"],["M","الاستمتاع","التمتع","keyif alma, faydalanma"],["M","يُعِدُّ","يُحَضِّرُ = يُجَهِّزُ","hazırlar"],["M","الفلاح","المُزَارِع","çiftçi"],["J","الفلاح","الفلاحون","çiftçi"],["J","المُزَارِع","المزارعون","çiftçi"],["M","أرض","بستان","arazi = bahçe"],["J","أرض","أرضي","yer, arazi"],["J","بستان","بَسَاتِيْنَ","bahçe"],["M","الزراعة","الفلاحة","tarım, ziraat"],["M","غيمة","سَحابة","bulut"],["J","غيمة","غيوم","bulut"],["J","سَحابة","سَحاب سُحُبٌ","bulut"],["M","يهطل المطر","ينزل المطر = يسقط المطر","yağmur yağar"],["M","تهطل الثلوج","تنزل الثلوج = تسقط الثلوج","kar yağar"],["J","مطر","الأمطار","yağmur"],["J","المدفأة","المدافئ","soba"],["M","أمطار غزيرة","أمطار كثيرة = أمطار قوية","bol yağmur = şiddetli yağmur"],["M","يرتدون","يلبسون","giyerler"],["M","لتحميهم","لتحفظهم","onları korusun diye"],["K","صفراء / تَصْفَرُّ","","sarı (dişil) / sararır"],["M","يميل إلى البرودة","قريب من البرودة","soğuğa yakın, serinleyen"],["Z","البرودة","الحرارة = سخونة","soğukluk ↔ sıcaklık"],["M","التَّرْوِيحُ","التَّسْلِيَةُ/ الرَّاحَةُ","rahatlama, eğlence, dinlenme"],["J","المَصِيَفُ","المَصَايِفُ","yazlık, yayla"],["J","المُنْتَزَهُ","المُنْتَزَهَاتُ","park, mesire yeri"],["M","ثوب أثواب","لباس ألبسة/ ملابس","elbise, giysi"],["M","الجو","الهواء = الطقس","hava, iklim"]]},{"n":10,"ar":"الدرس العاشر: يوم التسوق","tr":"Ders 10: Alışveriş Günü","items":[["M","ممتع","جميل ومُسَلٍّ","keyifli = güzel ve eğlenceli"],["M","بالنسبة لي","في رأيي","bana göre, benim fikrimce"],["Z","ممتع","مُمِلٌّ","keyifli ↔ sıkıcı"],["M","مركز المدينة","قلب المدينة = وسط المدينة","şehir merkezi"],["M","أنا أجهز","أطبخ = أُعِدُّ = أحضر الطعام","yemek hazırlıyorum, pişiriyorum"],["M","تتناول العائلة","تأكل العائلة","aile yer"],["K","يصلي أبي في المسجد دائمًا","","Babam her zaman camide namaz kılar"],["K","يمارس شكرو الرياضة ظهرًا ثم يغتسل أو يستحم","","Şükrü öğleyin spor yapar, sonra yıkanır veya duş alır"],["M","دُكان دكاكين","مَحَلٌّ مَحَلَّاتٌ","dükkân"],["M","مُزدَحم","مُكتَظٌّ = مُمْتَلِئ","kalabalık, dolu"],["Z","مُزدَحم","فارغ","kalabalık ↔ boş"],["M","يَحْضُرُ إلى","يأتي إلى","…e geliyor"],["M","يُحَضَّر","يُجَهَّزُ","hazırlanıyor"],["M","احتياج احتياجات","لازمة لوازم","ihtiyaç, gereklilik"],["Z","شِرَاءٌ","بَيْعٌ","alış ↔ satış"],["J","بائع","بائعون","satıcı"],["Z","رخيصة","غالية","ucuz ↔ pahalı"],["M","بضاعة بَضَائع","شيء أشياء","mal, eşya"],["M","زَبون زَبَائِن","مشتري مشترون","müşteri, alıcı"],["K","بَاعَ يَبِيعُ بِعْ بَيْعٌ × اشتَرَى يَشتَرِي اِشْتَرِ شِرَاءٌ","","sattı, satar, sat! ↔ satın aldı, satın alır, satın al!"],["Z","بائع","مشتري","satıcı ↔ alıcı"],["M","يَجْذِبُ","يَشُدُّ","çekiyor, cezbediyor"],["J","لطيف","لطيفون","nazik, hoş"],["M","يعرضون","يقدمون","sergiliyorlar (sunuyorlar)"],["M","طازجة","ناضجة","taze ↔ olgun"],["J","ثَمَرَةٌ","ثِمَارٌ","meyve, ürün"],["M","تُثمِرُ الثِّمَارُ","تُزْهِرُ الثِّمَارُ","meyveler olgunlaşır, ürün verir"],["M","ثمار","فواكه وخضراوات","meyveler = meyve ve sebzeler"],["K","نضج ينضج نضاج ناضجة","","olgunlaştı, olgunlaşır, olgunluk, olgun"],["Z","طازجةٌ","بائتةٌ","taze ↔ bayat"],["K","ماذا يوجد في السوق؟","","Pazarda ne var?"],["K","لماذا تشتري من هنا؟","","Neden buradan alışveriş yapıyorsun?"],["K","ماذا يبيع البائعون؟","","Satıcılar ne satıyor?"],["M","يتكون من","يتشكل من","…den oluşur"],["M","معظم","أغلب","çoğu, büyük kısmı"],["K","اختر حرف الجر الصحيح","","Doğru harf-i cerri seç"],["K","اختر حرف الجر الخاطئ","","Yanlış harf-i cerri seç"]]},{"n":11,"ar":"الدرس الحادي عشر: عند الطبيب","tr":"Ders 11: Doktorda","items":[["M","في أحد الأيام","في يوم من الأيام = في يومٍ ما","bir gün"],["M","استيقظت الأم","قامت الأم = نهضت الأم","anne uyandı = kalktı"],["M","أعدت","جهزت = حضَّرت","hazırladı"],["M","نادت","دعت","seslendi, çağırdı"],["M","مريض","سقيم","hasta"],["M","مريض مَرْضَى","سقيم سُقَمَاءُ","hasta (çoğul)"],["M","ألم الرأس","صداع","baş ağrısı"],["J","الرأس","الرؤوس","baş, kafa"],["J","البطن","البطون","karın"],["K","ارتفع ارتفاع × انخفض انخفاض","","yükseldi, yükselme ↔ düştü, düşme"],["M","يشعر بألم","يشعر بوَجَعٍ","ağrı hissediyor"],["M","يحس بألم","يحس بوجع","ağrı hissediyor"],["Z","ارتفاع","انخفاض","yükselme ↔ alçalma"],["M","جاءت سيارة الإسعاف","حضرت سيارة الإسعاف = أتت سيارة الإسعاف","ambulans geldi"],["M","نقلوه إلى المشفى","أخذوه إلى المشفى","onu hastaneye götürdüler"],["M","فحص","عَايَنَ","muayene etti, inceledi"],["M","زان يزين","قاس يقيس","tarttı, ölçtü"],["M","مقياس الحرارة","ميزان الحرارة","termometre"],["M","عرض أعراض","علامة علامات","belirti, semptom"],["M","عدوى","مرض","bulaşıcı hastalık, hastalık"],["M","مصاب بـ","مريض بـ","…ye yakalanmış, hasta"],["J","النصيحة","النصائح","nasihat, öğüt"],["M","تُرَاجِعُنِي","تعود إليَّ","bana tekrar geliyorsun"],["M","رجع إلى","عاد إلى","…e döndü"],["M","رجعنا إلى","عدنا إلى","…e döndük"],["J","موعد","مواعيد","randevu, vakit"],["M","مرة ثانية","مرة أخرى","bir kez daha"],["M","تعافى","شُفِيَ","iyileşti"],["Z","مرتفعة","منخفضة","yüksek ↔ alçak"]]},{"n":12,"ar":"الدرس الثاني عشر: الهويات","tr":"Ders 12: Hobiler","items":[["J","الهواية","الهويات","hobi"],["M","نشيط","مجتهد","enerjik, çalışkan"],["M","نشاط","حيوية = فَاعِلِيَّةٌ","canlılık, etkinlik"],["J","نشاط","أنشطة ونشاطات","faaliyet, etkinlik"],["Z","يحب","يَكره","seviyor ↔ nefret ediyor"],["M","يمارس الرياضة","يفعل الرياضة","spor yapıyor"],["M","يمارس الهواية","يفعل الهواية","hobiyle uğraşıyor"],["J","فراغ","فراغات","boşluk, boş zaman"],["M","المتعة","السرور والفرح","keyif, sevinç"],["Z","المتعة","المَلَلُ","keyif ↔ sıkıntı, bıkkınlık"],["Z","الممتع","المُمِلُّ","keyifli ↔ sıkıcı"],["J","الراحة","الراحات","rahat, dinlenme"],["M","يحس","يشعر","hissediyor"],["M","تُعْطِي","تمنح","veriyor"],["M","عَنَاءٌ","تَعَبٌ = مَشَقَّةٌ","zahmet, yorgunluk, güçlük"],["M","الراحة بعد العناء","الراحة بعد المشقة = الراحة بعد التعب","zahmetten sonra dinlenme"],["Z","تزيد","تنقص","artar ↔ eksilir"],["Z","تُقَوِّي","تُضعِفُ","güçlendirir ↔ zayıflatır"],["J","نشاط","نشاطات","faaliyet"],["Z","الشفاء","المرض","şifa ↔ hastalık"],["M","فكر","عقل","düşünce = akıl"],["J","فكر","أفكار","düşünce, fikir"],["J","عقل","عقول","akıl, zihin"],["M","جسم أجسام","بدن أبدان","vücut, beden"],["J","غني","أَغْنِيَاءٌ","zengin"],["J","فقير","فقراء","fakir, yoksul"],["M","السن","العمر","yaş"],["M","يمكنه أن","يستطيع أن","…ebilir"],["M","مريض","سقيم","hasta"],["M","صحيح","سليم","sağlam, doğru"],["J","السن","السِّنُونَ","yıllar, yaşlar"],["M","نقسمها","نجزئها","onu bölüyoruz"],["M","قسم","جزء","bölüm, parça"],["M","فكرية","عقلية","fikri, zihinsel"],["J","لُعبة","الألعاب","oyun"],["M","جزء أجزاء","قسم أقسام","parça, bölüm"],["M","تربية الحيوانات","الاعتناء بالحيوانات","hayvan yetiştirme, hayvan bakımı"],["M","تسلق الجبال","صعود الجبال","dağa tırmanma"],["Z","تسلق","نزول","tırmanma ↔ iniş"],["M","رغب في","شجع على = حثَّ على","…i arzuladı = teşvik etti"],["Z","رغب في","رغب عن","…i arzuladı ↔ …den yüz çevirdi"],["Z","المفيدة","المُضِرَّةُ","yararlı ↔ zararlı (dişil)"],["K","الرياضَات = spor","","Sporlar (الرياضات)"],["K","الرياضِيات = matematik","","Matematik (الرياضيات)"],["M","المعروفة","المشهورة","bilinen, ünlü (dişil)"],["Z","المعروفة","المجهولة","bilinen ↔ bilinmeyen (dişil)"],["M","رياضة المبارزة","رياضة السيف","eskrim, kılıç sporu"],["M","اهتم بـ","اعتنى بـ","…e önem verdi, ilgilendi"],["Z","اهتم","أهمل","ilgilendi ↔ ihmal etti"],["J","العصر","العصور","çağ, asır"],["M","العصور","الأزمنة = الأدوار","çağlar, zamanlar"],["M","العصر","الزمن = الدور","çağ, zaman"],["M","في هذا السياق","في هذا الموضوع = في هذا المعنى","bu bağlamda, bu konuda"],["M","ركوب الخيل","الفروسية","atçılık, binicilik"],["M","اشْتُهِرَ","عُرِفَ","meşhur oldu, tanındı"],["M","صياغة الذهب","صناعة الذهب","kuyumculuk"],["M","المجسم","الهيكل","maket, iskelet"],["J","المجسم","المجسمات","maket, heykel"],["J","الهيكل","الهياكل","iskelet, yapı"]]},{"n":13,"ar":"الدرس الثالث عشر: الإجازة الصيفية","tr":"Ders 13: Yaz Tatili","items":[["M","الإجازة الإجازات","العطلة العُطَلُ","tatil"],["M","ممتعة","جميلة = رائعة","keyifli, güzel, harika"],["Z","ممتعة","مملة","keyifli ↔ sıkıcı"],["K","ربيعية × صيفية × خريفية × شتوية","","ilkbahar, yaz, sonbahar, kış (sıfat)"],["J","ذكرى","ذكريات","anı"],["M","مميزة","جميلة = فريدة","seçkin, güzel, eşsiz"],["K","فقد = gerçekten","","gerçekten (فقد)"],["K","فقط = sadece","","sadece (فقط)"],["M","يقع على","يوجد في","…de bulunur, …e düşer"],["M","تُعْتَبَرُ من","تُعَدُّ من","…den sayılır"],["J","بحر","بحور وبحار","deniz"],["M","تاريخ عريق","تاريخ قديم جدًّا","köklü tarih, çok eski tarih"],["J","ثقافة","ثقافات","kültür"],["J","جدول","جداول","çizelge, dere"],["J","شلال","شلالات","şelale"],["J","نهر","أنهار","nehir"],["J","بحيرة","بحيرات","göl"],["M","جبال مَكْسُوَّة","جبال مُغَطَّاةٌ","kaplı dağlar"],["Z","جبال مكسوة","جبال جَرْدَاءُ","ağaçlı (örtülü) dağlar ↔ çıplak dağlar"],["M","طوال العام","في كل السنة","yıl boyunca"],["M","تشتهر","تُعْرَفُ","ünlüdür, tanınır"],["M","المدينة الساحرة","المدينة الجميلة = المدينة الرائعة","büyüleyici şehir"],["M","مغارة مغارات","كهف كهوف","mağara"],["J","الرأس","الرؤوس","baş, tepe"],["Z","مرتفعة","منخفضة","yüksek ↔ alçak"],["M","مشاهدة","رؤية","izleme, görme"],["J","سقف","سُقُوفٌ وأَسْقُفٌ","tavan, çatı"],["M","جِدَارٌ جُدْرَانٌ","حائط حِيطَان","duvar"],["M","المياه تنزل من صخورها","المياه تقطر من صخورها","sular kayalarından akar"],["J","الماء","المياه","su"],["M","الصَّخْرُ الصُّخُورُ","الحَجَرُ الأَحْجَارُ","kaya, taş"],["M","مغارة عجيبة","مغارة غريبة","harika mağara, garip mağara"],["M","السير","المشي","yürüyüş"],["M","سار","مشى","yürüdü"],["M","الفرح","السرور","sevinç"],["M","الخوف","الوَجَلُ","korku"],["J","الصورة","الصور","resim, görüntü"],["M","حارس","حُرَّاس","bekçi, muhafız"],["M","منعونا من","نهونا عن","bizi …den men ettiler"],["M","محفوظة","موجودة","korunmuş, mevcut"],["M","في العطلة القادمة","في العطلة الآتية","gelecek tatilde"],["Z","في العطلة القادمة","في العطلة الماضية","gelecek tatilde ↔ geçen tatilde"],["M","سررت","فرحت = سعدت","sevindim, mutlu oldum"],["M","سائح سُيَّاحٌ","مسافر مسافرون = زائر زُوَّار وزائرون","turist = yolcu = ziyaretçi"],["M","سياحة","زيارة","turizm, ziyaret"]]},{"n":14,"ar":"الدرس الرابع عشر: أوقات الفراغ","tr":"Ders 14: Boş Zamanlar","items":[["M","فتى فتيان","شاب شباب","genç, delikanlı"],["M","فتاة فتيات","شابة شابَّات","genç kız"],["K","ربع أرباع، ثلث أثلاث","","çeyrek, üçte bir (çoğulları: أرباع، أثلاث)"],["M","ولهذا نجد بعض الشباب","ولهذا نرى بعض الشباب","bu yüzden bazı gençleri görüyoruz"],["M","يكرر","يردد","tekrar ediyor"],["M","عبارة عبارات","جملة جمل = كلمة كلمات","ifade, cümle, kelime"],["M","أشعر بالملل","أحس بالسآمة","sıkıntı hissediyorum"],["M","التحدث","التكلم","konuşma"],["M","وسائل التواصل الاجتماعي","مواقع التواصل الاجتماعي","sosyal medya"],["M","التجول","المشي = التَّنَزُّه","gezme, yürüyüş"],["J","المَقْهَى","المَقَاهِي","kahvehane, kafe"],["J","دَوْرَةٌ","دَوْرَاتٌ","kurs, tur"],["M","دورات لتحفيظ القرآن","برامج لتحفيظ القرآن","Kur'an ezberleme kursları"],["M","أمر أوامر","فرض فرائض = واجب واجبات = حكم أحكام","emir, farz, vacip, hüküm"],["M","يفعلوا أوامر الله","يطبقوا أوامر الله","Allah'ın emirlerini yerine getirsinler"],["M","أمر أوامر","حكم أحكام","emir, hüküm"],["M","أمر أمور","شيء أشياء","iş, şey"],["M","السقيم","العليل","hasta"],["J","التمرين","التمرينات والتمارين","egzersiz"],["M","التمرينات الصباحية","الرياضة الصباحية = الحركات الرياضية الصباحية","sabah egzersizleri"],["Z","فردية","جماعية","bireysel ↔ toplu"],["J","فَرِيقٌ","فِرَقٌ","takım"],["Z","المحبة","الكُرْه والبَغْضَاءُ","sevgi ↔ nefret ve kin"],["M","بشكل عام","بصورة عامة = عادة","genel olarak, genellikle"],["M","يقوم بها الإنسان","يفعلها الإنسان = يمارسها الإنسان","insanın yaptığı"],["M","يتعلم اللغات الأجنبية","اللغات الأخرى = اللغات الثانية","yabancı dilleri öğrenir"],["J","المثل","الأمثال","atasözü, misal"],["K","ضرب المثل ضرب الأمثال","","mesel vermek, örnek göstermek"]]},{"n":15,"ar":"الدرس الخامس عشر: وسائل النقل","tr":"Ders 15: Ulaşım Araçları","items":[["M","وسيلة وسائل","واسطة وسائط","araç, vasıta"],["M","أهم","أشهر","en önemli, en ünlü"],["Z","أهم","أحقر وأتفه وثانوي","en önemli ↔ en değersiz, ikincil"],["M","الأمر الأمور","المسألة المسائل = الشيء الأشياء","iş, mesele, şey"],["M","الأَمْرُ الأُمُورُ","الشيء الأشياء","iş, şey"],["M","الأَمْرُ والأَوَامِرُ","الفرض الفرائض","emir, farz"],["Z","أسرع","أبطأ","daha hızlı ↔ daha yavaş"],["M","أسرع وقت","أقرب وقت = أقصر وقت","en kısa zamanda"],["M","تَطَوُّرُ العلاقات الإنسانية","تُنَمِّي العلاقات الإنسانية","insani ilişkilerin gelişmesi"],["M","تَطَوَّرَت وسائل النقل","تَقَدَّمَتْ وسائل النقل","ulaşım araçları gelişti"],["Z","تطور","تأخر وتراجع","gelişme ↔ geri kalma, gerileme"],["J","اختراع","اختراعات","icat"],["J","اكتشاف","اكتشافات","keşif"],["M","القرن القرون","العصر العصور = الزمن الأزمان","asır, çağ, zaman"],["Z","الأُولى","الأخيرة","birinci ↔ sonuncu (dişil)"],["Z","الأول","الأخير","birinci ↔ sonuncu"],["M","البسيطة","البدائية = القديمة","basit, ilkel, eski"],["M","المتطورة","الجديدة","gelişmiş = yeni (dişil)"],["Z","البدائية والبسيطة والقديمة","المتطورة والجديدة والحديثة","ilkel, basit, eski ↔ gelişmiş, yeni, modern"],["M","السفينة السفن","المركب المراكب","gemi"],["M","الزَّوْرَقُ","الزَّوَارِقُ","sandal, bot"],["J","الرحلة","الرِّحلات","yolculuk, gezi"],["J","الليلة","الليالي","gece"],["K","صعوبة صعوبات × سهلة سهلات وسهولة سهولات","","güçlük, güçlükler ↔ kolay, kolaylıklar"],["M","صعوبة الصعوبات","صعب المصاعب = التعب المتاعب","güçlük, zorluk, yorgunluk"],["M","يعاني من","يُقاسي من","…den çekiyor, sıkıntı çekiyor"],["M","يتعرض","يواجه = يجد","karşılaşıyor, maruz kalıyor"],["M","يُهدر ماله","يُضيع ماله = يُسرف ماله = يُبذر ماله","parasını israf ediyor, har vurup harman savuruyor"],["J","مال","أموال","para, mal"],["M","تستغرق","تأخذ = تمتد","sürer, uzanır"],["M","قصَّرت","اختصرت","kısalttı"],["M","تحلق","تطير","uçar"],["Z","آمنة","خطيرة","güvenli ↔ tehlikeli"],["M","خطيرة","مهلكة","tehlikeli, öldürücü"],["J","خَطَرٌ","أَخْطَارٌ","tehlike"],["M","توفر","تعطي = تُؤَمِّنُ","sağlar, güvence verir"],["J","الراكب","الركاب","yolcu"]]},{"n":16,"ar":"الدرس السادس عشر: محمد متولي الشعراوي","tr":"Ders 16: Muhammed Mütevelli Şa'râvî","items":[["J","عالم","علماء وعالمون","âlim"],["J","جاهل","جهلاء جهال جاهلون","cahil"],["M","السابق","القديم","önceki, eski"],["Z","السابق","اللاحق","önceki ↔ sonraki"],["M","أشهر","أهم","en ünlü, en önemli"],["Z","أشهر","أتفه وأحقر وثانوي","en ünlü ↔ en değersiz, ikincil"],["M","مفسر","شارح","müfessir, şârih"],["M","المفسرون","الشارحون والشُّرَّاحُ","müfessirler, şârihler"],["M","فسَّرَ","شَرَحَ","tefsir etti, açıkladı"],["M","طريق طُرُقٌ","أسلوب أساليب = طريقة طرائق","yol, üslup, yöntem"],["M","طريق طرق","شارع شوارع","yol, cadde"],["M","مبسطة","سهلة","sadeleştirilmiş, kolay"],["Z","مبسطة","صعبة","sade ↔ zor"],["M","لَقَّبَ","سمَّى","lakap taktı, adlandırdı"],["J","إمام","أئمة","imam"],["M","الدعية الدعاة","أستاذ وأساتذة = إمام وأئمة","davetçi (dâî), hoca"],["J","قرية","قُرَى","köy"],["M","المحافظة","الولاية = المدينة","vilayet, il"],["M","تابعة لـ","تتبع إداريًّا","…e bağlı"],["M","خبرة","تجربة","deneyim, tecrübe"],["J","خبرة","خبرات","deneyim"],["J","تجربة","تجارب","deney, tecrübe"],["M","رجع","عاد","döndü"],["M","رحل","سافر = ذهب","göç etti, yolculuğa çıktı, gitti"],["M","حوالي","تقريبًا","yaklaşık"],["J","الشيخ","الشيوخ","şeyh"],["J","عدد","أعداد","sayı"],["M","المُؤَلَّف المُؤَلَّفات","الكِتَابُ الكُتُبُ = المُصَنَّفُ المُصَنَّفَاتٌ","eser, kitap"],["M","المُؤَلِّف المُؤَلِّفون","الكَاتِبُ الكُتَّابُ = المُصَنِّفُ المُصَنِّفُون","yazar, müellif"],["M","تفسير تفاسير","شرح شُرُوحٌ","tefsir, şerh"]]},{"n":17,"ar":"الدرس السابع عشر: يوم العيد","tr":"Ders 17: Bayram Günü","items":[["M","يَحتَفِلُ المسلم","يفرح المسلم","Müslüman kutlar, sevinir"],["Z","يحتفل المسلم","يحزن المسلم","Müslüman kutlar ↔ üzülür"],["M","احتفال","الفرح","kutlama, sevinç"],["J","عيد","أعياد","bayram"],["J","شهر","أشهر وشهور","ay"],["M","القربان","الأضحية","kurban"],["M","عيد الفطر","عيد رمضان = العيد الصغير","Ramazan Bayramı = küçük bayram"],["M","يَأتِي","يَجيء","geliyor"],["J","الصائم","الصائمون","oruçlu"],["M","المكافأة المكافآت","الجائزة الجوائز = الهدية الهدايا","ödül, hediye"],["M","أطاع ربه","استجاب لربّه = اتبع ربه","Rabbine itaat etti"],["M","بعد أداء","بعد فعل","yerine getirdikten sonra"],["J","فريضة","فرائض","farz"],["M","الأسرة الأُسَرُ","الأهل الأَهَالي = العائلة العَوائِل","aile, ehl"],["M","ترتيب","تنظيم","düzen, düzenleme"],["Z","ترتيب","فوضى","düzen ↔ karmaşa"],["M","تجهيز","تحضير = إعداد","hazırlama"],["M","ثوب ثياب وأثواب","لباس ملابس وألبسة","elbise, giysi"],["Z","اشترى","باع","satın aldı ↔ sattı"],["Z","شِرَاءٌ","بَيْعٌ","alış ↔ satış"],["Z","مشتري","بائع","alıcı ↔ satıcı"],["M","محشوّ","ممتلئ","doldurulmuş, dolu"],["M","يخرج إلى","يذهب إلى = يتوجه إلى","…e çıkıyor, gidiyor, yöneliyor"],["M","المعايدة","المباركة = التهنئة","bayramlaşma, tebrik"],["M","التهنئة التهاني","المباركات المباركات = المعايدة المعايدات","tebrik"],["M","الاستقبال","الترحيب","karşılama"],["M","استقبل","رَحَّبَ","karşıladı, hoş geldin dedi"],["M","أَرَادَ","قَرَّرَ","istedi, karar verdi"],["M","أغتسل","أَسْتَحِمُّ","yıkanıyorum, banyo yapıyorum"],["M","الاغتسال","الاستحمام","yıkanma, banyo"],["M","جلس في","بقي في = قَعَدَ في = مكَث في","…de oturdu, kaldı"],["M","استمع","أصغى","dinledi"],["J","خُطْبة","خُطَبٌ","hutbe, konuşma"],["K","هَنَّأَ يُهنِئ تهنئة = عايد يُعايد معايدة = بارك يُبارك مباركة","","tebrik etti, tebrik eder, tebrik"],["M","متنزه المتنزهات","الحديقة الحدائق","park, bahçe"],["K","عيد الفطر يأتي بعد شهر رمضان","","Ramazan Bayramı Ramazan ayından sonra gelir"],["K","عيد الأضحى يأتي بعد أداء فريضة الحج","","Kurban Bayramı hac farizasının eda edilmesinden sonra gelir"],["M","مظهر مظاهر","شكل أشكال","görünüm, şekil"],["J","أرجوحة","أراجيح","salıncak"],["M","المُصَلَّى المُصَلَّيَات","مسجد مساجد = الجامع الجوامع","namazgâh, mescit, cami"],["J","القريب","الأقارب","akraba, yakın"],["M","الفرح","السعادة = السرور","sevinç, mutluluk"],["Z","يخرج إلى","يعود إلى","…e çıkıyor ↔ …e dönüyor"]]},{"n":18,"ar":"الدرس الثامن عشر: مدينة إسطنبول","tr":"Ders 18: İstanbul Şehri","items":[["J","مَضِيقٌ","مضائق","boğaz"],["M","أحياء تراثية","أحياء قديمة","tarihî mahalleler"],["M","مَضِيقٌ","مَمَرٌّ مائي","boğaz, su geçidi"],["J","جسر","جسور","köprü"],["M","الوحيدة","الفريدة","tek, eşsiz (dişil)"],["M","توجد على","تقع على","…de bulunur"],["M","تجذب","تَسْتَقْطِبُ","cezbeder, çeker"],["J","السائح","السائحون والسُّيَّاح","turist"],["M","نَحْوَ أَنْحَاءٌ","رَجَا أَرْجَاءٌ","taraf, yön, bölge"],["M","العَالَم العَوَالِم","الدنيا","âlem, dünya"],["J","تاريخ","تواريخ","tarih"],["M","السَّاكِنُ السُّكان","الشخص الأشخاص = الفرد الأفراد","sakin, kişi, birey"],["M","ازدحامًا","اكتِظَاظًا","kalabalık, tıklım tıklım"],["M","مزدحم","مُكْتَظٌّ","kalabalık, dolu"],["M","من قِبَلِ","على يد","tarafından, eliyle"],["M","حدث","أمر = واقعة","olay, hadise"],["M","يحاولون","يجتهدون","deniyorlar, çaba gösteriyorlar"],["M","لينالوا","ليأخذوا = ليحصلوا","elde etsinler diye"],["M","نَالَ","أَخَذَ = حَصَلَ","elde etti, aldı"],["Z","مدح","ذم","övgü ↔ yerme"],["M","على رأس الجيش","أمام الجيش","ordunun başında, önünde"],["J","الجيش","الجيوش","ordu"],["J","الجبل","الجبال","dağ"],["J","الهضبة","الهضاب","yayla"],["J","التل","التلال","tepe"],["J","الأكمة","الآكام","tümsek, höyük"],["J","السهل","السهول","ova"],["J","جزيرة","جُزُرٌ","ada"]]},{"n":19,"ar":"الدرس التاسع عشر: مدينتان مقدستان","tr":"Ders 19: İki Mukaddes Şehir","items":[["M","الجو","الهواء = الطقس","hava, iklim"],["M","الوفيرة","الكثيرة","bol, çok"],["M","يَحْضُرُ إليها","يأتي إليها = يجيء إليها","oraya geliyor"],["M","الموقع المواقع","المكان الأماكن","konum, yer"],["M","المَعْلَمُ المَعَالِمُ","المكان الأماكن","belirgin yer, simge, yapı"],["J","الكنيسة","الكنائس","kilise"],["M","أنشأ","بنى","inşa etti, kurdu"],["M","شَبَكَةٌ شِبَاكٌ","طريق طرق","ağ, yol ağı"],["M","المقدسة","المطهرة = المشرفة = المكرمة","mukaddes, arınmış, şerefli, mükerrem"],["Z","المُقدسة","المُدَنَّسَةُ","kutsal ↔ kirlenmiş"],["Z","بدأ","انتهى","başladı ↔ bitti"],["J","قِبْلَةٌ","قِبَلَاتٌ","kıble"],["M","وجه الأرض","الأرض","yeryüzü"],["J","وجه","وُجوه","yüz"],["J","بئر","آبار","kuyu"],["M","المشاعر المقدسة","المعالم المقدسة = الأماكن المقدسة","kutsal mekânlar"],["J","حَدٌّ","حُدُودٌ","sınır"],["Z","المنورة","المُظْلِمةُ","aydınlanmış ↔ karanlık"],["M","بنى","أنشأ","inşa etti"],["Z","بنى وأنشأ","هدم","inşa etti ↔ yıktı"],["M","بقعة","مكان","yer, nokta"],["J","بُقْعَةٌ","بُقَعٌ بِقَاعٌ","yer, parça"],["M","غزوة","معركة","gazve, savaş"],["M","حجرة النبي","بيت النبي = منزل النبي","Peygamber'in odası, evi"],["M","لقي النبي العذاب","تعرض النبي للعذاب = واجه النبي العذاب = وجد النبي العذاب","Peygamber azaba uğradı"],["M","استقبل","رحب","karşıladı, hoş geldin dedi"],["Z","الأوائل","الأواخر","ilkler ↔ sonlar"],["J","بيت","بيوت","ev"],["J","بيت","أبيات","beyit, ev"],["M","الحالي","الآن","şimdiki, şu an"],["Z","الحالي","الماضي والمستقبل","şimdiki ↔ geçmiş ve gelecek"],["J","عاصمة","عواصم","başkent"]]},{"n":21,"ar":"الدرس الحادي والعشرون: العادات الرمضانية","tr":"Ders 21: Ramazan Gelenekleri","items":[["M","ركن أركان","عماد أعمدة = فرض فرائض = واجب واجبات","rükün, direk, farz, vacip"],["M","شهد","رأى","şahit oldu, gördü"],["M","بفارغ الصبر","بالشوق والاشتياق","sabırsızlıkla, özlemle"],["M","مكانة","مقام = منزلة","makam, mevki"],["M","تتنوع الأطعمة","تتعدد الأطعمة","yemekler çeşitlenir"],["M","المبنى المباني","البناء الأبنية","bina"],["M","المئذنة المآذن","المنارة المنارات","minare"],["M","الجامع الجوامع","المسجد المساجد","cami, mescit"],["M","تتزين","تتجمل","süslenir"],["Z","تتزين","تتقبح","süslenir ↔ çirkinleşir"],["J","المصباح","المصابيح","lamba, fener"],["M","المَحَلُّ المحلات","الدكان الدكاكين","dükkân"],["M","المَحَلَّةُ المحلات","الحيُّ الأحياء","mahalle"],["J","الجار","الجيران","komşu"],["Z","المتأخرة","المبكرة","geç ↔ erken (dişil)"],["M","يستضيف","يستقبل","ağırlıyor, misafir ediyor"],["M","تقليد تقاليد","عادة عادات","gelenek, âdet"],["M","ورث","أخذ","miras aldı, aldı"],["J","جد","أجداد","dede"],["J","مدفع","مدافع","top"],["K","السُّحور هو فعل الطعام قبل الفجر","","Sahur, fecirden önce yemek yemektir"],["K","السَّحور هو الطعام قبل الفجر","","Sahur, fecirden önceki yemektir"],["M","الشهر الفضيل","الشهر المبارك","faziletli ay, mübarek ay"],["M","يتجول","يمشي","geziyor, yürüyor"],["M","لاستقبال العيد","للترحيب بالعيد","bayramı karşılamak için"],["Z","استقبال","توديع","karşılama ↔ uğurlama"],["M","مثل مشهور","ضرب مثل مشهور","meşhur bir atasözü"],["M","المرق","الحساء","et suyu, çorba"],["M","للخرق","للملابس","paçavralar için, giysiler için"],["J","خرقة","خِرق","bez, paçavra"],["M","صر الورق","تغليف الهدايا","kâğıt sarma, hediye paketleme"]]},{"n":22,"ar":"الدرس الثاني والعشرون: عبادة الحج","tr":"Ders 22: Hac İbadeti","items":[["M","في العمر","في الحياة","ömürde, hayatta"],["M","من استطاع إليه","من قدر عليه","gücü yeten"],["M","لقول النبي","لكلام النبي = لحديث النبي","Peygamber'in sözü için"],["M","بني على","أُنشِئَ على","…üzerine bina edildi"],["M","إقام الصلاة","أداء الصلاة = فعل الصلاة","namaz kılma"],["M","إيتاء الزكاة","إعطاء الزكاة = دفع الزكاة","zekât verme"],["Z","الإسلام","الكفر","İslam ↔ küfür"],["J","العقل","العقول","akıl"],["J","العاقل","العقلاء","akıllı"],["M","البلوغ","التكليف","ergenlik, mükellefiyet"],["M","البالغ","المُكَلَّفُ","ergin, mükellef"],["M","الاستطاعة","القدرة","güç yetirme, kudret"],["M","الاستطاعة المادية","القدرة المالية","maddi güç"],["M","طواف القدوم","طواف التحية","kudüm tavafı"],["M","رمي الجمرة الجمرات","إلقاء الجمرة الجمرات","şeytan taşlama"],["J","مرة","مِرَارٌ ومَرَّاتٌ","kere, defa"],["M","مشعر مشاعر","مكان أماكن","mesâir, kutsal yer"],["M","وَرَدَ في صحيح البخاري","جاء في صحيح البخاري = رُوِيَ في صحيح البخاري = ذُكِرَ في صحيح البخاري","Sahih-i Buhari'de geçer"],["K","البخاري (ت ٢٥٦هـ)","","Buhârî (ö. 256 h.)"],["K","سيدنا أبو هريرة (ت ٥٩ هـ)","","Efendimiz Ebû Hüreyre (ö. 59 h.)"],["M","حج مبرور","حج مقبول","mebrur hac, makbul hac"],["M","المؤتمر","الندوة","konferans, sempozyum"],["M","سنوي","في كل سنة","yıllık, her yıl"],["Z","الحرية","العبودية = الأَسْرُ","özgürlük ↔ kölelik, esaret"],["M","طواف الإفاضة","طواف الفريضة","ifâda tavafı, farz tavaf"],["K","النُّسُكُ المناسك: أفعال الحج والعمرة","","Nüsük, menâsik: hac ve umre amelleri"]]},{"n":23,"ar":"الدرس الثالث والعشرون: وسائل الاتصال","tr":"Ders 23: İletişim Araçları","items":[["M","ابتكر","اخترع = اكتشف","icat etti, keşfetti"],["M","المعلومة المعلومات","الفكرة الأفكار","bilgi, fikir"],["M","التواصل","الاتصال","iletişim"],["J","لسان","ألسنة وألسن","dil"],["J","اللغة","اللغات","dil, lisan"],["M","عن طريق","من خلال = عن سبيل","yoluyla"],["Z","مباشر","منقطع","doğrudan ↔ kesintili"],["M","من هذه الطرق","من هذه الطرائق = من هذه السُّبُلِ","bu yollardan"],["J","الدخان","الأدخنة","duman"],["J","النار","النيران","ateş"],["M","يدرب","يعلم","eğitiyor, öğretiyor"],["J","ساعي البريد","سُعَاةُ البريد","postacı"],["J","البريد","البرائد","posta"],["M","التطور","النهضة = التقدم = الانبعاث","gelişme, uyanış, ilerleme"],["J","الحمام","الحمائم","güvercin"],["M","موظف","مأمور","memur, görevli"],["M","استمر","دام","devam etti, sürdü"],["K","الطِّبَاعَةُ","","baskı, matbaacılık"],["K","الطَّابعة","","yazıcı"],["M","النهضة","التطور = التقدم = التجديد","uyanış, gelişme, ilerleme, yenilenme"],["J","السلك","الأسلاك","tel, kablo"],["M","التجول","التنقل","gezinme, dolaşma"],["M","الحدث الأحداث","الخبر الأخبار","olay, haber"],["K","الجغرافية أو السياحية أو التاريخية","","coğrafi, turistik veya tarihî"],["M","كما تعرف إصطنبول","كما تشتهر إصطنبول = كما تتميز إصطنبول","İstanbul'un bilindiği gibi"],["K","البيئة الاجتماعية","","sosyal çevre"],["K","البيئة الجامعية","","üniversite ortamı"]]},{"n":24,"ar":"الدرس الرابع والعشرون: المسجد الأموي","tr":"Ders 24: Emevî Camii","items":[["M","رائعة رائع روائع","جميل جدًّا","harika, çok güzel"],["J","فَنٌّ","فُنونٌ","sanat, fen"],["M","أَشْهَرُ","مشهور","en ünlü, ünlü"],["M","أَشْهُرُ","شهور","aylar"],["M","تحده","تجاوره","ona sınır olur, komşusudur"],["M","مكان أماكن","معلم معالم = موقع مواقع","yer, mekân, belirgin yer"],["M","ضريح ضرائح","قبر قبور","türbe, kabir"],["M","مقبرة مقابر","تُربة تُرَبٌ","mezarlık, türbe"],["M","تحول إلى","تغير إلى = تبدل إلى","…e dönüştü"],["M","زخرفة زخارف","نقش نقوش","süsleme, nakış"],["M","استغرق","استمر = دام","sürdü, devam etti"],["M","صحن صحون","فِناء أَفنية","avlu"],["J","جِدَارٌ","جُدْرَانٌ جُدُرٌ","duvar"],["M","المئذنة الشرقية","مئذنة سيدنا عيسى عليه السلام","doğu minaresi = İsa (a.s.) minaresi"],["M","المئذنة الغربية","مئذنة قايتباي","batı minaresi = Kâytbay minaresi"],["M","المئذنة الشمالية","مئذنة العروس","kuzey minaresi = gelin minaresi"],["M","يرجع تاريخها إلى","يعود تاريخ بنائها إلى","tarihi …e uzanır"]]},{"n":25,"ar":"الدرس الخامس والعشرون: الشرق الأوسط","tr":"Ders 25: Ortadoğu","items":[["M","حول البحر","جانب البحر = أطراف البحر = جوار البحر","denizin çevresi, kıyısı"],["M","تمتد إلى","تصل إلى","…e uzanır, ulaşır"],["J","مصطلح","مصطلحات","terim"],["M","الحضارة الحضارات","المَدَنِيَّةُ المَدَنِيَّاتُ","medeniyet, uygarlık"],["Z","أهمية","ثانوية","önem ↔ ikincil"],["M","من الناحية","من هذه الجهة","bu açıdan, bu yönden"],["M","مهد الحضارة","منشأ المدنية","medeniyetin beşiği"],["J","مهد","أمهدة مهاد","beşik"],["M","يتوافد إلى","يجيء إلى = يأتي إلى","akın ediyor, geliyor"],["M","منسك مناسك","عبادة عبادات = فعل أفعال","menâsik, ibadet, fiil"],["M","المعالم التاريخية","الأماكن الأثرية","tarihî yapılar, eserler"],["M","السابقة","الماضية = السالفة","önceki, geçmiş"],["J","الناحية","النواحي والناحيات","taraf, bölge"],["J","المحيط","المحيطات","okyanus"],["J","البحر","البحور والبحار","deniz"],["M","يشرف على","يطل على","…e bakıyor, hâkim"],["M","المنفذ المنافذ","المضيق المضائق والمضيقات = الممر المائي الممرات المائية","geçit, boğaz, su yolu"],["M","الحيوية","النَّشِطَةُ","canlı, hareketli"],["Z","الحيوية","الخاملة","canlı ↔ durgun, uyuşuk"],["M","النفطية","البترولية","petrol (sıfat)"],["M","الخصبة","الغنية","verimli, zengin"],["Z","الخصبة","الجدباء والجرداء","verimli ↔ kurak, çıplak"],["M","المناخ","الطقس = الجو","iklim, hava"],["M","يقصدها","يتوافد إليها = يأتي إليها = يجيء إليها","oraya yöneliyor, geliyor"],["M","تتميز بـ","تتصف بـ = تختص بـ","…ile ayrılır, …ile nitelenir"]]}];
+</script>
+<script>
+(function(){
+"use strict";
+var KEY='kiraa-calisma-v1';
+var TYPES={J:'Çoğul',M:'Müradif',Z:'Zıt anlam',K:'İfade / cümle'};
+var GOAL=30;
+
+/* ---------- veri ---------- */
+var items=[],byId={},lessons=DATA.map(function(L){return {n:L.n,ar:L.ar,tr:L.tr,ids:[]};});
+DATA.forEach(function(L,li){L.items.forEach(function(r,i){
+  var it={id:L.n+'.'+i,l:L.n,t:r[0],a:r[1],b:r[2],tr:r[3]};
+  items.push(it);byId[it.id]=it;lessons[li].ids.push(it.id);
+});});
+var lessonByN={};lessons.forEach(function(L){lessonByN[L.n]=L;});
+
+/* ---------- durum ---------- */
+var S={box:{},sel:[],types:['J','M','Z','K'],daily:{},last:'',streak:0,theme:'',dir:'ar',hideTr:false};
+try{var raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw)for(var k in raw)S[k]=raw[k];}catch(e){}
+if(!S.sel||!S.sel.length)S.sel=lessons.map(function(L){return L.n;});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function yesterday(){var d=new Date(Date.now()-864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function bump(){
+  var t=today();S.daily[t]=(S.daily[t]||0)+1;
+  if(S.last!==t){S.streak=(S.last===yesterday())?S.streak+1:1;S.last=t;}
+  save();
+}
+function setBox(id,b){S.box[id]=Math.max(0,Math.min(3,b));}
+function getBox(id){return S.box[id]||0;}
+
+/* ---------- yardımcılar ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a,n){return shuffle(a).slice(0,n);}
+function norm(s){return String(s).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().replace(/İ/g,'i').replace(/ı/g,'i');}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},1800);}
+function scoped(){
+  var set={};S.sel.forEach(function(n){set[n]=1;});
+  return items.filter(function(it){return set[it.l]&&S.types.indexOf(it.t)>=0;});
+}
+function trShort(s,n){s=String(s);return s.length>n?s.slice(0,n-1)+'…':s;}
+function weighted(list){ /* az bilinenler önce, aralarında rastgele */
+  return shuffle(list).sort(function(x,y){return getBox(x.id)-getBox(y.id);});
+}
+function T(it){var s=it.tr;if(it.t==='Z')s=s.split(' ↔ ')[0];else if(it.t==='M')s=s.split(' = ')[0];return s;}
+function relLabel(t){return t==='J'?'çoğulu':t==='M'?'müradifi':t==='Z'?'zıt anlamlısı':'';}
+
+/* ---------- üst menü ---------- */
+var TABS=[['home','Panel'],['cards','Kartlar'],['quiz','Test'],['match','Eşleştir'],['dict','Sözlük']];
+var view='home';
+function renderNav(){
+  $('#nav').innerHTML=TABS.map(function(t){return '<button data-v="'+t[0]+'" class="'+(view===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('');
+}
+$('#nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.v);});
+$('#theme').onclick=function(){S.theme=(document.documentElement.dataset.theme==='dark')?'light':'dark';applyTheme();save();};
+function applyTheme(){
+  var t=S.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.dataset.theme=t;
+}
+function go(v){view=v;renderNav();window.scrollTo(0,0);({home:home,cards:cards,quiz:quiz,match:match,dict:dict})[v]();}
+
+/* ---------- kapsam çubuğu ---------- */
+function scopeBar(){
+  var n=scoped().length;
+  return '<div class="card scope"><span class="t"><b>'+S.sel.length+'</b> ders · <b>'+n+'</b> madde</span>'+
+    Object.keys(TYPES).map(function(k){return '<button class="chip '+(S.types.indexOf(k)>=0?'on':'')+'" data-type="'+k+'">'+TYPES[k]+'</button>';}).join('')+
+    '<button class="chip" data-go="home" style="margin-inline-start:auto">Dersleri değiştir</button></div>';
+}
+function bindScope(root,redo){
+  root.querySelectorAll('[data-type]').forEach(function(b){b.onclick=function(){
+    var k=b.dataset.type,i=S.types.indexOf(k);
+    if(i>=0){if(S.types.length>1)S.types.splice(i,1);}else S.types.push(k);
+    save();redo();};});
+  var g=root.querySelector('[data-go]');if(g)g.onclick=function(){go('home');};
+}
+
+/* ---------- PANEL ---------- */
+function stats(){
+  var total=items.length,m=0,l=0;
+  items.forEach(function(it){var b=getBox(it.id);if(b>=3)m++;else if(b>0)l++;});
+  var td=S.daily[today()]||0;
+  return {total:total,m:m,l:l,td:td,pct:Math.round(100*m/total)};
+}
+function home(){
+  var s=stats(),app=$('#app');
+  var h='<h2>Merhaba! Bugün hangi dersi çalışalım?</h2><p class="sub">Dersleri seç, sonra Kartlar, Test, Eşleştir veya Sözlük bölümünden çalış. İlerlemen bu cihazda otomatik kaydedilir.</p>';
+  h+='<div class="stats">'+
+    '<div class="card stat"><div class="ring" style="--p:'+s.pct+'"><i>%'+s.pct+'</i></div><b>'+s.m+'</b><span>öğrenilen / '+s.total+'</span></div>'+
+    '<div class="card stat"><b>'+s.l+'</b><span>öğrenme aşamasında</span></div>'+
+    '<div class="card stat"><b>'+Math.min(s.td,999)+' <small style="font-size:14px;color:var(--mute)">/ '+GOAL+'</small></b><span>bugünkü hedef</span><div class="pb"><i style="width:'+Math.min(100,100*s.td/GOAL)+'%"></i></div></div>'+
+    '<div class="card stat"><b>'+(S.streak||0)+' 🔥</b><span>günlük seri</span></div></div>';
+  h+='<div class="tools"><button class="btn" id="goCards">Kartlarla başla →</button><button class="btn ghost" id="selAll">Tüm dersler</button><button class="btn ghost" id="selNone">Seçimi temizle</button><button class="btn ghost" id="selWeak">Zayıf olanlar</button></div>';
+  h+='<div class="lessons">'+lessons.map(function(L){
+    var m=0,l=0;L.ids.forEach(function(id){var b=getBox(id);if(b>=3)m++;else if(b>0)l++;});
+    var p=Math.round(100*m/L.ids.length),sel=S.sel.indexOf(L.n)>=0;
+    return '<div class="card lesson '+(sel?'sel':'')+'" data-n="'+L.n+'"><span class="no">'+L.n+'</span>'+
+      '<div class="ttl">'+esc(L.ar.replace(/^[^:]*:\s*/,''))+'</div><div class="trt">'+esc(L.tr.replace(/^[^:]*:\s*/,''))+'</div>'+
+      '<div class="pb"><i style="width:'+p+'%"></i></div><div class="meta"><span>'+L.ids.length+' madde</span><span>'+m+' öğrenildi · %'+p+'</span></div></div>';
+  }).join('')+'</div>';
+  h+='<p class="foot">Bir derse tıklayınca seçilir / seçimi kalkar. Seçili dersler tüm çalışma bölümlerinde kullanılır.</p>';
+  app.innerHTML=h;
+  app.querySelectorAll('.lesson').forEach(function(el){el.onclick=function(){
+    var n=+el.dataset.n,i=S.sel.indexOf(n);if(i>=0)S.sel.splice(i,1);else S.sel.push(n);save();el.classList.toggle('sel');};});
+  $('#goCards').onclick=function(){if(!S.sel.length){toast('Önce en az bir ders seç');return;}go('cards');};
+  $('#selAll').onclick=function(){S.sel=lessons.map(function(L){return L.n;});save();home();};
+  $('#selNone').onclick=function(){S.sel=[];save();home();};
+  $('#selWeak').onclick=function(){
+    var sc=lessons.map(function(L){var m=0;L.ids.forEach(function(id){if(getBox(id)>=3)m++;});return {n:L.n,p:m/L.ids.length};}).sort(function(a,b){return a.p-b.p;});
+    S.sel=sc.slice(0,4).map(function(x){return x.n;});save();home();toast('En az bilinen 4 ders seçildi');};
+}
+
+/* ---------- KARTLAR ---------- */
+var C={deck:[],i:0,flip:false,known:0,again:0};
+function startDeck(){
+  var list=scoped();
+  var due=list.filter(function(it){return getBox(it.id)<3;});
+  C.deck=weighted(due.length?due:list).slice(0,40);C.i=0;C.flip=false;C.known=0;C.again=0;
+}
+function cardFaces(it){
+  var front,back;
+  var arBig=function(t,cls){return '<div class="big ar '+cls+'">'+esc(t)+'</div>';};
+  var sz=function(t){return t.length>40?'s':t.length>16?'m':'';};
+  if(S.dir==='ar'){
+    front=arBig(it.a,sz(it.a));
+    back=(it.b?'<div class="rel">'+relLabel(it.t)+'</div>'+arBig(it.b,sz(it.b)):'')+'<div class="tr">'+esc(it.tr)+'</div>';
+  }else{
+    front='<div class="tr" style="font-size:28px">'+esc(it.tr)+'</div>';
+    back=arBig(it.a,sz(it.a))+(it.b?'<div class="rel">'+relLabel(it.t)+'</div>'+arBig(it.b,sz(it.b)):'');
+  }
+  return {front:front,back:back};
+}
+function cards(){
+  var app=$('#app');
+  if(!C.deck.length||C.i>=C.deck.length)startDeck();
+  var h=scopeBar();
+  if(!C.deck.length){app.innerHTML=h+'<div class="card pad empty">Seçili ders / tür için madde yok.</div>';bindScope(app,cards);return;}
+  if(C.i>=C.deck.length){
+    app.innerHTML=h+'<div class="card res"><h2>Bu tur bitti 🎉</h2><div class="score">'+C.known+' / '+C.deck.length+'</div><p class="sub">Biliyorum dediklerin: '+C.known+' · Tekrar edilecek: '+C.again+'</p><div class="act"><button class="btn" id="again">Yeni tur</button><button class="btn ghost" id="toq">Teste geç</button></div></div>';
+    bindScope(app,cards);$('#again').onclick=function(){startDeck();cards();};$('#toq').onclick=function(){go('quiz');};return;
+  }
+  var it=C.deck[C.i],f=cardFaces(it),b=getBox(it.id);
+  h+='<div class="stage"><div class="prog"><div class="meta"><span>'+(C.i+1)+' / '+C.deck.length+'</span><span>Ders '+it.l+' · '+['yeni','öğreniliyor','biliniyor','öğrenildi'][b]+'</span></div><div class="pb"><i style="width:'+(100*C.i/C.deck.length)+'%"></i></div></div>'+
+    '<div class="fc '+(C.flip?'flip':'')+'" id="fc"><div class="in"><div class="face"><span class="badge '+it.t+'">'+TYPES[it.t]+'</span>'+f.front+'<span class="hint">çevirmek için dokun</span></div><div class="face back"><span class="badge '+it.t+'">'+TYPES[it.t]+'</span>'+f.back+'</div></div></div>'+
+    '<div class="act"><button class="btn bad" id="no">↺ Tekrar</button><button class="btn ghost" id="flip">Çevir</button><button class="btn ok" id="yes">✓ Biliyorum</button></div>'+
+    '<div class="tools"><button class="chip" id="dir">Yön: '+(S.dir==='ar'?'Arapça → Türkçe':'Türkçe → Arapça')+'</button><span class="kbd"><kbd>Boşluk</kbd> çevir · <kbd>←</kbd> tekrar · <kbd>→</kbd> biliyorum</span></div></div>';
+  app.innerHTML=h;bindScope(app,function(){startDeck();cards();});
+  var fc=$('#fc');
+  function fl(){C.flip=!C.flip;fc.classList.toggle('flip',C.flip);}
+  fc.onclick=fl;$('#flip').onclick=fl;
+  $('#yes').onclick=function(){cardAns(true);};$('#no').onclick=function(){cardAns(false);};
+  $('#dir').onclick=function(){S.dir=S.dir==='ar'?'tr':'ar';save();cards();};
+}
+function cardAns(ok){
+  var it=C.deck[C.i];
+  if(ok){setBox(it.id,getBox(it.id)+1);C.known++;}else{setBox(it.id,1);C.again++;}
+  bump();C.i++;C.flip=false;cards();
+}
+
+/* ---------- TEST ---------- */
+var Q={on:false,list:[],i:0,score:0,wrong:[],kinds:['anlam','cogul','muradif','zit','tr2ar'],count:10,done:false};
+var KINDS={anlam:'Anlam (Arapça → Türkçe)',cogul:'Çoğulunu bul',muradif:'Müradifini bul',zit:'Zıt anlamını bul',tr2ar:'Türkçe → Arapça'};
+function applicable(it,k){
+  if(k==='cogul')return it.t==='J';
+  if(k==='muradif')return it.t==='M';
+  if(k==='zit')return it.t==='Z';
+  return true;
+}
+function val(x,f){return f==='tr'?T(x):x[f];}
+function distract(field,it,type,n,same){
+  var ans=val(it,field);
+  var pool=items.filter(function(x){return x.id!==it.id&&(!same||x.t===type)&&val(x,field)&&val(x,field)!==ans;});
+  pool=shuffle(pool).sort(function(p,q){return Math.abs(val(p,field).length-ans.length)-Math.abs(val(q,field).length-ans.length);}).slice(0,14);
+  var out=[],seen={};seen[norm(ans)]=1;
+  shuffle(pool).forEach(function(x){var v=val(x,field),nv=norm(v);if(out.length<n&&!seen[nv]){seen[nv]=1;out.push(v);}});
+  return out;
+}
+function makeQ(it,k){
+  var q={id:it.id,kind:k,it:it};
+  if(k==='anlam'){q.prompt='Türkçe anlamı nedir?';q.word=it.a;q.ar=true;q.ans=T(it);q.opts=distract('tr',it,it.t,3,true).concat([T(it)]);q.optAr=false;}
+  else if(k==='cogul'){q.prompt='Çoğulu hangisi?';q.word=it.a;q.ar=true;q.ans=it.b;q.opts=distract('b',it,'J',3,true).concat([it.b]);q.optAr=true;}
+  else if(k==='muradif'){q.prompt='Müradifi (eş anlamlısı) hangisi?';q.word=it.a;q.ar=true;q.ans=it.b;q.opts=distract('b',it,'M',3,true).concat([it.b]);q.optAr=true;}
+  else if(k==='zit'){q.prompt='Zıt anlamlısı hangisi?';q.word=it.a;q.ar=true;q.ans=it.b;q.opts=distract('b',it,'Z',3,true).concat([it.b]);q.optAr=true;}
+  else{q.prompt='Arapçası hangisi?';q.word=T(it);q.ar=false;q.ans=it.a;q.opts=distract('a',it,it.t,3,true).concat([it.a]);q.optAr=true;}
+  q.opts=shuffle(q.opts);return q;
+}
+function startQuiz(){
+  var pool=weighted(scoped()),list=[],kinds=Q.kinds;
+  for(var i=0;i<pool.length&&list.length<Q.count;i++){
+    var it=pool[i],ks=kinds.filter(function(k){return applicable(it,k);});
+    if(!ks.length)continue;
+    var q=makeQ(it,ks[Math.floor(Math.random()*ks.length)]);
+    if(q.opts.length>=2)list.push(q);
+  }
+  Q.list=list;Q.i=0;Q.score=0;Q.wrong=[];Q.on=true;Q.done=false;
+}
+function quiz(){
+  var app=$('#app'),h=scopeBar();
+  if(!Q.on){
+    h+='<div class="card pad q"><h2>Test</h2><p class="sub">Dört şıklı sorular. Doğru bilince madde bir seviye yükselir, yanlış bilince tekrar listesine döner.</p><div class="tools">'+
+      Object.keys(KINDS).map(function(k){return '<button class="chip '+(Q.kinds.indexOf(k)>=0?'on':'')+'" data-k="'+k+'">'+KINDS[k]+'</button>';}).join('')+
+      '</div><div class="tools"><span class="sub" style="margin:0">Soru sayısı:</span>'+[10,20,30].map(function(n){return '<button class="chip '+(Q.count===n?'on':'')+'" data-n="'+n+'">'+n+'</button>';}).join('')+
+      '</div><button class="btn" id="go" style="margin-top:8px">Testi başlat</button></div>';
+    app.innerHTML=h;bindScope(app,quiz);
+    app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var k=b.dataset.k,i=Q.kinds.indexOf(k);if(i>=0){if(Q.kinds.length>1)Q.kinds.splice(i,1);}else Q.kinds.push(k);quiz();};});
+    app.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){Q.count=+b.dataset.n;quiz();};});
+    $('#go').onclick=function(){startQuiz();if(!Q.list.length){Q.on=false;toast('Bu seçimle soru üretilemedi');return;}quiz();};
+    return;
+  }
+  if(Q.i>=Q.list.length){
+    var pct=Math.round(100*Q.score/Q.list.length);
+    h+='<div class="card res q"><h2>'+(pct>=80?'Harika! 🎉':pct>=50?'İyi gidiyor 👍':'Biraz daha tekrar 💪')+'</h2><div class="score">'+Q.score+' / '+Q.list.length+'</div><p class="sub">%'+pct+' doğru</p>';
+    if(Q.wrong.length)h+='<div class="wl">'+Q.wrong.map(function(w){return '<div><span class="ar" style="font-size:22px">'+esc(w.word)+'</span><span style="text-align:end"><b '+(w.optAr?'class="ar" style="font-size:20px"':'')+'>'+esc(w.ans)+'</b></span></div>';}).join('')+'</div>';
+    h+='<div class="act" style="margin-top:16px"><button class="btn" id="again">Yeni test</button><button class="btn ghost" id="back">Ayarlar</button></div></div>';
+    app.innerHTML=h;bindScope(app,quiz);
+    $('#again').onclick=function(){startQuiz();quiz();};$('#back').onclick=function(){Q.on=false;quiz();};return;
+  }
+  var q=Q.list[Q.i];
+  h+='<div class="q"><div class="prog"><div class="meta"><span>Soru '+(Q.i+1)+' / '+Q.list.length+'</span><span>Doğru: '+Q.score+'</span></div><div class="pb"><i style="width:'+(100*Q.i/Q.list.length)+'%"></i></div></div>'+
+    '<div class="card qbox" style="margin-top:12px"><div class="p">'+q.prompt+' <span class="badge '+q.it.t+'">'+TYPES[q.it.t]+'</span></div>'+
+    '<div class="w '+(q.ar?'ar '+(q.word.length>16?'m':''):'t')+'">'+esc(q.word)+'</div>'+
+    '<div class="opts">'+q.opts.map(function(o,i){return '<button class="opt '+(q.optAr?'ar':'')+'" data-i="'+i+'">'+esc(trShort(o,70))+'</button>';}).join('')+'</div>'+
+    '<div id="nx" style="margin-top:14px;min-height:42px"></div></div></div>';
+  app.innerHTML=h;bindScope(app,function(){Q.on=false;quiz();});
+  var locked=false;
+  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+    if(locked)return;locked=true;
+    var chosen=q.opts[+b.dataset.i],ok=(chosen===q.ans);
+    app.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(q.opts[+x.dataset.i]===q.ans)x.classList.add('right');});
+    if(!ok)b.classList.add('wrong');
+    if(ok){Q.score++;setBox(q.id,getBox(q.id)+1);}else{Q.wrong.push(q);setBox(q.id,1);}
+    bump();
+    if(q.it.tr&&q.kind!=='anlam'&&q.kind!=='tr2ar')$('#nx').innerHTML='<div class="sub" style="margin:0 0 8px">Anlam: '+esc(q.it.tr)+'</div>';
+    $('#nx').insertAdjacentHTML('beforeend','<button class="btn" id="next">'+(Q.i+1>=Q.list.length?'Sonucu gör':'Sonraki →')+'</button>');
+    $('#next').onclick=function(){Q.i++;quiz();};
+    $('#next').focus();
+  };});
+}
+
+/* ---------- EŞLEŞTİR ---------- */
+var M={pairs:[],sel:null,done:0,err:0,t0:0,tick:null};
+function matchStart(){
+  var pool=weighted(scoped()).filter(function(it){return T(it).length<=34&&it.a.length<=28;}).slice(0,60);
+  M.pairs=pick(pool,6).map(function(it,i){return {k:i,a:it.a,tr:T(it),id:it.id};});
+  M.sel=null;M.done=0;M.err=0;M.t0=Date.now();
+}
+function match(){
+  var app=$('#app'),h=scopeBar();
+  if(!M.pairs.length)matchStart();
+  if(!M.pairs.length){app.innerHTML=h+'<div class="card pad empty">Seçili kapsamda eşleştirilecek madde yok.</div>';bindScope(app,match);return;}
+  var L=shuffle(M.pairs),R=shuffle(M.pairs);
+  h+='<h2>Eşleştirme</h2><p class="sub">Soldaki Arapça ifadeyi sağdaki Türkçe anlamıyla eşleştir.</p>'+
+    '<div class="mg" id="mg">'+L.map(function(p,i){return '<button class="ar" data-s="a" data-k="'+p.k+'">'+esc(p.a)+'</button>'+'<button data-s="t" data-k="'+R[i].k+'">'+esc(R[i].tr)+'</button>';}).join('')+'</div>'+
+    '<div class="tools" style="justify-content:center;margin-top:16px"><span class="sub" style="margin:0" id="mstat"></span><button class="btn ghost" id="newm">Yeni tur</button></div>';
+  app.innerHTML=h;bindScope(app,function(){M.pairs=[];match();});
+  var st=function(){$('#mstat').textContent='Eşleşen: '+M.done+' / '+M.pairs.length+' · Hata: '+M.err;};st();
+  $('#newm').onclick=function(){M.pairs=[];match();};
+  var btns=app.querySelectorAll('#mg button');
+  btns.forEach(function(b){b.onclick=function(){
+    if(b.classList.contains('done'))return;
+    if(M.sel&&M.sel.b===b){b.classList.remove('sel');M.sel=null;return;}
+    if(!M.sel||M.sel.b.dataset.s===b.dataset.s){if(M.sel)M.sel.b.classList.remove('sel');M.sel={b:b};b.classList.add('sel');return;}
+    var a=M.sel.b;a.classList.remove('sel');M.sel=null;
+    if(a.dataset.k===b.dataset.k){
+      a.classList.add('done');b.classList.add('done');M.done++;
+      var p=M.pairs.filter(function(x){return x.k==+a.dataset.k;})[0];setBox(p.id,getBox(p.id)+1);bump();st();
+      if(M.done===M.pairs.length){var sec=Math.round((Date.now()-M.t0)/1000);toast('Tamamlandı! '+sec+' sn · '+M.err+' hata');setTimeout(function(){M.pairs=[];match();},1600);}
+    }else{
+      M.err++;a.classList.add('err');b.classList.add('err');st();
+      setTimeout(function(){a.classList.remove('err');b.classList.remove('err');},350);
+    }
+  };});
+}
+
+/* ---------- SÖZLÜK ---------- */
+var D={q:'',only:'all'};
+function dict(){
+  var app=$('#app');
+  var h='<h2>Sözlük</h2><p class="sub">Tüm maddeler ders sırasıyla. Noktaya dokunarak öğrenme düzeyini değiştirebilirsin (kırmızı: yeni/zayıf, sarı: biliniyor, yeşil: öğrenildi).</p>'+
+    '<div class="tools"><input type="search" id="q" placeholder="Arapça veya Türkçe ara…" value="'+esc(D.q)+'">'+
+    ['all','weak','done'].map(function(k){return '<button class="chip '+(D.only===k?'on':'')+'" data-o="'+k+'">'+{all:'Hepsi',weak:'Öğrenilmeyenler',done:'Öğrenilenler'}[k]+'</button>';}).join('')+
+    '<button class="chip '+(S.hideTr?'on':'')+'" id="hide">Türkçeyi gizle</button><button class="chip" id="all">Tüm dersler</button></div><div id="list"></div>';
+  app.innerHTML=h;
+  $('#q').oninput=function(){D.q=this.value;fill();};
+  app.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){D.only=b.dataset.o;dict();};});
+  $('#hide').onclick=function(){S.hideTr=!S.hideTr;save();dict();};
+  $('#all').onclick=function(){S.sel=lessons.map(function(L){return L.n;});save();dict();};
+  fill();
+}
+function fill(){
+  var q=norm(D.q.trim()),out='',cnt=0,set={};S.sel.forEach(function(n){set[n]=1;});
+  lessons.forEach(function(L){
+    if(!set[L.n])return;
+    var rows=L.ids.map(function(id){return byId[id];}).filter(function(it){
+      var b=getBox(it.id);
+      if(D.only==='weak'&&b>=3)return false;if(D.only==='done'&&b<3)return false;
+      if(!q)return true;
+      return norm(it.a+' '+(it.b||'')+' '+it.tr).indexOf(q)>=0;});
+    if(!rows.length)return;
+    cnt+=rows.length;
+    out+='<div class="dh"><span class="badge">Ders '+L.n+'</span><span class="ar">'+esc(L.ar.replace(/^[^:]*:\s*/,''))+'</span></div><div class="dl">'+
+      rows.map(function(it){
+        var b=getBox(it.id);
+        return '<div class="card row"><span class="dot" data-id="'+it.id+'" data-b="'+b+'" title="Düzeyi değiştir"></span>'+
+          '<div class="arc ar">'+esc(it.a)+(it.b?'<small>'+({J:'جمع',M:'مرادف',Z:'ضد'}[it.t]||'')+' · '+esc(it.b)+'</small>':'')+'</div>'+
+          '<div class="trc '+(S.hideTr?'hide':'')+'">'+esc(it.tr)+'</div><span class="badge '+it.t+'">'+TYPES[it.t]+'</span></div>';}).join('')+'</div>';
+  });
+  $('#list').innerHTML=out||'<div class="empty">Sonuç bulunamadı.</div>';
+  $('#list').querySelectorAll('.dot').forEach(function(d){d.onclick=function(){
+    var nb=(+d.dataset.b+1)%4;setBox(d.dataset.id,nb);d.dataset.b=nb;save();};});
+  $('#list').querySelectorAll('.trc.hide').forEach(function(t){t.onclick=function(){t.classList.remove('hide');};});
+}
+
+/* ---------- klavye ---------- */
+document.addEventListener('keydown',function(e){
+  if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+  if(view==='cards'&&C.deck[C.i]){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#fc')&&$('#fc').click();}
+    else if(e.key==='ArrowRight'||e.key==='2'){cardAns(true);}
+    else if(e.key==='ArrowLeft'||e.key==='1'){cardAns(false);}
+  }else if(view==='quiz'&&Q.on&&Q.i<Q.list.length){
+    var n=+e.key;if(n>=1&&n<=4){var b=document.querySelectorAll('.opt')[n-1];if(b&&!b.disabled)b.click();}
+    else if(e.key==='Enter'){var nx=$('#next');if(nx)nx.click();}
+  }
+});
+
+applyTheme();renderNav();home();
+})();
+</script>
+</body>
+</html>
